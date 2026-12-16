@@ -5,6 +5,7 @@ const ICONS = {
   words: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
   grammar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>',
   test: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  admin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
   me: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>',
 };
 // أيقونات lucide بخط واحد
@@ -393,13 +394,18 @@ function render() {
   document.body.classList.toggle('locked', !!gate);
   themeBtn();
   if (gate) { $('#view').innerHTML = gate; return; }
+  const isAdmin = typeof SYNC !== 'undefined' && SYNC.admin;
+  if (TAB === 'admin' && !isAdmin) TAB = 'today';
+  const tabs = [['today', 'اليوم'], ['words', 'الكلمات'], ['grammar', 'الجرامر'], ['test', 'اختبارات'], ['me', 'تقدمي'], ...(isAdmin ? [['admin', 'الإدارة']] : [])];
+  const pend = isAdmin && typeof ADMIN !== 'undefined' ? ADMIN.rows.filter(r => r.status === 'pending').length : 0;
+  $('#tabs').innerHTML = tabs.map(([k, t]) => `<button data-tab="${k}" onclick="go('${k}')">${ICONS[k]}<span>${t}</span>${k === 'admin' && pend ? `<b class="badge">${pend}</b>` : ''}</button>`).join('');
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === TAB));
   const plan = ensurePlan();
   const st = streak();
   $('#streak').innerHTML = st ? `${UI.flame}<span>${st} ${st === 1 ? 'يوم' : st <= 10 ? 'أيام' : 'يوم'} ورا بعض</span>` : '';
   $('#daylbl').textContent = `اليوم رقم ${dayNumber()}`;
   const v = $('#view');
-  v.innerHTML = { today: viewToday, words: viewWords, grammar: viewGrammar, test: viewTest, me: viewMe }[TAB](plan);
+  v.innerHTML = { today: viewToday, words: viewWords, grammar: viewGrammar, test: viewTest, me: viewMe, admin: typeof viewAdmin === 'function' ? viewAdmin : viewToday }[TAB](plan);
   if (TAB === 'words') bindWords();
 }
 function go(t) { TAB = t; render(); window.scrollTo(0, 0); }
@@ -690,8 +696,6 @@ async function resetAll() {
 function boot() {
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', themeBtn);
   if (typeof initSync === 'function') initSync();
-  $('#tabs').innerHTML = [['today', 'اليوم'], ['words', 'الكلمات'], ['grammar', 'الجرامر'], ['test', 'اختبارات'], ['me', 'تقدمي']]
-    .map(([k, t]) => `<button data-tab="${k}" onclick="go('${k}')">${ICONS[k]}<span>${t}</span></button>`).join('');
   render();
 }
 boot();

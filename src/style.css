@@ -270,3 +270,18 @@ body.locked{padding-bottom:32px}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.modal,.sheet{animation:none}}
 @media (max-width:480px){#sync .lbl{display:none}.sheet .acts .btn{flex:1}}
+
+/* صفحة الإدارة */
+nav.tabs button{position:relative}
+.badge{position:absolute;top:4px;inset-inline-start:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--bad);color:#fff;font-size:11px;line-height:16px;font-weight:500;font-variant-numeric:tabular-nums}
+.member{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.member:last-child{border-bottom:0}
+.member .who{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.member .who b{font-weight:500}
+.member .who bdi{word-break:break-all}
+.member .acts{flex-shrink:0;flex-wrap:nowrap}
+.member .nums{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--ink2);margin-top:4px}
+.member .nums b{color:var(--ink)}
+.tag{font-size:12px;padding:0 8px;border-radius:4px;background:var(--acc-soft);color:var(--acc);line-height:20px}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+@media (max-width:480px){.member{flex-wrap:wrap}.member .acts{width:100%}.member .acts .btn{flex:1}}

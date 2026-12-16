@@ -289,6 +289,21 @@ body.locked{padding-bottom:32px}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.modal,.sheet{animation:none}}
 @media (max-width:480px){#sync .lbl{display:none}.sheet .acts .btn{flex:1}}
+
+/* صفحة الإدارة */
+nav.tabs button{position:relative}
+.badge{position:absolute;top:4px;inset-inline-start:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--bad);color:#fff;font-size:11px;line-height:16px;font-weight:500;font-variant-numeric:tabular-nums}
+.member{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.member:last-child{border-bottom:0}
+.member .who{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.member .who b{font-weight:500}
+.member .who bdi{word-break:break-all}
+.member .acts{flex-shrink:0;flex-wrap:nowrap}
+.member .nums{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--ink2);margin-top:4px}
+.member .nums b{color:var(--ink)}
+.tag{font-size:12px;padding:0 8px;border-radius:4px;background:var(--acc-soft);color:var(--acc);line-height:20px}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+@media (max-width:480px){.member{flex-wrap:wrap}.member .acts{width:100%}.member .acts .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -307,6 +322,7 @@ const ICONS = {
   words: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
   grammar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>',
   test: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  admin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
   me: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>',
 };
 // أيقونات lucide بخط واحد
@@ -695,13 +711,18 @@ function render() {
   document.body.classList.toggle('locked', !!gate);
   themeBtn();
   if (gate) { $('#view').innerHTML = gate; return; }
+  const isAdmin = typeof SYNC !== 'undefined' && SYNC.admin;
+  if (TAB === 'admin' && !isAdmin) TAB = 'today';
+  const tabs = [['today', 'اليوم'], ['words', 'الكلمات'], ['grammar', 'الجرامر'], ['test', 'اختبارات'], ['me', 'تقدمي'], ...(isAdmin ? [['admin', 'الإدارة']] : [])];
+  const pend = isAdmin && typeof ADMIN !== 'undefined' ? ADMIN.rows.filter(r => r.status === 'pending').length : 0;
+  $('#tabs').innerHTML = tabs.map(([k, t]) => `<button data-tab="${k}" onclick="go('${k}')">${ICONS[k]}<span>${t}</span>${k === 'admin' && pend ? `<b class="badge">${pend}</b>` : ''}</button>`).join('');
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === TAB));
   const plan = ensurePlan();
   const st = streak();
   $('#streak').innerHTML = st ? `${UI.flame}<span>${st} ${st === 1 ? 'يوم' : st <= 10 ? 'أيام' : 'يوم'} ورا بعض</span>` : '';
   $('#daylbl').textContent = `اليوم رقم ${dayNumber()}`;
   const v = $('#view');
-  v.innerHTML = { today: viewToday, words: viewWords, grammar: viewGrammar, test: viewTest, me: viewMe }[TAB](plan);
+  v.innerHTML = { today: viewToday, words: viewWords, grammar: viewGrammar, test: viewTest, me: viewMe, admin: typeof viewAdmin === 'function' ? viewAdmin : viewToday }[TAB](plan);
   if (TAB === 'words') bindWords();
 }
 function go(t) { TAB = t; render(); window.scrollTo(0, 0); }
@@ -992,8 +1013,6 @@ async function resetAll() {
 function boot() {
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', themeBtn);
   if (typeof initSync === 'function') initSync();
-  $('#tabs').innerHTML = [['today', 'اليوم'], ['words', 'الكلمات'], ['grammar', 'الجرامر'], ['test', 'اختبارات'], ['me', 'تقدمي']]
-    .map(([k, t]) => `<button data-tab="${k}" onclick="go('${k}')">${ICONS[k]}<span>${t}</span></button>`).join('');
   render();
 }
 
@@ -1441,10 +1460,41 @@ const SUPABASE_KEY = 'sb_publishable_xbB6A_FeTbinUNnjDrwuFA_WZ7mtKWT';
 const SB = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && window.supabase)
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
   : null;
-const SYNC = { user: null, ready: false, status: 'off', last: null, timer: null, busy: false, msg: '' };
+const SYNC = { user: null, ready: false, status: 'off', last: null, timer: null, busy: false, msg: '', member: null, admin: false, checked: false };
 // آخر حساب دخل على الجهاز ده: بيسمح بالمذاكرة من غير نت لو المكتبة متحملتش
 const OWNER_KEY = 'english-plan-owner';
 let AUTHMODE = 'in';
+// آخر حالة عضوية معروفة على الجهاز ده (id:status:admin) عشان يشتغل من غير نت
+const MEMBER_KEY = 'english-plan-member';
+const approved = () => SYNC.member === 'approved';
+
+// بتجيب حالة العضو (مستني / مقبول / مرفوض) وهل هو المدير
+async function checkMember() {
+  if (!SB || !SYNC.user) return;
+  const uid = SYNC.user.id;
+  try {
+    const [adm, mem] = await Promise.all([SB.rpc('is_admin'), SB.from('members').select('status').eq('user_id', uid).maybeSingle()]);
+    const missing = e => e && (e.code === 'PGRST202' || e.code === 'PGRST205' || e.code === '42P01' || /does not exist|schema cache/i.test(e.message || ''));
+    if (missing(adm.error) || missing(mem.error)) { SYNC.admin = false; SYNC.member = 'approved'; }  // ملف members.sql لسه متشغلش
+    else {
+      if (adm.error || mem.error) throw adm.error || mem.error;
+      SYNC.admin = !!adm.data;
+      SYNC.member = SYNC.admin ? 'approved' : (mem.data ? mem.data.status : 'pending');
+    }
+    STORE.setItem(MEMBER_KEY, `${uid}:${SYNC.member}:${SYNC.admin ? 1 : 0}`);
+  } catch (e) {
+    const c = (STORE.getItem(MEMBER_KEY) || '').split(':');
+    if (c[0] === uid) { SYNC.member = c[1]; SYNC.admin = c[2] === '1'; }
+    else SYNC.member = 'unknown';
+  }
+  SYNC.checked = true;
+  if (SYNC.admin && typeof loadAdmin === 'function') loadAdmin();
+}
+async function recheckMember() {
+  const b = $('.gate .btn'); if (b) b.disabled = true;
+  await checkMember(); render();
+  if (approved()) pullAndMerge(); else toast(SYNC.member === 'unknown' ? 'مفيش اتصال بالنت' : 'لسه مستني الموافقة');
+}
 
 function setSync(status, msg) {
   SYNC.status = status; SYNC.msg = msg || '';
@@ -1499,7 +1549,7 @@ function mergeState(a, b) {
 }
 
 async function pullAndMerge() {
-  if (!SB || !SYNC.user) return;
+  if (!SB || !SYNC.user || !approved()) return;
   if (!navigator.onLine) { setSync('offline'); return; }
   // تقدم حساب تاني كان على الجهاز ده: ميتدمجش مع الحساب ده
   if (S.owner && S.owner !== SYNC.user.id) S = DEFAULT();
@@ -1516,7 +1566,7 @@ async function pullAndMerge() {
 
 // force: يستنى لو فيه رفع شغال بدل ما يتخطى
 async function pushNow(force) {
-  if (!SB || !SYNC.user) return;
+  if (!SB || !SYNC.user || !approved()) return;
   if (SYNC.busy) { if (!force) return; while (SYNC.busy) await new Promise(r => setTimeout(r, 100)); }
   if (!navigator.onLine) { setSync('offline'); return; }
   clearTimeout(SYNC.timer);
@@ -1529,7 +1579,7 @@ async function pushNow(force) {
 
 // كل ما التقدم يتحفظ على الجهاز، بنرفعه بعد ثانيتين
 function onSaved() {
-  if (!SB || !SYNC.user) return;
+  if (!SB || !SYNC.user || !approved()) return;
   clearTimeout(SYNC.timer); SYNC.timer = setTimeout(pushNow, 2000);
 }
 
@@ -1542,13 +1592,24 @@ const nameFields = (m = {}) => `<div class="fld-row">${fld('sb-first', 'الاس
 
 // بترجع نص فاضي لو الموقع مفتوح، أو الشاشة اللي لازم تظهر بداله
 function gateView() {
-  if (!SB) return STORE.getItem(OWNER_KEY) ? '' : `<div class="gate card"><h2>محتاج نت</h2>
+  if (!SB) return STORE.getItem(OWNER_KEY) && (STORE.getItem(MEMBER_KEY) || '').split(':')[1] === 'approved' ? '' : `<div class="gate card"><h2>محتاج نت</h2>
     <p class="small muted">أول مرة لازم تكون متصل بالنت عشان تدخل بحسابك. اتأكد من النت وجرب تاني.</p>
     <button class="btn big" onclick="location.reload()">جرب تاني</button></div>`;
   if (!SYNC.ready) return '<div class="gate"></div>';
   if (!SYNC.user) return authView();
   if (!hasProfile(SYNC.user)) return profileView();
+  if (!SYNC.checked) return '<div class="gate"></div>';
+  if (SYNC.member === 'pending') return waitView('حسابك مستني الموافقة',
+    `اتعمل حسابك يا ${esc(SYNC.user.user_metadata.first_name)}. المدير لازم يوافق عليه الأول، وأول ما يوافق تقدر تبدأ تذاكر من هنا.`, true);
+  if (SYNC.member === 'rejected') return waitView('حسابك متقبلش', 'المدير موافقش على الحساب ده. لو شايف إن فيه غلط، كلّم المدير.', false);
+  if (SYNC.member === 'unknown') return waitView('محتاج نت', 'محتاجين نتأكد من حسابك أول مرة. اتأكد من النت وجرب تاني.', true);
   return '';
+}
+function waitView(title, text, retry) {
+  return `<div class="gate card"><h2>${title}</h2>
+    <p class="small muted">${text}</p>
+    ${retry ? `<button class="btn big" onclick="recheckMember()">اتأكد تاني</button>` : ''}
+    <button type="button" class="link" style="margin-top:16px;align-self:center;display:flex;margin-inline:auto" onclick="signOut(true)">خروج من الحساب</button></div>`;
 }
 function setAuthMode(m) {
   const email = $('#sb-email')?.value || '';
@@ -1622,7 +1683,7 @@ async function saveProfile() {
   try {
     const { data, error } = await SB.auth.updateUser({ data: prof });
     if (error) { msg('حصلت مشكلة: ' + error.message); return; }
-    SYNC.user = data.user; render();
+    SYNC.user = data.user; await checkMember(); render(); pullAndMerge();
   } catch (e) { msg('مفيش اتصال بالنت'); }
   finally { busy(false); }
 }
@@ -1656,13 +1717,14 @@ async function changePassword(recovery) {
 
 async function signOut(skipAsk) {
   if (!skipAsk && !(await dialog({ title: 'تخرج من الحساب؟', text: 'تقدمك محفوظ في حسابك، وهيرجعلك أول ما تدخل تاني من أي جهاز.', ok: 'خروج' }))) return;
-  if (SYNC.user && hasProfile(SYNC.user)) {
+  if (SYNC.user && hasProfile(SYNC.user) && approved()) {
     await pushNow(true);
     if (SYNC.status !== 'ok') { toast('مقدرناش نحفظ آخر تقدم، اتأكد من النت وجرب تاني'); return; }
   }
   await SB.auth.signOut();
   // الجهاز ممكن يدخل عليه حد تاني، فبنشيل التقدم من عليه (هو محفوظ في الحساب)
-  SYNC.user = null; STORE.setItem(OWNER_KEY, ''); S = DEFAULT(); STORE.setItem(KEY, JSON.stringify(S));
+  SYNC.user = null; SYNC.member = null; SYNC.admin = false; SYNC.checked = false;
+  STORE.setItem(OWNER_KEY, ''); STORE.setItem(MEMBER_KEY, ''); S = DEFAULT(); STORE.setItem(KEY, JSON.stringify(S));
   AUTHMODE = 'in'; TAB = 'today'; setSync('off'); render();
 }
 
@@ -1686,13 +1748,118 @@ function initSync() {
     SYNC.user = session ? session.user : null; SYNC.ready = true;
     if (SYNC.user) STORE.setItem(OWNER_KEY, SYNC.user.id);
     if (event === 'PASSWORD_RECOVERY') setTimeout(() => changePassword(true), 300);
-    if (SYNC.user && SYNC.user.id !== was) setTimeout(() => pullAndMerge(), 0);
+    const changed = (SYNC.user && SYNC.user.id) !== was;
+    if (changed) { SYNC.checked = false; SYNC.admin = false; SYNC.member = null; }
+    if (SYNC.user && changed) setTimeout(async () => { await checkMember(); if (!R) render(); pullAndMerge(); }, 0);
     if (!SYNC.user) setSync('off');
     // متعملش render وسط جولة مذاكرة؛ الشاشة هتتحدث لما تخلص
-    if (!R && (event === 'INITIAL_SESSION' || event === 'USER_UPDATED' || (SYNC.user && SYNC.user.id) !== was)) setTimeout(render, 0);
+    if (!R && (event === 'INITIAL_SESSION' || event === 'USER_UPDATED' || changed)) setTimeout(render, 0);
   });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pullAndMerge(); else if (SYNC.user) pushNow(); });
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState !== 'visible') { if (SYNC.user) pushNow(); return; }
+    // اللي مستني الموافقة: نشوف لو المدير وافق وهو برّه الصفحة
+    if (SYNC.user && SYNC.checked && !approved()) { await checkMember(); if (!R) render(); }
+    pullAndMerge();
+    if (SYNC.admin && typeof loadAdmin === 'function') loadAdmin();
+  });
   window.addEventListener('online', () => pullAndMerge());
+}
+
+// ===================== صفحة الإدارة (للمدير بس) =====================
+// البيانات جاية من دوال admin_users و set_member_status في Supabase،
+// واللي بيرجعوا فاضي أو بيرفضوا لأي حد مش مدير (الحماية على السيرفر مش هنا).
+const ADMIN = { rows: [], loaded: false, loading: false, error: '', filter: 'all', at: 0 };
+
+async function loadAdmin(force) {
+  if (!SB || !SYNC.admin || ADMIN.loading) return;
+  if (!force && Date.now() - ADMIN.at < 15000) return;
+  ADMIN.loading = true;
+  const { data, error } = await SB.rpc('admin_users');
+  ADMIN.loading = false; ADMIN.at = Date.now();
+  if (error) ADMIN.error = /schema cache|does not exist/i.test(error.message) ? 'شغّل ملف members.sql في Supabase الأول' : 'مقدرناش نجيب البيانات: ' + error.message;
+  else { ADMIN.rows = data || []; ADMIN.error = ''; ADMIN.loaded = true; }
+  // متغيّرش الشاشة وسط جولة مذاكرة أو والمدير بيكتب
+  if (!R && !document.querySelector('.modal')) render();
+}
+
+const fullName = r => [r.first_name, r.last_name].filter(Boolean).join(' ') || 'من غير اسم';
+const fmtDate = d => d ? new Date(d).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+function ago(d) {
+  if (!d) return 'لسه مبدأش';
+  const days = Math.floor((new Date(today()) - new Date(new Date(d).toISOString().slice(0, 10))) / 864e5);
+  return days <= 0 ? 'النهاردة' : days === 1 ? 'امبارح' : days <= 10 ? `من ${days} أيام` : `من ${days} يوم`;
+}
+
+function viewAdmin() {
+  loadAdmin();
+  if (!ADMIN.loaded) return `<div class="card"><h2>الإدارة</h2><p class="small ${ADMIN.error ? 'msg err' : 'muted'}">${ADMIN.error || 'بيحمّل...'}</p>
+    ${ADMIN.error ? `<button class="btn ghost sm" onclick="loadAdmin(true)">جرب تاني</button>` : ''}</div>`;
+  const rows = ADMIN.rows;
+  const pending = rows.filter(r => r.status === 'pending');
+  const members = rows.filter(r => r.status !== 'pending');
+  const week = addDays(today(), -6);
+  const activeWeek = rows.filter(r => r.status === 'approved' && r.last_save && new Date(r.last_save).toISOString().slice(0, 10) >= week).length;
+  const shown = members.filter(r => ADMIN.filter === 'all' || r.status === ADMIN.filter);
+  const counts = { all: members.length, approved: members.filter(r => r.status === 'approved').length, rejected: members.filter(r => r.status === 'rejected').length };
+  return `
+  <div class="card">
+    <div class="row between"><h2>طلبات الانضمام</h2><span class="small muted num-t">${pending.length ? pending.length + ' مستني' : ''}</span></div>
+    ${pending.length ? `<div class="wlist">${pending.map(r => `<div class="member">
+      <div class="who"><b>${esc(fullName(r))}</b>
+        <span class="small muted"><bdi dir="ltr">${esc(r.phone || '')}</bdi> · <bdi dir="ltr">${esc(r.email)}</bdi></span>
+        <span class="small muted">طلب ${fmtDate(r.signed_up)}</span></div>
+      <div class="row acts"><button class="btn sm" onclick="setMember('${r.user_id}','approved')">اقبل</button><button class="btn plain sm" onclick="setMember('${r.user_id}','rejected')">ارفض</button></div>
+    </div>`).join('')}</div>` : '<p class="small muted" style="margin:0">مفيش طلبات جديدة</p>'}
+  </div>
+  <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat"><b>${counts.approved}</b><span>عضو مقبول</span></div>
+    <div class="stat"><b>${activeWeek}</b><span>ذاكروا الأسبوع ده</span></div>
+    <div class="stat"><b>${pending.length}</b><span>مستنيين</span></div>
+  </div>
+  <div class="card">
+    <div class="row between"><h2>الأعضاء</h2><button class="link" onclick="loadAdmin(true)">تحديث</button></div>
+    <div class="chips">${[['all', 'الكل'], ['approved', 'مقبولين'], ['rejected', 'مرفوضين']].map(([k, t]) =>
+      `<button class="chip ${ADMIN.filter === k ? 'on' : ''}" onclick="ADMIN.filter='${k}';render()">${t} ${counts[k]}</button>`).join('')}</div>
+    ${shown.length ? `<div class="wlist">${shown.map(memberRow).join('')}</div>` : '<p class="small muted">مفيش أعضاء هنا</p>'}
+  </div>`;
+}
+
+function memberRow(r) {
+  const me = SYNC.user && r.user_id === SYNC.user.id;
+  const tag = r.is_admin ? '<span class="tag">المدير</span>' : r.status === 'rejected' ? '<span class="tag bad">مرفوض</span>' : '';
+  const action = me || r.is_admin ? '' : r.status === 'approved'
+    ? `<button class="btn plain sm" onclick="setMember('${r.user_id}','rejected')">إيقاف</button>`
+    : `<button class="btn ghost sm" onclick="setMember('${r.user_id}','approved')">اقبل</button>`;
+  return `<div class="member">
+    <div class="who"><span class="row" style="gap:8px"><b>${esc(fullName(r))}</b>${tag}</span>
+      <span class="small muted"><bdi dir="ltr">${esc(r.phone || '')}</bdi>${r.phone ? ' · ' : ''}<bdi dir="ltr">${esc(r.email)}</bdi></span>
+      ${r.status === 'approved' ? `<span class="nums small num-t">
+        <span><b>${r.words ?? 0}</b> كلمة</span><span><b>${r.mastered ?? 0}</b> محفوظة</span><span><b>${r.grammar ?? 0}</b> درس</span>
+        <span><b>${r.active_days ?? 0}</b> يوم</span><span><b>${r.accuracy ?? '—'}${r.accuracy != null ? '%' : ''}</b> صح</span></span>
+      <span class="small muted">آخر مذاكرة ${ago(r.last_save)} · اتسجل ${fmtDate(r.signed_up)}</span>` : ''}
+    </div>
+    ${action ? `<div class="row acts">${action}</div>` : ''}
+  </div>`;
+}
+
+async function setMember(id, status) {
+  const r = ADMIN.rows.find(x => x.user_id === id); if (!r) return;
+  const name = esc(fullName(r));
+  const q = status === 'approved'
+    ? { title: `تقبل ${name}؟`, text: 'هيقدر يدخل ويذاكر على الموقع على طول.', ok: 'اقبل' }
+    : r.status === 'pending'
+      ? { title: `ترفض ${name}؟`, text: 'مش هيقدر يستخدم الموقع. تقدر تقبله بعدين من قايمة المرفوضين.', ok: 'ارفض', danger: true }
+      : { title: `توقف ${name}؟`, text: 'مش هيقدر يدخل الموقع لحد ما تقبله تاني. تقدمه هيفضل محفوظ.', ok: 'إيقاف', danger: true };
+  const ok = await dialog(Object.assign(q, {
+    onOk: async () => {
+      const { error } = await SB.rpc('set_member_status', { target: id, new_status: status });
+      return error ? 'مقدرناش نحفظ: ' + error.message : true;
+    },
+  }));
+  if (!ok) return;
+  const prev = r.status; r.status = status; render();
+  toast(status === 'approved' ? 'اتقبل' : prev === 'pending' ? 'اترفض' : 'اتوقف');
+  loadAdmin(true);
 }
 
 boot();

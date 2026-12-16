@@ -3,10 +3,41 @@
 const SB = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && window.supabase)
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
   : null;
-const SYNC = { user: null, ready: false, status: 'off', last: null, timer: null, busy: false, msg: '' };
+const SYNC = { user: null, ready: false, status: 'off', last: null, timer: null, busy: false, msg: '', member: null, admin: false, checked: false };
 // آخر حساب دخل على الجهاز ده: بيسمح بالمذاكرة من غير نت لو المكتبة متحملتش
 const OWNER_KEY = 'english-plan-owner';
 let AUTHMODE = 'in';
+// آخر حالة عضوية معروفة على الجهاز ده (id:status:admin) عشان يشتغل من غير نت
+const MEMBER_KEY = 'english-plan-member';
+const approved = () => SYNC.member === 'approved';
+
+// بتجيب حالة العضو (مستني / مقبول / مرفوض) وهل هو المدير
+async function checkMember() {
+  if (!SB || !SYNC.user) return;
+  const uid = SYNC.user.id;
+  try {
+    const [adm, mem] = await Promise.all([SB.rpc('is_admin'), SB.from('members').select('status').eq('user_id', uid).maybeSingle()]);
+    const missing = e => e && (e.code === 'PGRST202' || e.code === 'PGRST205' || e.code === '42P01' || /does not exist|schema cache/i.test(e.message || ''));
+    if (missing(adm.error) || missing(mem.error)) { SYNC.admin = false; SYNC.member = 'approved'; }  // ملف members.sql لسه متشغلش
+    else {
+      if (adm.error || mem.error) throw adm.error || mem.error;
+      SYNC.admin = !!adm.data;
+      SYNC.member = SYNC.admin ? 'approved' : (mem.data ? mem.data.status : 'pending');
+    }
+    STORE.setItem(MEMBER_KEY, `${uid}:${SYNC.member}:${SYNC.admin ? 1 : 0}`);
+  } catch (e) {
+    const c = (STORE.getItem(MEMBER_KEY) || '').split(':');
+    if (c[0] === uid) { SYNC.member = c[1]; SYNC.admin = c[2] === '1'; }
+    else SYNC.member = 'unknown';
+  }
+  SYNC.checked = true;
+  if (SYNC.admin && typeof loadAdmin === 'function') loadAdmin();
+}
+async function recheckMember() {
+  const b = $('.gate .btn'); if (b) b.disabled = true;
+  await checkMember(); render();
+  if (approved()) pullAndMerge(); else toast(SYNC.member === 'unknown' ? 'مفيش اتصال بالنت' : 'لسه مستني الموافقة');
+}
 
 function setSync(status, msg) {
   SYNC.status = status; SYNC.msg = msg || '';
@@ -61,7 +92,7 @@ function mergeState(a, b) {
 }
 
 async function pullAndMerge() {
-  if (!SB || !SYNC.user) return;
+  if (!SB || !SYNC.user || !approved()) return;
   if (!navigator.onLine) { setSync('offline'); return; }
   // تقدم حساب تاني كان على الجهاز ده: ميتدمجش مع الحساب ده
   if (S.owner && S.owner !== SYNC.user.id) S = DEFAULT();
@@ -78,7 +109,7 @@ async function pullAndMerge() {
 
 // force: يستنى لو فيه رفع شغال بدل ما يتخطى
 async function pushNow(force) {
-  if (!SB || !SYNC.user) return;
+  if (!SB || !SYNC.user || !approved()) return;
   if (SYNC.busy) { if (!force) return; while (SYNC.busy) await new Promise(r => setTimeout(r, 100)); }
   if (!navigator.onLine) { setSync('offline'); return; }
   clearTimeout(SYNC.timer);
@@ -91,7 +122,7 @@ async function pushNow(force) {
 
 // كل ما التقدم يتحفظ على الجهاز، بنرفعه بعد ثانيتين
 function onSaved() {
-  if (!SB || !SYNC.user) return;
+  if (!SB || !SYNC.user || !approved()) return;
   clearTimeout(SYNC.timer); SYNC.timer = setTimeout(pushNow, 2000);
 }
 
@@ -104,13 +135,24 @@ const nameFields = (m = {}) => `<div class="fld-row">${fld('sb-first', 'الاس
 
 // بترجع نص فاضي لو الموقع مفتوح، أو الشاشة اللي لازم تظهر بداله
 function gateView() {
-  if (!SB) return STORE.getItem(OWNER_KEY) ? '' : `<div class="gate card"><h2>محتاج نت</h2>
+  if (!SB) return STORE.getItem(OWNER_KEY) && (STORE.getItem(MEMBER_KEY) || '').split(':')[1] === 'approved' ? '' : `<div class="gate card"><h2>محتاج نت</h2>
     <p class="small muted">أول مرة لازم تكون متصل بالنت عشان تدخل بحسابك. اتأكد من النت وجرب تاني.</p>
     <button class="btn big" onclick="location.reload()">جرب تاني</button></div>`;
   if (!SYNC.ready) return '<div class="gate"></div>';
   if (!SYNC.user) return authView();
   if (!hasProfile(SYNC.user)) return profileView();
+  if (!SYNC.checked) return '<div class="gate"></div>';
+  if (SYNC.member === 'pending') return waitView('حسابك مستني الموافقة',
+    `اتعمل حسابك يا ${esc(SYNC.user.user_metadata.first_name)}. المدير لازم يوافق عليه الأول، وأول ما يوافق تقدر تبدأ تذاكر من هنا.`, true);
+  if (SYNC.member === 'rejected') return waitView('حسابك متقبلش', 'المدير موافقش على الحساب ده. لو شايف إن فيه غلط، كلّم المدير.', false);
+  if (SYNC.member === 'unknown') return waitView('محتاج نت', 'محتاجين نتأكد من حسابك أول مرة. اتأكد من النت وجرب تاني.', true);
   return '';
+}
+function waitView(title, text, retry) {
+  return `<div class="gate card"><h2>${title}</h2>
+    <p class="small muted">${text}</p>
+    ${retry ? `<button class="btn big" onclick="recheckMember()">اتأكد تاني</button>` : ''}
+    <button type="button" class="link" style="margin-top:16px;align-self:center;display:flex;margin-inline:auto" onclick="signOut(true)">خروج من الحساب</button></div>`;
 }
 function setAuthMode(m) {
   const email = $('#sb-email')?.value || '';
@@ -184,7 +226,7 @@ async function saveProfile() {
   try {
     const { data, error } = await SB.auth.updateUser({ data: prof });
     if (error) { msg('حصلت مشكلة: ' + error.message); return; }
-    SYNC.user = data.user; render();
+    SYNC.user = data.user; await checkMember(); render(); pullAndMerge();
   } catch (e) { msg('مفيش اتصال بالنت'); }
   finally { busy(false); }
 }
@@ -218,13 +260,14 @@ async function changePassword(recovery) {
 
 async function signOut(skipAsk) {
   if (!skipAsk && !(await dialog({ title: 'تخرج من الحساب؟', text: 'تقدمك محفوظ في حسابك، وهيرجعلك أول ما تدخل تاني من أي جهاز.', ok: 'خروج' }))) return;
-  if (SYNC.user && hasProfile(SYNC.user)) {
+  if (SYNC.user && hasProfile(SYNC.user) && approved()) {
     await pushNow(true);
     if (SYNC.status !== 'ok') { toast('مقدرناش نحفظ آخر تقدم، اتأكد من النت وجرب تاني'); return; }
   }
   await SB.auth.signOut();
   // الجهاز ممكن يدخل عليه حد تاني، فبنشيل التقدم من عليه (هو محفوظ في الحساب)
-  SYNC.user = null; STORE.setItem(OWNER_KEY, ''); S = DEFAULT(); STORE.setItem(KEY, JSON.stringify(S));
+  SYNC.user = null; SYNC.member = null; SYNC.admin = false; SYNC.checked = false;
+  STORE.setItem(OWNER_KEY, ''); STORE.setItem(MEMBER_KEY, ''); S = DEFAULT(); STORE.setItem(KEY, JSON.stringify(S));
   AUTHMODE = 'in'; TAB = 'today'; setSync('off'); render();
 }
 
@@ -248,11 +291,19 @@ function initSync() {
     SYNC.user = session ? session.user : null; SYNC.ready = true;
     if (SYNC.user) STORE.setItem(OWNER_KEY, SYNC.user.id);
     if (event === 'PASSWORD_RECOVERY') setTimeout(() => changePassword(true), 300);
-    if (SYNC.user && SYNC.user.id !== was) setTimeout(() => pullAndMerge(), 0);
+    const changed = (SYNC.user && SYNC.user.id) !== was;
+    if (changed) { SYNC.checked = false; SYNC.admin = false; SYNC.member = null; }
+    if (SYNC.user && changed) setTimeout(async () => { await checkMember(); if (!R) render(); pullAndMerge(); }, 0);
     if (!SYNC.user) setSync('off');
     // متعملش render وسط جولة مذاكرة؛ الشاشة هتتحدث لما تخلص
-    if (!R && (event === 'INITIAL_SESSION' || event === 'USER_UPDATED' || (SYNC.user && SYNC.user.id) !== was)) setTimeout(render, 0);
+    if (!R && (event === 'INITIAL_SESSION' || event === 'USER_UPDATED' || changed)) setTimeout(render, 0);
   });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pullAndMerge(); else if (SYNC.user) pushNow(); });
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState !== 'visible') { if (SYNC.user) pushNow(); return; }
+    // اللي مستني الموافقة: نشوف لو المدير وافق وهو برّه الصفحة
+    if (SYNC.user && SYNC.checked && !approved()) { await checkMember(); if (!R) render(); }
+    pullAndMerge();
+    if (SYNC.admin && typeof loadAdmin === 'function') loadAdmin();
+  });
   window.addEventListener('online', () => pullAndMerge());
 }
