@@ -1,0 +1,1622 @@
+[
+{
+"id": "w0",
+"w": "data",
+"m": "بيانات",
+"ex": "We collect data every day.",
+"exa": "بنجمع البيانات كل يوم.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w1",
+"w": "dataset",
+"m": "مجموعة بيانات (جدول كامل)",
+"ex": "This dataset has 10,000 rows.",
+"exa": "مجموعة البيانات دي فيها 10,000 صف.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w2",
+"w": "database",
+"m": "قاعدة بيانات",
+"ex": "All the orders are in the database.",
+"exa": "كل الأوردرات موجودة في قاعدة البيانات.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w3",
+"w": "table",
+"m": "جدول",
+"ex": "Open the table and check the columns.",
+"exa": "افتح الجدول وراجع الأعمدة.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w4",
+"w": "row",
+"m": "صف",
+"ex": "Each row is one customer.",
+"exa": "كل صف هو عميل واحد.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w5",
+"w": "column",
+"m": "عمود",
+"ex": "The price column is empty.",
+"exa": "عمود السعر فاضي.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w6",
+"w": "field",
+"m": "حقل",
+"ex": "Fill in the name field.",
+"exa": "اكتب الاسم في حقل السم.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w7",
+"w": "record",
+"m": "سجل (صف واحد كامل)",
+"ex": "We keep one record for each order.",
+"exa": "بنحتفظ بسجل واحد لكل أوردر.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w8",
+"w": "value",
+"m": "قيمة",
+"ex": "This value is wrong.",
+"exa": "القيمة دي غلط.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w9",
+"w": "missing value",
+"m": "قيمة ناقصة",
+"ex": "The age column has missing values.",
+"exa": "عمود السن فيه قيم ناقصة.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w10",
+"w": "outlier",
+"m": "قيمة شاذة (بعيدة عن الباقي)",
+"ex": "This outlier makes the average too high.",
+"exa": "القيمة الشاذة دي بتخلي المتوسط عالي أوي.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w11",
+"w": "duplicate",
+"m": "مكرر",
+"ex": "Delete the duplicate rows.",
+"exa": "امسح الصفوف المكررة.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w12",
+"w": "clean the data",
+"m": "ينضّف البيانات",
+"ex": "I clean the data before the analysis.",
+"exa": "أنا بنضّف البيانات قبل التحليل.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w13",
+"w": "analysis",
+"m": "تحليل",
+"ex": "The analysis shows a clear trend.",
+"exa": "التحليل بيوضّح اتجاه واضح.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w14",
+"w": "trend",
+"m": "اتجاه عام",
+"ex": "Sales show an upward trend.",
+"exa": "المبيعات بتظهر اتجاه طالع لفوق.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w15",
+"w": "average",
+"m": "المتوسط",
+"ex": "The average price is 50 dollars.",
+"exa": "متوسط السعر 50 دولار.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w16",
+"w": "distribution",
+"m": "توزيع",
+"ex": "The distribution is not normal.",
+"exa": "التوزيع مش طبيعي.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w17",
+"w": "sample",
+"m": "عينة (جزء من البيانات)",
+"ex": "We tested a sample of 500 users.",
+"exa": "جرّبنا عينة من 500 مستخدم.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w18",
+"w": "report",
+"m": "تقرير",
+"ex": "I send a report every Monday.",
+"exa": "بابعت تقرير كل يوم اتنين.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w19",
+"w": "dashboard",
+"m": "لوحة معلومات",
+"ex": "The dashboard shows today's numbers.",
+"exa": "لوحة المعلومات بتعرض أرقام النهارده.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w20",
+"w": "chart",
+"m": "رسم بياني",
+"ex": "Add a chart to the report.",
+"exa": "ضيف رسم بياني للتقرير.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w21",
+"w": "insight",
+"m": "فكرة مفيدة تستخلصها من البيانات",
+"ex": "The data gives us useful insights.",
+"exa": "البيانات بتدّينا أفكار مفيدة.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w22",
+"w": "metric",
+"m": "مقياس (رقم بنقيس بيه)",
+"ex": "Revenue is our most important metric.",
+"exa": "الإيرادات هي أهم مقياس عندنا.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w23",
+"w": "KPI",
+"m": "مؤشر أداء رئيسي",
+"ex": "Our KPI for this month is 95%.",
+"exa": "مؤشر الأداء بتاعنا الشهر ده 95%.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w24",
+"w": "forecast",
+"m": "توقّع للمستقبل",
+"ex": "The forecast says sales will grow.",
+"exa": "التوقّع بيقول إن المبيعات هتزيد.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w25",
+"w": "accuracy",
+"m": "دقة",
+"ex": "The model has 90% accuracy.",
+"exa": "دقة الموديل 90%.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w26",
+"w": "summary",
+"m": "ملخص",
+"ex": "Write a short summary of the results.",
+"exa": "اكتب ملخص قصير للنتايج.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w27",
+"w": "source",
+"m": "المصدر",
+"ex": "Always check the data source.",
+"exa": "اتأكد دايمًا من مصدر البيانات.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w28",
+"w": "filter",
+"m": "فلتر / تصفية",
+"ex": "Filter the table by date.",
+"exa": "صفّي الجدول حسب التاريخ.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w29",
+"w": "sort",
+"m": "يرتّب",
+"ex": "Sort the list from high to low.",
+"exa": "رتّب القائمة من الأعلى للأقل.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w30",
+"w": "query",
+"m": "استعلام (طلب بيانات من الداتابيز)",
+"ex": "This query returns all users.",
+"exa": "الاستعلام ده بيرجّع كل المستخدمين.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w31",
+"w": "percentage",
+"m": "نسبة مئوية",
+"ex": "Only 20 percent of users clicked.",
+"exa": "20% بس من المستخدمين ضغطوا عليه.",
+"sec": "البيانات والتحليل",
+"secEn": "Data & Analysis",
+"ph": false
+},
+{
+"id": "w32",
+"w": "model",
+"m": "نموذج",
+"ex": "We trained a new model.",
+"exa": "دربنا نموذج جديد.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w33",
+"w": "train",
+"m": "يدرّب",
+"ex": "We train the model on old data.",
+"exa": "بندرّب الموديل على بيانات قديمة.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w34",
+"w": "training data",
+"m": "بيانات التدريب",
+"ex": "The training data must be clean.",
+"exa": "لازم بيانات التدريب تكون نضيفة.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w35",
+"w": "test",
+"m": "يختبر",
+"ex": "We test the model on new data.",
+"exa": "بنختبر الموديل على بيانات جديدة.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w36",
+"w": "prediction",
+"m": "تنبؤ",
+"ex": "The prediction was correct.",
+"exa": "التنبؤ كان صح.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w37",
+"w": "feature",
+"m": "خاصية / متغير داخل في الحساب",
+"ex": "Age is an important feature.",
+"exa": "السن خاصية مهمة.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w38",
+"w": "target",
+"m": "الهدف اللي عايزين نتوقعه",
+"ex": "The target is the final price.",
+"exa": "الهدف هو السعر النهائي.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w39",
+"w": "label",
+"m": "التصنيف الصحيح للبيانات",
+"ex": "Each image has a label.",
+"exa": "كل صورة ليها تصنيف.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w40",
+"w": "algorithm",
+"m": "خوارزمية (طريقة حساب)",
+"ex": "This algorithm is faster.",
+"exa": "الخوارزمية دي أسرع.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w41",
+"w": "machine learning",
+"m": "تعلّم الآلة",
+"ex": "Machine learning finds patterns in data.",
+"exa": "تعلّم الآلة بيلاقي أنماط في البيانات.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w42",
+"w": "deep learning",
+"m": "التعلّم العميق",
+"ex": "Deep learning needs a lot of data.",
+"exa": "التعلّم العميق محتاج بيانات كتير.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w43",
+"w": "neural network",
+"m": "شبكة عصبية",
+"ex": "A neural network has many layers.",
+"exa": "الشبكة العصبية فيها طبقات كتير.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w44",
+"w": "classification",
+"m": "تصنيف (يختار فئة)",
+"ex": "Classification decides: spam or not spam.",
+"exa": "التصنيف بيقرر: سبام ولا مش سبام.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w45",
+"w": "regression",
+"m": "انحدار (يتوقع رقم)",
+"ex": "Regression predicts a number, like the price.",
+"exa": "الانحدار بيتوقع رقم، زي السعر.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w46",
+"w": "underfitting",
+"m": "النموذج ضعيف ومبسّط زيادة",
+"ex": "Underfitting means the model is too simple.",
+"exa": "الـ Underfitting معناه إن الموديل بسيط زيادة عن اللزوم.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w47",
+"w": "hyperparameter",
+"m": "إعداد بتظبطه انت قبل التدريب",
+"ex": "We changed one hyperparameter.",
+"exa": "غيّرنا إعداد واحد (hyperparameter).",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w48",
+"w": "cross-validation",
+"m": "تحقق متقاطع (تقييم أعدل)",
+"ex": "Cross-validation gives a fair score.",
+"exa": "التحقق المتقاطع بيدّي نتيجة عادلة.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w49",
+"w": "LLM",
+"m": "نموذج لغوي كبير زي ChatGPT",
+"ex": "An LLM can write and translate text.",
+"exa": "الـ LLM يقدر يكتب ويترجم نصوص.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w50",
+"w": "prompt",
+"m": "الطلب أو السؤال اللي بتكتبه للموديل",
+"ex": "Write a clear prompt.",
+"exa": "اكتب برومبت واضح.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w51",
+"w": "token",
+"m": "أصغر وحدة نص الموديل بيقراها",
+"ex": "The text is 500 tokens long.",
+"exa": "النص طوله 500 توكن.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w52",
+"w": "embedding",
+"m": "تحويل النص لأرقام بتشيل المعنى",
+"ex": "Embeddings help us find similar texts.",
+"exa": "الـ Embeddings بتساعدنا نلاقي نصوص متشابهة.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w53",
+"w": "fine-tuning",
+"m": "تظبيط موديل جاهز على بياناتك",
+"ex": "Fine-tuning makes the model better for our work.",
+"exa": "الـ Fine-tuning بيخلي الموديل أحسن لشغلنا.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w54",
+"w": "RAG",
+"m": "الموديل يدور في ملفاتك الأول ثم يجاوب",
+"ex": "RAG answers from our own documents.",
+"exa": "الـ RAG بيجاوب من مستنداتنا احنا.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w55",
+"w": "hallucination",
+"m": "معلومة غلط الموديل بيألفها",
+"ex": "Check the answer, it may be a hallucination.",
+"exa": "راجع الإجابة، ممكن تكون هلوسة.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w56",
+"w": "inference",
+"m": "تشغيل الموديل للحصول على إجابة",
+"ex": "Inference takes two seconds.",
+"exa": "الـ Inference بياخد ثانيتين.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w57",
+"w": "context window",
+"m": "حجم النص اللي الموديل شايفه مرة واحدة",
+"ex": "The file is bigger than the context window.",
+"exa": "الملف أكبر من الـ context window.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w58",
+"w": "API",
+"m": "واجهة برمجية (طريقة تكلم بيها نظام)",
+"ex": "We call the model through an API.",
+"exa": "بنكلّم الموديل من خلال API.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w59",
+"w": "agent",
+"m": "وكيل ذكي ينفّذ خطوات لوحده",
+"ex": "The agent books the ticket for you.",
+"exa": "الوكيل بيحجزلك التذكرة.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w60",
+"w": "automation",
+"m": "أتمتة (تشغيل الشغل لوحده)",
+"ex": "Automation saves me two hours a day.",
+"exa": "الأتمتة بتوفّر عليا ساعتين في اليوم.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w61",
+"w": "annotation",
+"m": "تعليم البيانات (تسمية صح)",
+"ex": "Annotation is slow but important.",
+"exa": "الـ Annotation بطيء بس مهم.",
+"sec": "الذكاء الاصطناعي وتعلّم الآلة",
+"secEn": "Ai & Machine Learning",
+"ph": false
+},
+{
+"id": "w62",
+"w": "deployment",
+"m": "نشر الموديل علشان يشتغل",
+"ex": "Deployment is next week.",
+"exa": "النشر الأسبوع الجاي.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w63",
+"w": "code",
+"m": "كود برمجي",
+"ex": "The code works fine.",
+"exa": "الكود شغال كويس.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w64",
+"w": "script",
+"m": "سكربت (كود صغير بيشتغل لوحده)",
+"ex": "I wrote a small script to clean the files.",
+"exa": "كتبت سكربت صغير ينضّف الملفات.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w65",
+"w": "function",
+"m": "دالة",
+"ex": "This function returns a number.",
+"exa": "الدالة دي بترجّع رقم.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w66",
+"w": "bug",
+"m": "خطأ في الكود",
+"ex": "There is a bug in the code.",
+"exa": "فيه خطأ في الكود.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w67",
+"w": "debug",
+"m": "يصلّح الأخطاء",
+"ex": "I need one hour to debug this.",
+"exa": "محتاج ساعة علشان أصلّح الخطأ ده.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w68",
+"w": "library",
+"m": "مكتبة برمجية جاهزة",
+"ex": "Pandas is a Python library.",
+"exa": "Pandas مكتبة بايثون.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w69",
+"w": "Python",
+"m": "لغة بايثون",
+"ex": "I use Python every day.",
+"exa": "باستخدم بايثون كل يوم.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w70",
+"w": "SQL",
+"m": "لغة التعامل مع قواعد البيانات",
+"ex": "Write an SQL query to get the sales.",
+"exa": "اكتب استعلام SQL يجيب المبيعات.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w71",
+"w": "server",
+"m": "سيرفر / خادم",
+"ex": "The model runs on a server.",
+"exa": "الموديل شغال على سيرفر.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w72",
+"w": "cloud",
+"m": "الحوسبة السحابية",
+"ex": "All our data is in the cloud.",
+"exa": "كل بياناتنا على الكلاود.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w73",
+"w": "pipeline",
+"m": "خط معالجة بيمشي خطوة خطوة",
+"ex": "The pipeline runs every night.",
+"exa": "الـ Pipeline بتشتغل كل ليلة.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w74",
+"w": "ETL",
+"m": "سحب البيانات وتحويلها وتحميلها",
+"ex": "The ETL job failed last night.",
+"exa": "شغل الـ ETL فشل إمبارح بالليل.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w75",
+"w": "version",
+"m": "إصدار",
+"ex": "Use the latest version.",
+"exa": "استخدم آخر إصدار.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w76",
+"w": "backup",
+"m": "نسخة احتياطية",
+"ex": "Make a backup before you change it.",
+"exa": "اعمل نسخة احتياطية قبل ما تغيّر.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w77",
+"w": "access",
+"m": "صلاحية دخول",
+"ex": "I don't have access to that folder.",
+"exa": "معنديش صلاحية دخول للمجلد ده.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w78",
+"w": "permission",
+"m": "تصريح",
+"ex": "Ask IT for permission.",
+"exa": "اطلب تصريح من الـIT.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w79",
+"w": "file",
+"m": "ملف",
+"ex": "Send me the file.",
+"exa": "ابعتلي الملف.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w80",
+"w": "folder",
+"m": "مجلد",
+"ex": "Save it in the shared folder.",
+"exa": "احفظه في المجلد المشترك.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w81",
+"w": "spreadsheet",
+"m": "شيت إكسل",
+"ex": "Update the spreadsheet with today's numbers.",
+"exa": "حدّث الشيت بأرقام النهارده.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w82",
+"w": "formula",
+"m": "معادلة",
+"ex": "This formula gives the total.",
+"exa": "المعادلة دي بتدّي الإجمالي.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w83",
+"w": "integrate",
+"m": "يربط نظامين مع بعض",
+"ex": "We integrate the agent with the LMS.",
+"exa": "بنربط الوكيل مع الـLMS.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w84",
+"w": "tool",
+"m": "أداة",
+"ex": "This tool saves me time.",
+"exa": "الأداة دي بتوفّر عليا وقت.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w85",
+"w": "documentation",
+"m": "شرح ومراجع للكود",
+"ex": "Read the documentation first.",
+"exa": "اقرا التوثيق الأول.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w86",
+"w": "code review",
+"m": "مراجعة الكود قبل الدمج",
+"ex": "We do a code review before merging.",
+"exa": "بنعمل مراجعة للكود قبل الدمج.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w87",
+"w": "merge",
+"m": "يدمج التعديلات في الكود",
+"ex": "I will merge the branch today.",
+"exa": "هدمج الفرع النهارده.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w88",
+"w": "repository",
+"m": "مكان الكود المحفوظ",
+"ex": "The code is in the repository.",
+"exa": "الكود موجود في الـrepository.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w89",
+"w": "notebook",
+"m": "ملف تجارب بايثون",
+"ex": "I run the analysis in a notebook.",
+"exa": "باشغّل التحليل في نوتبوك.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w90",
+"w": "package",
+"m": "حزمة برمجية جاهزة",
+"ex": "Install the package first.",
+"exa": "نزّل الحزمة الأول.",
+"sec": "الأدوات وهندسة البيانات",
+"secEn": "Tools & Data Engineering",
+"ph": false
+},
+{
+"id": "w91",
+"w": "download",
+"m": "ينزّل ملف",
+"ex": "Download the file and open it.",
+"exa": "نزّل الملف وافتحه.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w92",
+"w": "meeting",
+"m": "اجتماع",
+"ex": "I have a meeting at 10.",
+"exa": "عندي اجتماع الساعة 10.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w93",
+"w": "agenda",
+"m": "جدول أعمال الاجتماع",
+"ex": "The agenda has three items.",
+"exa": "جدول الأعمال فيه تلات نقط.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w94",
+"w": "minutes",
+"m": "محضر الاجتماع",
+"ex": "Can you take the minutes?",
+"exa": "ينفع تكتب محضر الاجتماع؟",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w95",
+"w": "action item",
+"m": "مهمة مطلوبة بعد الاجتماع",
+"ex": "My action item is to send the report.",
+"exa": "المهمة المطلوبة مني إني أبعت التقرير.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w96",
+"w": "deadline",
+"m": "الموعد النهائي",
+"ex": "The deadline is Sunday.",
+"exa": "الموعد النهائي يوم الأحد.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w97",
+"w": "deliverable",
+"m": "اللي المفروض تسلّمه",
+"ex": "The first deliverable is a dashboard.",
+"exa": "أول تسليم هو لوحة معلومات.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w98",
+"w": "scope",
+"m": "نطاق العمل",
+"ex": "That change is out of scope.",
+"exa": "التغيير ده برّه نطاق الشغل.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w99",
+"w": "requirement",
+"m": "متطلب",
+"ex": "The client sent new requirements.",
+"exa": "العميل بعت متطلبات جديدة.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w100",
+"w": "stakeholder",
+"m": "صاحب مصلحة في المشروع",
+"ex": "I will update the stakeholders.",
+"exa": "هحدّث أصحاب المصلحة.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w101",
+"w": "client",
+"m": "العميل",
+"ex": "The client liked the demo.",
+"exa": "العميل حب العرض التجريبي.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w102",
+"w": "feedback",
+"m": "ملاحظات ورأي",
+"ex": "Thanks for the feedback.",
+"exa": "شكرًا على الملاحظات.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w103",
+"w": "update",
+"m": "تحديث / مستجدات",
+"ex": "Here is a quick update.",
+"exa": "ده تحديث سريع.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w104",
+"w": "escalate",
+"m": "تصعّد المشكلة لحد أعلى",
+"ex": "If it is blocked, escalate it.",
+"exa": "لو متوقفة، صعّدها.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w105",
+"w": "align",
+"m": "تتفقوا وتتزامنوا",
+"ex": "Let's align before Friday.",
+"exa": "خلينا نتفق قبل الجمعة.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w106",
+"w": "sync",
+"m": "اجتماع سريع للمزامنة",
+"ex": "We have a quick sync at 9.",
+"exa": "عندنا اجتماع سريع الساعة 9.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w107",
+"w": "follow up",
+"m": "يتابع",
+"ex": "I will follow up tomorrow.",
+"exa": "هتابع بكرة.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w108",
+"w": "timeline",
+"m": "الجدول الزمني",
+"ex": "The timeline is too tight.",
+"exa": "الجدول الزمني ضيّق أوي.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w109",
+"w": "milestone",
+"m": "مرحلة إنجاز",
+"ex": "We finished the first milestone.",
+"exa": "خلّصنا أول مرحلة.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w110",
+"w": "kickoff",
+"m": "بداية المشروع",
+"ex": "The kickoff meeting is Monday.",
+"exa": "اجتماع بداية المشروع يوم الاتنين.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w111",
+"w": "budget",
+"m": "ميزانية",
+"ex": "The budget is limited.",
+"exa": "الميزانية محدودة.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w112",
+"w": "revenue",
+"m": "إيرادات",
+"ex": "Revenue grew 20% this quarter.",
+"exa": "الإيرادات زادت 20% الربع ده.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w113",
+"w": "cost",
+"m": "تكلفة",
+"ex": "The cost is too high.",
+"exa": "التكلفة عالية أوي.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w114",
+"w": "profit",
+"m": "ربح",
+"ex": "We need to increase profit.",
+"exa": "لازم نزوّد الربح.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w115",
+"w": "ROI",
+"m": "العائد على الاستثمار",
+"ex": "The ROI is not clear yet.",
+"exa": "العائد على الاستثمار لسه مش واضح.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w116",
+"w": "target",
+"m": "الهدف الرقمي",
+"ex": "Our sales target is 100k.",
+"exa": "هدف مبيعاتنا 100 ألف.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w117",
+"w": "quarter",
+"m": "ربع سنة",
+"ex": "Q4 ends in December.",
+"exa": "الربع الرابع بيخلص في ديسمبر.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w118",
+"w": "decision",
+"m": "قرار",
+"ex": "We need a decision today.",
+"exa": "محتاجين قرار النهارده.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w119",
+"w": "approve",
+"m": "يوافق",
+"ex": "Please approve the plan.",
+"exa": "وافق على الخطة لو سمحت.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w120",
+"w": "estimate",
+"m": "تقدير",
+"ex": "Give me a rough estimate.",
+"exa": "اديني تقدير تقريبي.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w121",
+"w": "issue",
+"m": "مشكلة",
+"ex": "We have an issue with the server.",
+"exa": "عندنا مشكلة في السيرفر.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w122",
+"w": "risk",
+"m": "خطر / مخاطرة",
+"ex": "What is the risk here?",
+"exa": "إيه الخطر هنا؟",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w123",
+"w": "solution",
+"m": "حل",
+"ex": "I found a simple solution.",
+"exa": "لقيت حل بسيط.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w124",
+"w": "propose",
+"m": "يقترح",
+"ex": "I propose a new plan.",
+"exa": "بقترح خطة جديدة.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w125",
+"w": "agreement",
+"m": "اتفاق",
+"ex": "We reached an agreement.",
+"exa": "وصلنا لاتفاق.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w126",
+"w": "contract",
+"m": "عقد",
+"ex": "The contract is signed.",
+"exa": "العقد اتوقّع.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w127",
+"w": "invoice",
+"m": "فاتورة",
+"ex": "Send the invoice to finance.",
+"exa": "ابعت الفاتورة للحسابات.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w128",
+"w": "salary",
+"m": "راتب",
+"ex": "The salary is paid monthly.",
+"exa": "الراتب بيتدفع شهريًا.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w129",
+"w": "remote work",
+"m": "عمل عن بعد",
+"ex": "Remote work saves me time.",
+"exa": "الشغل عن بُعد بيوفّر عليا وقت.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w130",
+"w": "onboarding",
+"m": "تهيئة الموظف الجديد",
+"ex": "Onboarding takes one week.",
+"exa": "تهيئة الموظف بتاخد أسبوع.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w131",
+"w": "responsibility",
+"m": "مسؤولية",
+"ex": "Data quality is my responsibility.",
+"exa": "جودة البيانات مسؤوليتي.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w132",
+"w": "task",
+"m": "مهمة",
+"ex": "This task is almost done.",
+"exa": "المهمة دي قربت تخلص.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w133",
+"w": "schedule",
+"m": "جدول مواعيد",
+"ex": "The schedule changed.",
+"exa": "الجدول اتغيّر.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w134",
+"w": "standup",
+"m": "اجتماع سريع للفريق أول اليوم",
+"ex": "We have a standup at 9 every morning.",
+"exa": "عندنا ستاند أب الساعة 9 كل صباح.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w135",
+"w": "one-on-one",
+"m": "اجتماع ثنائي مع المدير",
+"ex": "I have a one-on-one with my manager today.",
+"exa": "عندي اجتماع فردي مع مديري النهارده.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w136",
+"w": "EOD",
+"m": "قبل نهاية اليوم",
+"ex": "I will finish it by EOD.",
+"exa": "هخلّصه قبل نهاية اليوم.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w137",
+"w": "loop in",
+"m": "يضيف حد في المحادثة",
+"ex": "Please loop in the client.",
+"exa": "ضيف العميل في المحادثة لو سمحت.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w138",
+"w": "bandwidth",
+"m": "وقت وطاقة متاحة للشغل",
+"ex": "I don't have the bandwidth this week.",
+"exa": "معنديش وقت ولا طاقة الأسبوع ده.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w139",
+"w": "takeaway",
+"m": "أهم نقطة تخرج بيها",
+"ex": "The main takeaway is clear.",
+"exa": "أهم نقطة واضحة.",
+"sec": "البيزنس والشغل",
+"secEn": "Business & Work",
+"ph": false
+},
+{
+"id": "w140",
+"w": "Can you repeat that, please?",
+"m": "ممكن تعيد الكلام تاني؟",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w141",
+"w": "Sorry, I didn't catch that.",
+"m": "معلش، مفهمتش (ملاحقتش أسمع).",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w142",
+"w": "Let me make sure I understand: you mean ... ?",
+"m": "خليني أتأكد إني فاهم: قصدك إن ... ؟",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w143",
+"w": "Can we move the meeting to Sunday?",
+"m": "ينفع نأجل الاجتماع للحد؟",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w144",
+"w": "I'll send you an update by end of day.",
+"m": "هبعتلك تحديث قبل نهاية اليوم.",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w145",
+"w": "Just to confirm, the meeting is at 4 PM, right?",
+"m": "للتأكيد بس، الاجتماع الساعة 4 العصر، صح؟",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w146",
+"w": "It will take about two hours.",
+"m": "هياخد حوالي ساعتين.",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w147",
+"w": "I'm working on it. I'll share an update tomorrow.",
+"m": "شغال عليه، وهبعتلك تحديث بكرة.",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w148",
+"w": "The task is done. Please review it.",
+"m": "المهمة خلصت، من فضلك راجعها.",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w149",
+"w": "I have a question about the requirements.",
+"m": "عندي سؤال بخصوص المتطلبات.",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w150",
+"w": "Could you explain this part in more detail?",
+"m": "ينفع تشرح الجزء ده بتفصيل أكتر؟",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w151",
+"w": "I'm not sure yet. Let me check and get back to you.",
+"m": "مش متأكد لسه، خليني أشوف وأرد عليك.",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w152",
+"w": "Thanks for your feedback, I'll fix it today.",
+"m": "شكرًا على ملاحظاتك، هصلحها النهاردة.",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w153",
+"w": "Can you send me the file, please?",
+"m": "ممكن تبعتلي الملف من فضلك؟",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w154",
+"w": "Could we have a quick call?",
+"m": "ينفع نعمل مكالمة سريعة؟",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w155",
+"w": "I'll send you the file after the meeting.",
+"m": "هبعتلك الملف بعد الاجتماع.",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w156",
+"w": "Can you help me with this task?",
+"m": "ممكن تساعدني في المهمة دي؟",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w157",
+"w": "I'm still waiting for the data.",
+"m": "لسه مستني الداتا.",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w158",
+"w": "The numbers are not final yet.",
+"m": "الأرقام لسه مش نهائية.",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w159",
+"w": "Sorry for the late reply.",
+"m": "آسف على التأخير في الرد.",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w160",
+"w": "Can we schedule a meeting next week?",
+"m": "ينفع نحدد اجتماع الأسبوع الجاي؟",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+},
+{
+"id": "w161",
+"w": "I didn't understand the last part.",
+"m": "مفهمتش الجزء الأخير.",
+"ex": "",
+"exa": "",
+"sec": "جمل جاهزة للشغل",
+"secEn": "Ready-To-Use Phrases",
+"ph": true
+}
+]
