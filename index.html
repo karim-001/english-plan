@@ -127,7 +127,8 @@ nav.tabs button.on{color:var(--acc);font-weight:500}
 .chip{min-height:32px;border:1px solid var(--line2);background:transparent;color:var(--ink2);border-radius:8px;padding:4px 12px;font-size:13px;font-variant-numeric:tabular-nums;transition:background-color .15s var(--ease),color .15s var(--ease)}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
-input[type=text],input[type=search],input[type=email],input[type=password],input[type=tel],select{font:inherit;color:inherit;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;width:100%}
+/* 16px على الأقل: الآيفون بيعمل zoom لوحده لو خط الخانة أصغر من 16 */
+input[type=text],input[type=search],input[type=email],input[type=password],input[type=tel],select{font:inherit;font-size:16px;color:inherit;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;width:100%}
 input::placeholder{color:var(--muted)}
 input[dir=ltr]{text-align:end}
 input:focus,select:focus{outline:2px solid var(--acc);outline-offset:0}
@@ -1687,7 +1688,7 @@ function authView() {
     <form onsubmit="event.preventDefault();authAction('${up ? 'up' : 'in'}')" novalidate>
       ${up ? nameFields() : ''}
       ${fld('sb-email', 'الإيميل', 'email', 'email', true)}
-      ${fld('sb-pass', 'كلمة السر', 'password', up ? 'new-password' : 'current-password', true, up ? '8 حروف على الأقل، فيها حروف وأرقام' : '')}
+      ${fld('sb-pass', 'كلمة السر', 'password', up ? 'new-password' : 'current-password', true, up ? '8 أو أكتر، حروف وأرقام' : '')}
       <div id="sb-msg" class="small msg" role="alert"></div>
       <button type="button" id="sb-resend" class="link" hidden onclick="resendConfirm()">ابعت إيميل التفعيل تاني</button>
       <button class="btn big" type="submit" style="margin-top:16px">${up ? 'اعمل الحساب' : 'دخول'}</button>

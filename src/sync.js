@@ -170,7 +170,7 @@ function authView() {
     <form onsubmit="event.preventDefault();authAction('${up ? 'up' : 'in'}')" novalidate>
       ${up ? nameFields() : ''}
       ${fld('sb-email', 'الإيميل', 'email', 'email', true)}
-      ${fld('sb-pass', 'كلمة السر', 'password', up ? 'new-password' : 'current-password', true, up ? '8 حروف على الأقل، فيها حروف وأرقام' : '')}
+      ${fld('sb-pass', 'كلمة السر', 'password', up ? 'new-password' : 'current-password', true, up ? '8 أو أكتر، حروف وأرقام' : '')}
       <div id="sb-msg" class="small msg" role="alert"></div>
       <button type="button" id="sb-resend" class="link" hidden onclick="resendConfirm()">ابعت إيميل التفعيل تاني</button>
       <button class="btn big" type="submit" style="margin-top:16px">${up ? 'اعمل الحساب' : 'دخول'}</button>
