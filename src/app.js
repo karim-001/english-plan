@@ -38,7 +38,7 @@ const STORE = (() => { try { localStorage.setItem('__t', '1'); localStorage.remo
 let S;
 try { S = Object.assign(DEFAULT(), JSON.parse(STORE.getItem(KEY) || 'null') || {}); } catch (e) { S = DEFAULT(); }
 S.settings = Object.assign(DEFAULT().settings, S.settings);
-const save = () => STORE.setItem(KEY, JSON.stringify(S));
+const save = () => { S.ts = Date.now(); STORE.setItem(KEY, JSON.stringify(S)); if (typeof onSaved === 'function') onSaved(); };
 const markActive = () => { const t = today(); if (!S.active.includes(t)) S.active.push(t); };
 
 function toast(msg) {
@@ -568,8 +568,9 @@ function viewMe() {
     <div class="chips">${[[0.7, 'بطيء'], [0.85, 'متوسط'], [1, 'عادي']].map(([r, t]) => `<button class="chip ${S.settings.rate === r ? 'on' : ''}" onclick="setSet('rate',${r});say('Hello, how are you today?')">${t}</button>`).join('')}</div>
     <p class="small muted">التغيير في عدد الكلمات بيبدأ من بكرة (أو دلوقتي لو لسه مبدأتش كلمات النهاردة).</p>
   </div>
-  <div class="card"><h2>نقل التقدم</h2>
-    <p class="small muted">تقدمك محفوظ في المتصفح ده بس. لو عايز تكمّل على جهاز تاني أو تاخد نسخة احتياطية، نزّل الملف وارفعه هناك.</p>
+  ${typeof syncCard === 'function' ? syncCard() : ''}
+  <div class="card"><h2>نسخة احتياطية</h2>
+    <p class="small muted">تقدر تنزّل ملف فيه كل تقدمك وترفعه تاني في أي وقت، حتى من غير حساب.</p>
     <div class="row"><button class="btn ghost" onclick="exportData()">نزّل نسخة من تقدمي</button>
     <label class="btn ghost">ارفع نسخة<input type="file" accept=".json" hidden onchange="importData(this.files[0])"></label>
     <button class="btn danger" onclick="resetAll()">ابدأ من الأول</button></div>
@@ -599,6 +600,7 @@ function resetAll() {
 
 // ===================== تشغيل =====================
 function boot() {
+  if (typeof initSync === 'function') initSync();
   $('#tabs').innerHTML = [['today', 'اليوم'], ['words', 'الكلمات'], ['grammar', 'الجرامر'], ['test', 'اختبارات'], ['me', 'تقدمي']]
     .map(([k, t]) => `<button data-tab="${k}" onclick="go('${k}')">${ICONS[k]}<span>${t}</span></button>`).join('');
   render();
