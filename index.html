@@ -281,6 +281,8 @@ body.locked{padding-bottom:32px}
 .msg.err{color:var(--bad)}
 .msg.ok{color:var(--ok)}
 .gate .link{align-self:center}
+.link[hidden]{display:none}
+#sb-resend{margin-top:8px}
 .acct{margin-bottom:8px}
 .acct bdi{text-align:end}
 
@@ -1687,6 +1689,7 @@ function authView() {
       ${fld('sb-email', 'الإيميل', 'email', 'email', true)}
       ${fld('sb-pass', 'كلمة السر', 'password', up ? 'new-password' : 'current-password', true, up ? '8 حروف على الأقل، فيها حروف وأرقام' : '')}
       <div id="sb-msg" class="small msg" role="alert"></div>
+      <button type="button" id="sb-resend" class="link" hidden onclick="resendConfirm()">ابعت إيميل التفعيل تاني</button>
       <button class="btn big" type="submit" style="margin-top:16px">${up ? 'اعمل الحساب' : 'دخول'}</button>
       ${up ? '' : `<button type="button" class="link" style="margin-top:16px" onclick="authAction('reset')">نسيت كلمة السر</button>`}
     </form></div>`;
@@ -1726,6 +1729,32 @@ async function contactTaken(email, phone) {
 const MAIL_LIMIT = 'اتبعت إيميلات كتير في الساعة دي. استنى شوية وجرب تاني، أو كلّم المدير.';
 const mailLimit = e => e && (e.code === 'over_email_send_rate_limit' || /email rate limit/i.test(e.message || ''));
 const dbDup = e => e && /database error|already used|duplicate|23505/i.test(e.message || '');
+// إعادة إرسال إيميل التفعيل: السيرفر بيعدّ (3 مرات لكل حساب، ودقيقة بين كل مرة)
+function showResend(left) {
+  const b = $('#sb-resend'); if (!b) return;
+  b.hidden = left === 0;
+  b.textContent = 'ابعت إيميل التفعيل تاني' + (left > 0 ? ` (فاضل ${left})` : '');
+}
+async function resendConfirm() {
+  const email = ($('#sb-email')?.value || '').trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) { msg('اكتب الإيميل اللي عملت بيه الحساب'); return; }
+  const b = $('#sb-resend'); if (b) b.disabled = true;
+  try {
+    const { data, error } = await SB.rpc('resend_confirm', { p_email: email });
+    if (error || !data) { msg('حصلت مشكلة، جرب تاني بعد شوية'); return; }
+    if (!data.allowed) {
+      if (data.reason === 'max') { msg('بعتنا إيميل التفعيل 3 مرات، ودي أقصى حاجة. بص في Spam، أو كلّم المدير.'); showResend(0); }
+      else if (data.reason === 'wait') msg(`استنى ${data.wait} ثانية وجرب تاني`);
+      else if (data.reason === 'confirmed') { msg('الإيميل ده متأكد خلاص، ادخل من «دخول».', 'ok'); showResend(0); }
+      else msg('مفيش حساب مستني تفعيل بالإيميل ده');
+      return;
+    }
+    const { error: e2 } = await SB.auth.resend({ type: 'signup', email, options: { emailRedirectTo: location.origin + location.pathname } });
+    if (e2) { msg(mailLimit(e2) ? MAIL_LIMIT : 'حصلت مشكلة: ' + e2.message); return; }
+    msg(data.left ? `بعتنا إيميل التفعيل تاني. تقدر تطلبه ${data.left === 1 ? 'مرة كمان' : data.left === 2 ? 'مرتين كمان' : data.left + ' مرات كمان'}.` : 'بعتنا إيميل التفعيل تاني، ودي آخر مرة.', 'ok');
+    showResend(data.left);
+  } finally { if (b) b.disabled = false; }
+}
 function msg(t, kind = 'err') { const o = $('#sb-msg'); if (o) { o.textContent = t; o.className = 'small msg ' + kind; } }
 function busy(on) { const b = $('.gate button[type=submit]'); if (b) b.disabled = on; }
 
@@ -1767,13 +1796,14 @@ async function authAction(kind) {
       if (error) { msg(/registered|exists/i.test(error.message) ? TAKEN.email : dbDup(error) ? TAKEN.both : mailLimit(error) ? MAIL_LIMIT : 'حصلت مشكلة: ' + error.message); return; }
       // Supabase بيرجّع نجاح وهمي لو الإيميل متسجل قبل كده؛ بنعرفه من إن الحساب ملوش identities
       if (data.user && Array.isArray(data.user.identities) && !data.user.identities.length) { msg(TAKEN.email); return; }
-      if (!data.session) msg('اتعمل الحساب. افتح الإيميل ودوس على لينك التأكيد، وبعدين ادخل من «دخول».', 'ok');
+      if (!data.session) { msg('اتعمل الحساب. افتح الإيميل ودوس على لينك التأكيد، وبعدين ادخل من «دخول». لو الإيميل موصلش، بص في Spam.', 'ok'); showResend(); }
     } else {
       if (!pass) { msg('اكتب كلمة السر'); return; }
       const { error } = await SB.auth.signInWithPassword({ email, password: pass });
       if (error && /invalid/i.test(error.message)) loginFailed();
       if (!error) STORE.setItem(LOCK_KEY, '0:0');
       if (error) msg(/rate|too many/i.test(error.message) ? 'محاولات كتير، استنى شوية وجرب تاني' : /invalid/i.test(error.message) ? 'الإيميل أو كلمة السر غلط' : /confirm/i.test(error.message) ? 'لسه مأكدتش الإيميل. افتح الإيميل ودوس على لينك التأكيد.' : 'حصلت مشكلة: ' + error.message);
+      if (error && /confirm/i.test(error.message)) showResend();
     }
   } catch (e) { msg('مفيش اتصال بالنت'); }
   finally { busy(false); }

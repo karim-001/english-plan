@@ -258,6 +258,8 @@ body.locked{padding-bottom:32px}
 .msg.err{color:var(--bad)}
 .msg.ok{color:var(--ok)}
 .gate .link{align-self:center}
+.link[hidden]{display:none}
+#sb-resend{margin-top:8px}
 .acct{margin-bottom:8px}
 .acct bdi{text-align:end}
 
