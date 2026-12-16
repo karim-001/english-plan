@@ -7,8 +7,14 @@ create schema if not exists reports;
 -- مفيش أي حد من الموقع (anon / authenticated) يقدر يوصل لها
 revoke all on schema reports from public, anon, authenticated;
 
-create or replace view reports.users_progress as
+-- drop الأول عشان أعمدة الاسم والموبايل اتضافت في الأول (create or replace مينفعش يغيّر ترتيب الأعمدة)
+drop view if exists reports.users_progress;
+
+create view reports.users_progress as
 select
+  trim(coalesce(u.raw_user_meta_data->>'first_name', '') || ' ' ||
+       coalesce(u.raw_user_meta_data->>'last_name', ''))               as "الاسم",
+  u.raw_user_meta_data->>'phone'                                       as "الموبايل",
   u.email                                                              as "الإيميل",
   u.created_at                                                         as "اتسجل إمتى",
   u.last_sign_in_at                                                    as "آخر دخول",

@@ -1,23 +1,31 @@
-// ===================== الحفظ الأونلاين (Supabase) =====================
-// الموقع بيشتغل عادي من غير نت؛ لو مسجل دخول، التقدم بيتزامن مع السيرفر.
+// ===================== الحساب والحفظ الأونلاين (Supabase) =====================
+// لازم تدخل بحساب عشان تستخدم الموقع. التقدم بيتحفظ على الجهاز الأول وبيتزامن مع الحساب.
 const SB = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && window.supabase)
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
   : null;
-const SYNC = { user: null, status: 'off', last: null, timer: null, busy: false, msg: '' };
+const SYNC = { user: null, ready: false, status: 'off', last: null, timer: null, busy: false, msg: '' };
+// آخر حساب دخل على الجهاز ده: بيسمح بالمذاكرة من غير نت لو المكتبة متحملتش
+const OWNER_KEY = 'english-plan-owner';
+let AUTHMODE = 'in';
 
 function setSync(status, msg) {
   SYNC.status = status; SYNC.msg = msg || '';
   const el = $('#sync'); if (!el) return;
-  const map = { off: '', ok: '☁️ متزامن', saving: '☁️ بيحفظ...', err: '⚠️ مش متزامن', offline: '⚠️ مفيش نت' };
-  el.textContent = map[status] || ''; el.title = SYNC.msg;
+  const map = { off: '', ok: [UI.cloud, 'متزامن'], saving: [UI.cloud, 'بيحفظ'], err: [UI.cloudOff, 'مش متزامن'], offline: [UI.cloudOff, 'مفيش نت'] };
+  const m = map[status];
+  el.innerHTML = m ? `${m[0]}<span class="lbl">${m[1]}</span>` : ''; el.title = SYNC.msg || (m ? m[1] : '');
 }
 
 // دمج تقدمين (الجهاز + السيرفر) من غير ما حاجة تضيع
 function mergeState(a, b) {
   if (!a) return b; if (!b) return a;
+  const take = x => Object.assign(DEFAULT(), x, { plan: x.plan && x.plan.date === today() ? x.plan : null });
+  // مسح مقصود (ابدأ من الأول أو رفع نسخة) أحدث من آخر حفظ في الناحية التانية: هو اللي يمشي
+  if ((b.resetAt || 0) > (a.ts || 0)) return take(b);
+  if ((a.resetAt || 0) > (b.ts || 0)) return a;
   // جهاز جديد لسه مفيهوش تقدم: ناخد اللي على السيرفر زي ما هو
   const fresh = s => !Object.keys(s.words || {}).length && !Object.keys(s.grammar || {}).length && !(s.history || []).length;
-  if (fresh(a) && !fresh(b)) return Object.assign(DEFAULT(), b, { plan: b.plan && b.plan.date === today() ? b.plan : null });
+  if (fresh(a) && !fresh(b)) return take(b);
   if (fresh(b)) return a;
   const newer = (b.ts || 0) > (a.ts || 0) ? b : a;
   const out = Object.assign(DEFAULT(), newer);
@@ -47,6 +55,7 @@ function mergeState(a, b) {
     });
   } else out.plan = [pa, pb].filter(Boolean).sort((p, q) => q.date.localeCompare(p.date))[0] || null;
   out.settings = Object.assign(DEFAULT().settings, newer.settings);
+  out.resetAt = Math.max(a.resetAt || 0, b.resetAt || 0) || undefined;
   out.ts = Math.max(a.ts || 0, b.ts || 0);
   return out;
 }
@@ -54,19 +63,25 @@ function mergeState(a, b) {
 async function pullAndMerge() {
   if (!SB || !SYNC.user) return;
   if (!navigator.onLine) { setSync('offline'); return; }
+  // تقدم حساب تاني كان على الجهاز ده: ميتدمجش مع الحساب ده
+  if (S.owner && S.owner !== SYNC.user.id) S = DEFAULT();
+  S.owner = SYNC.user.id;
   const { data, error } = await SB.from('progress').select('data').eq('user_id', SYNC.user.id).maybeSingle();
   if (error) { setSync('err', error.message); return; }
   if (data && data.data) {
-    const merged = mergeState(S, data.data);
-    S = merged; STORE.setItem(KEY, JSON.stringify(S));
+    S = mergeState(S, data.data); S.owner = SYNC.user.id;
+    STORE.setItem(KEY, JSON.stringify(S));
     if (!R) render();
   }
   await pushNow();
 }
 
-async function pushNow() {
-  if (!SB || !SYNC.user || SYNC.busy) return;
+// force: يستنى لو فيه رفع شغال بدل ما يتخطى
+async function pushNow(force) {
+  if (!SB || !SYNC.user) return;
+  if (SYNC.busy) { if (!force) return; while (SYNC.busy) await new Promise(r => setTimeout(r, 100)); }
   if (!navigator.onLine) { setSync('offline'); return; }
+  clearTimeout(SYNC.timer);
   SYNC.busy = true; setSync('saving');
   const { error } = await SB.from('progress').upsert({ user_id: SYNC.user.id, data: S, updated_at: new Date().toISOString() });
   SYNC.busy = false;
@@ -80,62 +95,163 @@ function onSaved() {
   clearTimeout(SYNC.timer); SYNC.timer = setTimeout(pushNow, 2000);
 }
 
+// ---------- شاشة الدخول ----------
+const hasProfile = u => { const m = (u && u.user_metadata) || {}; return !!(m.first_name && m.last_name && m.phone); };
+const fld = (id, label, type, ac, ltr, ph = '', val = '') =>
+  `<label class="fld"><span>${label}</span><input id="${id}" type="${type}" autocomplete="${ac}" ${ltr ? 'dir="ltr"' : ''} ${ph ? `placeholder="${ph}"` : ''} value="${esc(val)}"></label>`;
+const nameFields = (m = {}) => `<div class="fld-row">${fld('sb-first', 'الاسم الأول', 'text', 'given-name', false, '', m.first_name)}${fld('sb-last', 'الاسم الأخير', 'text', 'family-name', false, '', m.last_name)}</div>
+  ${fld('sb-phone', 'رقم الموبايل', 'tel', 'tel', true, '01012345678', m.phone)}`;
+
+// بترجع نص فاضي لو الموقع مفتوح، أو الشاشة اللي لازم تظهر بداله
+function gateView() {
+  if (!SB) return STORE.getItem(OWNER_KEY) ? '' : `<div class="gate card"><h2>محتاج نت</h2>
+    <p class="small muted">أول مرة لازم تكون متصل بالنت عشان تدخل بحسابك. اتأكد من النت وجرب تاني.</p>
+    <button class="btn big" onclick="location.reload()">جرب تاني</button></div>`;
+  if (!SYNC.ready) return '<div class="gate"></div>';
+  if (!SYNC.user) return authView();
+  if (!hasProfile(SYNC.user)) return profileView();
+  return '';
+}
+function setAuthMode(m) {
+  const email = $('#sb-email')?.value || '';
+  AUTHMODE = m; render();
+  if (email) $('#sb-email').value = email;
+}
+function authView() {
+  const up = AUTHMODE === 'up';
+  return `<div class="gate card">
+    <h2>${up ? 'اعمل حسابك' : 'ادخل حسابك'}</h2>
+    <p class="small muted">خطة يومية تذاكر بيها أشهر 1000 كلمة إنجليزي والجرامر من الصفر. تقدمك بيتحفظ في حسابك وتكمّل من أي جهاز.</p>
+    <div class="seg"><button type="button" class="${up ? '' : 'on'}" onclick="setAuthMode('in')">دخول</button><button type="button" class="${up ? 'on' : ''}" onclick="setAuthMode('up')">حساب جديد</button></div>
+    <form onsubmit="event.preventDefault();authAction('${up ? 'up' : 'in'}')" novalidate>
+      ${up ? nameFields() : ''}
+      ${fld('sb-email', 'الإيميل', 'email', 'email', true)}
+      ${fld('sb-pass', 'كلمة السر', 'password', up ? 'new-password' : 'current-password', true, up ? '6 حروف على الأقل' : '')}
+      <div id="sb-msg" class="small msg" role="alert"></div>
+      <button class="btn big" type="submit" style="margin-top:16px">${up ? 'اعمل الحساب' : 'دخول'}</button>
+      ${up ? '' : `<button type="button" class="link" style="margin-top:16px" onclick="authAction('reset')">نسيت كلمة السر</button>`}
+    </form></div>`;
+}
+function profileView() {
+  return `<div class="gate card"><h2>كمّل بياناتك</h2>
+    <p class="small muted">محتاجين اسمك ورقم موبايلك عشان تكمّل. ده مرة واحدة بس.</p>
+    <form onsubmit="event.preventDefault();saveProfile()" novalidate>
+      ${nameFields(SYNC.user.user_metadata)}
+      <div id="sb-msg" class="small msg" role="alert"></div>
+      <button class="btn big" type="submit" style="margin-top:16px">احفظ وكمّل</button>
+      <button type="button" class="link" style="margin-top:16px" onclick="signOut(true)">خروج من الحساب</button>
+    </form></div>`;
+}
+function readProfile() {
+  const f = ($('#sb-first')?.value || '').trim(), l = ($('#sb-last')?.value || '').trim();
+  const ph = ($('#sb-phone')?.value || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s\-().]/g, '');
+  if (f.length < 2) return 'اكتب اسمك الأول';
+  if (l.length < 2) return 'اكتب اسمك الأخير';
+  if (!/^\+?\d{10,15}$/.test(ph)) return 'رقم الموبايل مش مظبوط، اكتبه كده: 01012345678';
+  return { first_name: f, last_name: l, phone: ph };
+}
+function msg(t, kind = 'err') { const o = $('#sb-msg'); if (o) { o.textContent = t; o.className = 'small msg ' + kind; } }
+function busy(on) { const b = $('.gate button[type=submit]'); if (b) b.disabled = on; }
+
 async function authAction(kind) {
   const email = ($('#sb-email')?.value || '').trim(), pass = $('#sb-pass')?.value || '';
-  const out = $('#sb-msg'); const say = t => { if (out) out.textContent = t; };
-  if (!email) { say('اكتب الإيميل.'); return; }
+  let prof = null;
+  if (kind === 'up') { prof = readProfile(); if (typeof prof === 'string') { msg(prof); return; } }
+  if (!/^\S+@\S+\.\S+$/.test(email)) { msg(kind === 'reset' ? 'اكتب الإيميل الأول وبعدين دوس «نسيت كلمة السر»' : 'اكتب الإيميل صح'); return; }
+  busy(true);
   try {
     if (kind === 'reset') {
       const { error } = await SB.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-      say(error ? 'حصلت مشكلة: ' + error.message : 'بعتنالك إيميل فيه لينك تغيّر بيه كلمة السر.'); return;
+      error ? msg('حصلت مشكلة: ' + error.message) : msg('بعتنالك إيميل فيه لينك تغيّر بيه كلمة السر.', 'ok');
+      return;
     }
-    if (pass.length < 6) { say('كلمة السر لازم 6 حروف على الأقل.'); return; }
+    if (pass.length < 6) { msg('كلمة السر لازم 6 حروف على الأقل'); return; }
     if (kind === 'up') {
-      const { data, error } = await SB.auth.signUp({ email, password: pass, options: { emailRedirectTo: location.origin + location.pathname } });
-      if (error) { say('حصلت مشكلة: ' + error.message); return; }
-      if (!data.session) say('اتعمل الحساب ✅ افتح الإيميل ودوس على لينك التأكيد، وبعدين ادخل من هنا.');
+      const { data, error } = await SB.auth.signUp({ email, password: pass, options: { data: prof, emailRedirectTo: location.origin + location.pathname } });
+      if (error) { msg(/registered|exists/i.test(error.message) ? 'الإيميل ده عليه حساب، ادخل منه' : 'حصلت مشكلة: ' + error.message); return; }
+      if (!data.session) msg('اتعمل الحساب. افتح الإيميل ودوس على لينك التأكيد، وبعدين ادخل من «دخول».', 'ok');
     } else {
       const { error } = await SB.auth.signInWithPassword({ email, password: pass });
-      if (error) say(/invalid/i.test(error.message) ? 'الإيميل أو كلمة السر غلط.' : /confirm/i.test(error.message) ? 'لسه مأكدتش الإيميل. افتح الإيميل ودوس على لينك التأكيد.' : 'حصلت مشكلة: ' + error.message);
+      if (error) msg(/invalid/i.test(error.message) ? 'الإيميل أو كلمة السر غلط' : /confirm/i.test(error.message) ? 'لسه مأكدتش الإيميل. افتح الإيميل ودوس على لينك التأكيد.' : 'حصلت مشكلة: ' + error.message);
     }
-  } catch (e) { say('مفيش اتصال بالنت.'); }
+  } catch (e) { msg('مفيش اتصال بالنت'); }
+  finally { busy(false); }
 }
 
-async function signOut() {
-  if (!confirm('هتخرج من الحساب. تقدمك هيفضل على الجهاز ده ومتسجل أونلاين. موافق؟')) return;
-  await SB.auth.signOut(); SYNC.user = null; setSync('off'); render();
+async function saveProfile() {
+  const prof = readProfile(); if (typeof prof === 'string') { msg(prof); return; }
+  busy(true);
+  try {
+    const { data, error } = await SB.auth.updateUser({ data: prof });
+    if (error) { msg('حصلت مشكلة: ' + error.message); return; }
+    SYNC.user = data.user; render();
+  } catch (e) { msg('مفيش اتصال بالنت'); }
+  finally { busy(false); }
+}
+
+// بتتأكد من كلمة السر بتاعة الحساب الحالي: true لو صح، أو رسالة الغلط
+async function verifyPassword(p) {
+  if (!p) return 'اكتب كلمة السر';
+  if (!navigator.onLine) return 'محتاج نت عشان نتأكد من كلمة السر';
+  const { error } = await SB.auth.signInWithPassword({ email: SYNC.user.email, password: p });
+  return error ? (/invalid/i.test(error.message) ? 'كلمة السر غلط' : 'حصلت مشكلة: ' + error.message) : true;
+}
+
+async function changePassword(recovery) {
+  const pw = (label, ac) => ({ label, type: 'password', ltr: true, ac });
+  const ok = await dialog({
+    title: recovery ? 'اختار كلمة سر جديدة' : 'تغيير كلمة السر',
+    text: recovery ? 'اكتب كلمة السر الجديدة لحسابك، 6 حروف على الأقل.' : '',
+    fields: [...(recovery ? [] : [pw('كلمة السر الحالية', 'current-password')]), pw('كلمة السر الجديدة', 'new-password'), pw('اكتبها تاني', 'new-password')],
+    ok: 'غيّر كلمة السر',
+    onOk: async vals => {
+      const [p, q] = vals.slice(-2);
+      if (p.length < 6) return 'كلمة السر الجديدة لازم 6 حروف على الأقل';
+      if (p !== q) return 'كلمتين السر مش زي بعض';
+      if (!recovery) { const v = await verifyPassword(vals[0]); if (v !== true) return v; }
+      const { error } = await SB.auth.updateUser({ password: p });
+      return error ? (/different/i.test(error.message) ? 'اختار كلمة سر غير القديمة' : 'مقدرناش نغيّرها: ' + error.message) : true;
+    },
+  });
+  if (ok) toast('كلمة السر اتغيرت');
+}
+
+async function signOut(skipAsk) {
+  if (!skipAsk && !(await dialog({ title: 'تخرج من الحساب؟', text: 'تقدمك محفوظ في حسابك، وهيرجعلك أول ما تدخل تاني من أي جهاز.', ok: 'خروج' }))) return;
+  if (SYNC.user && hasProfile(SYNC.user)) {
+    await pushNow(true);
+    if (SYNC.status !== 'ok') { toast('مقدرناش نحفظ آخر تقدم، اتأكد من النت وجرب تاني'); return; }
+  }
+  await SB.auth.signOut();
+  // الجهاز ممكن يدخل عليه حد تاني، فبنشيل التقدم من عليه (هو محفوظ في الحساب)
+  SYNC.user = null; STORE.setItem(OWNER_KEY, ''); S = DEFAULT(); STORE.setItem(KEY, JSON.stringify(S));
+  AUTHMODE = 'in'; TAB = 'today'; setSync('off'); render();
 }
 
 function syncCard() {
-  if (!SB) return `<div class="card"><h2>الحفظ الأونلاين</h2><p class="small muted">${typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL ? 'مش قادر يوصل للسيرفر دلوقتي (اتأكد من النت). الموقع شغال عادي والتقدم متسجل على الجهاز.' : 'لسه مش متفعّل.'}</p></div>`;
-  if (SYNC.user) return `<div class="card"><h2>الحفظ الأونلاين ☁️</h2>
-    <p class="small">داخل بـ <b dir="ltr">${esc(SYNC.user.email)}</b>. تقدمك بيتحفظ أونلاين لوحده، وتقدر تفتح الموقع من أي جهاز وتدخل بنفس الحساب.</p>
-    <p class="small muted">${SYNC.status === 'ok' && SYNC.last ? 'آخر حفظ: ' + SYNC.last.toLocaleTimeString('ar-EG') : SYNC.status === 'err' ? 'آخر محاولة حفظ فشلت، هنحاول تاني.' : SYNC.status === 'offline' ? 'مفيش نت دلوقتي، هنحفظ أول ما يرجع.' : ''}</p>
-    <div class="row"><button class="btn ghost" onclick="pullAndMerge().then(()=>toast('اتزامن ✅'))">زامن دلوقتي</button><button class="btn plain" onclick="signOut()">خروج</button></div></div>`;
-  return `<div class="card"><h2>الحفظ الأونلاين ☁️</h2>
-    <p class="small muted">ادخل بحساب عشان تقدمك يتحفظ أونلاين وتكمّل من الموبايل أو اللابتوب. التقدم اللي على الجهاز ده هيتدمج مع الحساب، مفيش حاجة هتضيع.</p>
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <input type="email" id="sb-email" placeholder="الإيميل" dir="ltr" autocomplete="email">
-      <input type="password" id="sb-pass" placeholder="كلمة السر (6 حروف على الأقل)" dir="ltr" autocomplete="current-password">
-      <div class="row"><button class="btn grow" onclick="authAction('in')">دخول</button><button class="btn ghost grow" onclick="authAction('up')">حساب جديد</button></div>
-      <button class="btn plain small" onclick="authAction('reset')">نسيت كلمة السر</button>
-      <div id="sb-msg" class="small"></div>
-    </div></div>`;
+  if (!SB || !SYNC.user) return `<div class="card"><h2>حسابك</h2><p class="small muted">مش قادر يوصل للسيرفر دلوقتي. تقدمك متسجل على الجهاز وهيتحفظ في حسابك أول ما النت يرجع.</p></div>`;
+  const m = SYNC.user.user_metadata || {};
+  return `<div class="card"><h2>حسابك</h2>
+    <div class="hist acct">
+      <div><span class="muted">الاسم</span><span>${esc(m.first_name)} ${esc(m.last_name)}</span></div>
+      <div><span class="muted">الموبايل</span><bdi dir="ltr">${esc(m.phone)}</bdi></div>
+      <div><span class="muted">الإيميل</span><bdi dir="ltr">${esc(SYNC.user.email)}</bdi></div>
+    </div>
+    <p class="small muted">${SYNC.status === 'ok' && SYNC.last ? 'تقدمك بيتحفظ في حسابك لوحده. آخر حفظ ' + SYNC.last.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }) : SYNC.status === 'err' ? 'آخر محاولة حفظ فشلت، هنحاول تاني' : SYNC.status === 'offline' ? 'مفيش نت دلوقتي، هنحفظ أول ما يرجع' : 'تقدمك بيتحفظ في حسابك لوحده'}</p>
+    <div class="row"><button class="btn ghost sm" onclick="pullAndMerge().then(()=>toast('اتزامن'))">زامن دلوقتي</button><button class="btn ghost sm" onclick="changePassword()">غيّر كلمة السر</button><button class="btn plain sm" onclick="signOut()">خروج</button></div></div>`;
 }
 
 function initSync() {
   if (!SB) return;
   SB.auth.onAuthStateChange((event, session) => {
     const was = SYNC.user && SYNC.user.id;
-    SYNC.user = session ? session.user : null;
-    if (event === 'PASSWORD_RECOVERY') {
-      setTimeout(async () => {
-        const p = prompt('اكتب كلمة السر الجديدة (6 حروف على الأقل):');
-        if (p && p.length >= 6) { const { error } = await SB.auth.updateUser({ password: p }); toast(error ? 'مقدرناش نغيّرها: ' + error.message : 'كلمة السر اتغيرت ✅'); }
-      }, 300);
-    }
-    if (SYNC.user && SYNC.user.id !== was) setTimeout(() => { pullAndMerge(); if (!R) render(); }, 0);
+    SYNC.user = session ? session.user : null; SYNC.ready = true;
+    if (SYNC.user) STORE.setItem(OWNER_KEY, SYNC.user.id);
+    if (event === 'PASSWORD_RECOVERY') setTimeout(() => changePassword(true), 300);
+    if (SYNC.user && SYNC.user.id !== was) setTimeout(() => pullAndMerge(), 0);
     if (!SYNC.user) setSync('off');
+    // متعملش render وسط جولة مذاكرة؛ الشاشة هتتحدث لما تخلص
+    if (!R && (event === 'INITIAL_SESSION' || event === 'USER_UPDATED' || (SYNC.user && SYNC.user.id) !== was)) setTimeout(render, 0);
   });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pullAndMerge(); else if (SYNC.user) pushNow(); });
   window.addEventListener('online', () => pullAndMerge());

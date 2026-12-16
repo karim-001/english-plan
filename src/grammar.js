@@ -3,7 +3,7 @@
 const ex = (en, ar) => `<div class="ex"><span class="en" dir="ltr">${en}</span><button class="say mini" data-say="${en.replace(/<[^>]+>/g, '').replace(/"/g, '&quot;')}" aria-label="اسمع">${SPEAKER}</button><span class="ar">${ar}</span></div>`;
 const tbl = (head, rows) => `<table class="g-table"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const note = t => `<div class="note">${t}</div>`;
-const wrong = (bad, good) => `<div class="fix"><span class="bad" dir="ltr">✗ ${bad}</span><span class="good" dir="ltr">✓ ${good}</span></div>`;
+const wrong = (bad, good) => `<div class="fix"><span class="bad">${UI.x}<s dir="ltr">${bad}</s></span><span class="good">${UI.check}<bdi dir="ltr">${good}</bdi></span></div>`;
 const L = t => `<span dir="ltr" class="en-i">${t}</span>`;
 
 const GRAMMAR = [

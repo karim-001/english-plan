@@ -1,12 +1,74 @@
 // ===================== أساسيات =====================
-const SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+const SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
 const ICONS = {
-  today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>',
-  words: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
-  grammar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>',
-  test: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
-  me: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>',
+  today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>',
+  words: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+  grammar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>',
+  test: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  me: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>',
 };
+// أيقونات lucide بخط واحد
+const ic = d => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const UI = {
+  check: ic('<path d="M20 6 9 17l-5-5"/>'),
+  x: ic('<path d="M18 6 6 18M6 6l12 12"/>'),
+  flame: ic('<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'),
+  cloud: ic('<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>'),
+  cloudOff: ic('<path d="m2 2 20 20"/><path d="M5.78 5.78A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.31-.2"/><path d="M21.53 16.42A4.5 4.5 0 0 0 17.5 10h-1.79A7 7 0 0 0 10.5 5.2"/>'),
+  arrow: ic('<path d="M19 12H5M12 19l-7-7 7-7"/>'),
+  sun: ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'),
+  moon: ic('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
+};
+// ---- نافذة حوار (بدل confirm و prompt بتوع المتصفح) ----
+// onOk بترجع رسالة غلط (نص) عشان النافذة تفضل مفتوحة، أو أي حاجة تانية عشان تتقفل
+function dialog({ title, text = '', fields = [], ok = 'تمام', cancel = 'إلغاء', danger = false, onOk }) {
+  return new Promise(resolve => {
+    const el = document.createElement('div'); el.className = 'modal';
+    el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+      <h2 id="dlg-t">${title}</h2>${text ? `<p class="small muted">${text}</p>` : ''}
+      ${fields.map((f, i) => `<label class="fld"><span>${f.label}</span><input id="dlg-f${i}" type="${f.type || 'text'}" ${f.ltr ? 'dir="ltr"' : ''} autocomplete="${f.ac || 'off'}"></label>`).join('')}
+      <div class="small msg err" id="dlg-err" role="alert"></div>
+      <div class="row acts">${cancel ? `<button class="btn plain" data-x>${cancel}</button>` : ''}<button class="btn ${danger ? 'bad' : ''}" data-ok>${ok}</button></div></div>`;
+    document.body.appendChild(el);
+    const key = e => { if (e.key === 'Escape' && cancel) close(false); };
+    const close = v => { el.remove(); document.removeEventListener('keydown', key); resolve(v); };
+    document.addEventListener('keydown', key);
+    el.addEventListener('click', e => { if (e.target === el && cancel) close(false); });
+    el.querySelector('[data-x]')?.addEventListener('click', () => close(false));
+    const okBtn = el.querySelector('[data-ok]');
+    const run = async () => {
+      if (okBtn.disabled) return;
+      const vals = fields.map((f, i) => el.querySelector('#dlg-f' + i).value);
+      let r;
+      if (onOk) { okBtn.disabled = true; try { r = await onOk(vals); } catch (e) { r = 'مفيش اتصال بالنت'; } okBtn.disabled = false; }
+      if (typeof r === 'string') { el.querySelector('#dlg-err').textContent = r; return; }
+      close(vals.length ? vals : true);
+    };
+    okBtn.addEventListener('click', run);
+    el.querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') run(); }));
+    setTimeout(() => (el.querySelector('input') || okBtn).focus(), 50);
+  });
+}
+// ---- الوضع الفاتح والغامق ----
+const THEME_KEY = 'english-plan-theme';
+const curTheme = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+function themeBtn() {
+  const b = document.getElementById('themebtn'); if (!b) return;
+  const d = curTheme() === 'dark', t = d ? 'الوضع الفاتح' : 'الوضع الغامق';
+  b.innerHTML = d ? UI.sun : UI.moon; b.title = t; b.setAttribute('aria-label', t);
+  document.querySelectorAll('meta[name=theme-color]').forEach(m => m.content = d ? '#161513' : '#f7f4ee');
+}
+function toggleTheme() {
+  const t = curTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t; try { localStorage.setItem(THEME_KEY, t); } catch (e) { }
+  themeBtn();
+}
+// مؤشر الحفظ: 5 شرط، بتتملى حسب صندوق المراجعة
+function memTicks(id) {
+  const w = S.words[id]; const n = w ? Math.min(w.b, MASTER_BOX) : 0;
+  const label = ['لسه متعلمتهاش', 'بتتعلم', 'بتتعلم', 'كويس', 'كويس', 'محفوظة'][n];
+  return `<span class="mem" title="مؤشر الحفظ: ${label}" aria-label="مؤشر الحفظ ${n} من 5">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= n ? 'f' : ''}"></i>`).join('')}</span>`;
+}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -187,11 +249,11 @@ let R = null;
 function openRunner(title) {
   closeRunner();
   const el = document.createElement('div'); el.className = 'runner'; el.id = 'runner';
-  el.innerHTML = `<div class="bar"><button class="x" aria-label="خروج" onclick="confirmClose()">×</button><div class="progress"><i id="rprog" style="width:0"></i></div><span class="small muted" id="rcount"></span></div><div class="body" id="rbody"></div>`;
+  el.innerHTML = `<div class="bar"><button class="x" aria-label="خروج" onclick="confirmClose()">${UI.x}</button><div class="progress"><i id="rprog" style="width:0"></i></div><span class="small muted" id="rcount"></span></div><div class="body" id="rbody"></div>`;
   document.body.appendChild(el); document.body.style.overflow = 'hidden';
 }
-function confirmClose() {
-  if (R && R.dirty && !R.finished && !confirm('عايز تخرج؟ اللي جاوبته اتسجل، بس الجولة مش هتتحسب خلصت.')) return;
+async function confirmClose() {
+  if (R && R.dirty && !R.finished && !(await dialog({ title: 'تخرج من الجولة؟', text: 'اللي جاوبته اتسجل، بس الجولة مش هتتحسب إنها خلصت.', ok: 'اخرج', cancel: 'كمّل' }))) return;
   closeRunner(); render();
 }
 function closeRunner() { const r = $('#runner'); if (r) r.remove(); document.body.style.overflow = ''; if (window.speechSynthesis) speechSynthesis.cancel(); R = null; }
@@ -206,17 +268,17 @@ function startLearn(ids, onDone) {
 function showCard() {
   const { ids, i } = R; const w = ALL.get(ids[i]); setProg(i, ids.length);
   $('#rbody').innerHTML = `
-  <div class="card flash">
-    <div class="small muted">${w.src === 'common' ? `كلمة رقم ${w.n} من الـ1000` : esc(w.sec)}</div>
+  <div class="flash">
+    <div class="meta-top"><span>${w.src === 'common' ? `كلمة ${w.n} من 1000` : esc(w.sec)}</span>${memTicks(w.id)}</div>
     <div class="word">${esc(w.w)}</div>
     ${w.p ? `<div class="pron">${esc(w.p)}</div>` : ''}
-    <div class="row" style="justify-content:center;margin-top:10px">${sayBtn(w.w, 'big')}<button class="say" data-say="${esc(w.w)}" data-slow="1" title="بطيء" style="font-size:12px;width:auto;border-radius:999px;padding:0 12px">بطيء</button></div>
+    <div class="row" style="justify-content:center;margin-top:12px">${sayBtn(w.w, 'big')}<button class="say slow" data-say="${esc(w.w)}" data-slow="1">بطيء</button></div>
     <div id="reveal" class="${R.shown ? '' : 'hidden'}">
       <div class="mean">${esc(w.m)}</div>
       ${w.ex ? `<div class="exbox"><div class="row" style="justify-content:center"><span class="e">${esc(w.ex)}</span>${sayBtn(w.ex, 'mini')}</div><div class="muted">${esc(w.exa)}</div></div>` : ''}
     </div>
   </div>
-  <p class="small muted" style="text-align:center">${R.shown ? 'اقرا الكلمة والجملة بصوت عالي مرتين، وبعدين كمّل.' : 'حاول تفتكر المعنى الأول، وبعدين اكشفه.'}</p>
+  <p class="hint">${R.shown ? 'اقرا الكلمة والجملة بصوت عالي مرتين، وبعدين كمّل' : 'حاول تفتكر المعنى الأول، وبعدين اكشفه'}</p>
   <div class="row">
     ${i > 0 ? '<button class="btn plain" onclick="R.i--;R.shown=true;showCard()">السابق</button>' : ''}
     ${R.shown ? `<button class="btn grow" onclick="nextCard()">${i === ids.length - 1 ? 'خلصت، يلا الاختبار' : 'التالي'}</button>`
@@ -245,7 +307,7 @@ function showQ() {
     const w = q.word;
     if (q.type === 'en2ar') head = `<div class="q-big en">${esc(w.w)}</div><div class="row" style="justify-content:center">${sayBtn(w.w)}</div>`;
     else if (q.type === 'ar2en') head = `<div class="q-big">${esc(w.m)}</div>`;
-    else if (q.type === 'listen') head = `<div class="row" style="justify-content:center;margin:10px 0">${sayBtn(w.w, 'big')}<button class="say" data-say="${esc(w.w)}" data-slow="1" style="font-size:12px;width:auto;border-radius:999px;padding:0 12px">بطيء</button></div>`;
+    else if (q.type === 'listen') head = `<div class="row" style="justify-content:center;margin:8px 0">${sayBtn(w.w, 'big')}<button class="say slow" data-say="${esc(w.w)}" data-slow="1">بطيء</button></div>`;
     else if (q.type === 'cloze') head = `<div class="q-sent">${esc(q.sent)}</div><div class="q-hint">${esc(w.exa)}</div>`;
     else if (q.type === 'spell') head = `<div class="q-big">${esc(w.m)}</div><div class="row" style="justify-content:center">${sayBtn(w.w)}</div><div class="q-hint">اسمع لو محتاج مساعدة</div>`;
     head = `<div class="q-kind">${QTYPES[q.type]}</div>` + head;
@@ -295,7 +357,7 @@ function finishAnswer(ok) {
     say(w.w);
   }
   markActive(); save();
-  $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? 'صح! 👏' : 'غلط'}</b><div>${info}</div></div>
+  $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}"><span class="tag">${ok ? UI.check + 'صح' : UI.x + 'غلط'}</span><div>${info}</div></div>
     <button class="btn big" style="margin-top:12px" id="nextb" onclick="nextQ()">${R.i === R.qs.length - 1 ? 'النتيجة' : 'التالي'}</button>`;
   const nb = $('#nextb'); if (nb && !$('#tin')) nb.focus();
 }
@@ -306,7 +368,7 @@ function showResult() {
   S.history.unshift({ date: today(), title: R.title, score: R.right, total: n });
   S.history = S.history.slice(0, 60); save();
   setProg(n - 1, n); $('#rprog').style.width = '100%';
-  const msg = pct >= 90 ? 'ممتاز! كمّل كده 🔥' : pct >= 70 ? 'كويس جداً، راجع الغلطات تحت.' : pct >= 50 ? 'مش وحش، الغلطات دي هترجعلك في المراجعة.' : 'ولا يهمك، المراجعة بتثبّت. جرب تاني بكرة.';
+  const msg = pct >= 90 ? 'ممتاز، كمّل كده' : pct >= 70 ? 'كويس جداً، راجع الغلطات تحت' : pct >= 50 ? 'مش وحش، الغلطات دي هترجعلك في المراجعة' : 'ولا يهمك، المراجعة بتثبّت. جرب تاني بكرة.';
   const mist = R.wrongs.map(q => q.type === 'gram'
     ? `<div class="witem"><div class="main"><span class="en">${esc(q.q.replace('___', q.o[q.a]))}</span><span class="m small muted">${esc(q.why || '')}</span></div></div>`
     : `<div class="witem"><div class="main"><span class="en">${esc(q.word.w)}</span><span class="m">${esc(q.word.m)}</span></div>${sayBtn(q.word.w, 'mini')}</div>`).join('');
@@ -327,9 +389,14 @@ function retryWrong() {
 let TAB = 'today';
 let LIB = { src: 'common', sec: 0, q: '' };
 function render() {
+  const gate = typeof gateView === 'function' ? gateView() : '';
+  document.body.classList.toggle('locked', !!gate);
+  themeBtn();
+  if (gate) { $('#view').innerHTML = gate; return; }
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === TAB));
   const plan = ensurePlan();
-  $('#streak').textContent = `🔥 ${streak()} يوم`;
+  const st = streak();
+  $('#streak').innerHTML = st ? `${UI.flame}<span>${st} ${st === 1 ? 'يوم' : st <= 10 ? 'أيام' : 'يوم'} ورا بعض</span>` : '';
   $('#daylbl').textContent = `اليوم رقم ${dayNumber()}`;
   const v = $('#view');
   v.innerHTML = { today: viewToday, words: viewWords, grammar: viewGrammar, test: viewTest, me: viewMe }[TAB](plan);
@@ -346,38 +413,41 @@ function viewToday(p) {
   const steps = [];
   steps.push({
     done: due.length === 0, t: 'مراجعة القديم',
-    d: due.length ? `${due.length} كلمة عليها الدور تتراجع النهاردة${due.length > 30 ? ' (هتتقسم على جولات من 30)' : ''}` : (p.reviewDone ? 'خلصت مراجعة النهاردة 👏' : 'مفيش مراجعة النهاردة'),
-    btn: due.length ? `<button class="btn" onclick="doReview()">${p.reviewDone ? 'كمّل' : 'ابدأ'} (${Math.min(due.length, 30)})</button>` : '',
+    d: due.length ? `${due.length} كلمة عليها الدور تتراجع النهاردة${due.length > 30 ? ' (هتتقسم على جولات من 30)' : ''}` : (p.reviewDone ? 'خلصت مراجعة النهاردة' : 'مفيش مراجعة النهاردة'),
+    btn: due.length ? `<button class="btn %B%" onclick="doReview()">${p.reviewDone ? 'كمّل' : 'ابدأ'} (${Math.min(due.length, 30)})</button>` : '',
   });
   steps.push({
     done: p.learnDone, t: 'كلمات جديدة',
-    d: newWords.length ? `${nc.length} من الـ1000 كلمة${nw.length ? ` + ${nw.length} من مصطلحات الشغل` : ''}${p.reduced ? ' · قللنا الجديد النهاردة عشان المراجعة كتير' : ''}` : (p.reduced ? 'النهاردة مراجعة بس، المراجعة متراكمة' : 'خلصت كل الكلمات! 🎉'),
-    btn: newWords.length ? `<button class="btn ${p.learnDone ? 'ghost' : ''}" onclick="doLearn()">${p.learnDone ? 'ذاكرهم تاني' : 'ابدأ'}</button>` : '',
+    d: newWords.length ? `${nc.length} من الـ1000 كلمة${nw.length ? ` + ${nw.length} من مصطلحات الشغل` : ''}${p.reduced ? ' · قللنا الجديد النهاردة عشان المراجعة كتير' : ''}` : (p.reduced ? 'النهاردة مراجعة بس، المراجعة متراكمة' : 'خلصت كل الكلمات'),
+    btn: newWords.length ? `<button class="btn %B%" onclick="doLearn()">${p.learnDone ? 'ذاكرهم تاني' : 'ابدأ'}</button>` : '',
   });
   if (p.gram) steps.push({
     done: p.gramDone, t: g ? `جرامر: ${g.title}` : 'تمرين جرامر',
     d: g ? 'درس جديد: اقرا الشرح وحل التمرين' : 'أسئلة سريعة على الدروس اللي خلصتها',
-    btn: `<button class="btn ${p.gramDone ? 'ghost' : ''}" onclick="doGram()">${g ? 'افتح الدرس' : 'ابدأ'}</button>`,
+    btn: `<button class="btn %B%" onclick="doGram()">${g ? 'افتح الدرس' : 'ابدأ'}</button>`,
   });
   steps.push({
     done: p.quizDone, t: 'اختبار اليوم',
     d: 'على كلمات النهاردة + كلمات قديمة عشوائي',
-    btn: `<button class="btn ${p.quizDone ? 'ghost' : ''}" ${p.learnDone || !newWords.length ? '' : 'disabled title="خلص الكلمات الجديدة الأول"'} onclick="doDailyQuiz()">${p.quizDone ? 'تاني' : 'ابدأ'}</button>`,
+    btn: `<button class="btn %B%" ${p.learnDone || !newWords.length ? '' : 'disabled title="خلص الكلمات الجديدة الأول"'} onclick="doDailyQuiz()">${p.quizDone ? 'تاني' : 'ابدأ'}</button>`,
   });
   const doneCount = steps.filter(s => s.done).length;
   const totalLearned = learnedIds().length;
+  // الخطوة الجاية بس ليها الزرار الأساسي
+  const nextI = steps.findIndex(s => !s.done && s.btn && !/disabled/.test(s.btn));
+  steps.forEach((s, i) => { s.next = i === nextI; s.btn = s.btn.replace('%B%', s.next ? '' : 'ghost'); });
   return `
   <div class="card">
-    <div class="row between"><h2>خطة النهاردة</h2><span class="small muted">${doneCount} من ${steps.length}</span></div>
-    <div class="progress" style="margin:8px 0 4px"><i style="width:${100 * doneCount / steps.length}%"></i></div>
-    <div class="small muted">${doneCount === steps.length ? 'خلصت يومك! ✅ استنى بكرة للكلمات الجديدة، أو اعمل اختبار من صفحة «اختبارات».' : 'امشي بالترتيب: المراجعة الأول عشان القديم يثبت، وبعدين الجديد.'}</div>
+    <div class="row between"><h2>خطة النهاردة</h2><span class="small muted num-t">${doneCount} من ${steps.length}</span></div>
+    <div class="progress" style="margin:12px 0 8px"><i style="width:${100 * doneCount / steps.length}%"></i></div>
+    <div class="small muted">${doneCount === steps.length ? 'خلصت يومك. الكلمات الجديدة بكرة، ولو عايز تذاكر أكتر اعمل اختبار من صفحة «اختبارات».' : 'امشي بالترتيب: المراجعة الأول عشان القديم يثبت، وبعدين الجديد.'}</div>
   </div>
-  <div class="steps">${steps.map((s, i) => `<div class="step ${s.done ? 'done' : ''}"><div class="num">${s.done ? '✓' : i + 1}</div><div><div class="t">${s.t}</div><div class="d">${s.d}</div></div>${s.btn}</div>`).join('')}</div>
-  ${newWords.length ? `<div class="card" style="margin-top:14px"><h2>كلمات النهاردة</h2><div class="wlist">${newWords.map(wordRow).join('')}</div></div>` : ''}
-  <div class="stats">
-    <div class="stat"><b>${totalLearned}</b><span>كلمة اتعلمتها</span></div>
-    <div class="stat"><b>${learnedIds().filter(id => level(id) === 3).length}</b><span>كلمة ثابتة (محفوظة)</span></div>
-    <div class="stat"><b>${Object.keys(S.grammar).length}/${GRAMMAR.length}</b><span>درس جرامر</span></div>
+  <div class="steps">${steps.map((s, i) => `<div class="step ${s.done ? 'done' : ''} ${s.next ? 'next' : ''}"><div class="num">${s.done ? UI.check : i + 1}</div><div><div class="t">${s.t}</div><div class="d">${s.d}</div></div>${s.btn}</div>`).join('')}</div>
+  ${newWords.length ? `<div class="card" style="margin-top:12px"><h2>كلمات النهاردة</h2><div class="wlist">${newWords.map(wordRow).join('')}</div></div>` : ''}
+  <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat"><b>${totalLearned}</b><span>اتعلمتها</span></div>
+    <div class="stat"><b>${learnedIds().filter(id => level(id) === 3).length}</b><span>محفوظة</span></div>
+    <div class="stat"><b>${Object.keys(S.grammar).length}<small>/${GRAMMAR.length}</small></b><span>درس جرامر</span></div>
   </div>`;
 }
 function doReview() {
@@ -413,7 +483,7 @@ function wordRow(w) {
   const lv = level(w.id);
   return `<div class="witem">
     <div class="n">${w.n ? w.n : ''}</div>
-    <div class="main"><span class="en"><span class="dot l${lv}" title="${['جديدة', 'بتتعلم', 'كويس', 'محفوظة'][lv]}"></span>${esc(w.w)}${w.p ? `<span class="pr">${esc(w.p)}</span>` : ''}</span><span class="m">${esc(w.m)}</span></div>
+    <div class="main"><span class="top"><span class="en">${esc(w.w)}</span>${w.p ? `<span class="pr">${esc(w.p)}</span>` : ''}${lv ? memTicks(w.id) : ''}</span><span class="m">${esc(w.m)}</span></div>
     ${sayBtn(w.w, 'mini')}
     ${w.ex ? `<div class="exs"><span class="e">${esc(w.ex)}</span>${esc(w.exa)}</div>` : ''}
   </div>`;
@@ -435,22 +505,22 @@ function viewWords() {
   const learnedInView = list.filter(w => isLearned(w.id)).length;
   return `
   <div class="card">
-    <input type="search" id="wsearch" placeholder="دوّر على كلمة بالإنجليزي أو بالعربي..." value="${esc(LIB.q)}">
+    <input type="search" id="wsearch" placeholder="دوّر بالإنجليزي أو بالعربي" value="${esc(LIB.q)}">
     <div class="chips">
       ${[['common', 'الـ1000 كلمة'], ['work', 'مصطلحات الشغل'], ['mine', 'اللي اتعلمته'], ['weak', 'الكلمات الصعبة']].map(([k, t]) => `<button class="chip ${LIB.src === k && !LIB.q ? 'on' : ''}" onclick="LIB.src='${k}';LIB.sec=0;LIB.q='';render()">${t}</button>`).join('')}
     </div>
     ${LIB.q ? '' : `<div class="chips">${chips}</div>`}
-    <div class="row between small muted"><span>${list.length} كلمة · اتعلمت منهم ${learnedInView}</span>
-      <span><span class="dot"></span>جديدة <span class="dot l1"></span>بتتعلم <span class="dot l2"></span>كويس <span class="dot l3"></span>محفوظة</span></div>
-    ${list.length && !LIB.q ? `<div class="row" style="margin-top:10px"><button class="btn ghost" onclick="quizList()">اختبرني في القائمة دي</button></div>` : ''}
+    <div class="row between small muted"><span class="num-t">${list.length} كلمة · اتعلمت منهم ${learnedInView}</span>
+      <span class="legend"><span class="mem">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= 3 ? 'f' : ''}"></i>`).join('')}</span>مؤشر الحفظ: بيتملى كل ما الكلمة تثبت</span></div>
+    ${list.length && !LIB.q ? `<div class="row" style="margin-top:12px"><button class="btn ghost sm" onclick="quizList()">اختبرني في القائمة دي</button></div>` : ''}
   </div>
-  <div class="card"><div class="wlist" id="wl">${list.length ? list.map(wordRow).join('') : '<p class="muted">مفيش كلمات هنا لسه.</p>'}</div></div>`;
+  <div class="card"><div class="wlist" id="wl">${list.length ? list.map(wordRow).join('') : '<p class="muted">مفيش كلمات هنا لسه</p>'}</div></div>`;
 }
 function bindWords() {
   const s = $('#wsearch');
   s.addEventListener('input', () => {
     LIB.q = s.value; const list = libList();
-    $('#wl').innerHTML = list.length ? list.slice(0, 200).map(wordRow).join('') : '<p class="muted">مفيش نتايج.</p>';
+    $('#wl').innerHTML = list.length ? list.slice(0, 200).map(wordRow).join('') : '<p class="muted">مفيش نتايج</p>';
   });
 }
 function quizList() {
@@ -465,7 +535,7 @@ function viewGrammar() {
   return `
   <div class="card"><h2>دروس الجرامر</h2>
     <p class="small muted">من الصفر وبالترتيب. كل درس شرح قصير بأمثلة تقدر تسمعها، وفي آخره تمرين. الخطة بتديك درس جديد كل ${S.settings.gramEvery} يوم، وفي النص تمرين على اللي فات. تقدر تفتح أي درس في أي وقت.</p>
-    ${GRAMMAR.map((g, i) => `<div class="lesson ${S.grammar[g.id] ? 'done' : ''}"><div class="num">${S.grammar[g.id] ? '✓' : i + 1}</div>
+    ${GRAMMAR.map((g, i) => `<div class="lesson ${S.grammar[g.id] ? 'done' : ''}"><div class="num">${S.grammar[g.id] ? UI.check : i + 1}</div>
       <div class="t"><b>${esc(g.title)}</b><div class="small muted" dir="ltr" style="text-align:right">${esc(g.en)}</div></div>
       <button class="btn ${next && next.id === g.id ? '' : 'ghost'}" onclick="openLesson('${g.id}')">${S.grammar[g.id] ? 'راجع' : 'افتح'}</button></div>`).join('')}
   </div>
@@ -485,7 +555,7 @@ function lessonQuiz(id) {
     if (pct >= 60) {
       if (!S.grammar[id]) S.grammar[id] = today();
       if (S.plan && S.plan.gram === id) S.plan.gramDone = true;
-      save(); toast('الدرس اتسجل إنه خلص ✅');
+      save(); toast('الدرس اتسجل إنه خلص');
     } else toast('محتاج 60% عشان الدرس يتحسب. راجع الشرح وجرب تاني.');
   });
 }
@@ -542,21 +612,24 @@ function viewMe() {
   const lc = learnedIds('common').length, lw = learnedIds('work').length;
   const acc = S.totals.answers ? Math.round(100 * S.totals.correct / S.totals.answers) : 0;
   const remainingDays = Math.ceil((COMMON.length - lc) / Math.max(1, S.settings.commonPerDay));
-  const sec = SECT_NAMES.map((n, i) => {
-    const ids = COMMON.slice(i * 100, i * 100 + 100).map(w => w.id);
-    const l = ids.filter(isLearned).length, m = ids.filter(id => level(id) === 3).length;
-    return `<div style="margin:6px 0"><div class="row between small"><span>القسم ${n}</span><span class="muted">${l}/100 · محفوظ ${m}</span></div><div class="progress"><i style="width:${l}%"></i></div></div>`;
-  }).join('');
+  // كل مربع كلمة، بالترتيب من 1 لـ 1000، كل 100 كلمة (4 صفوف) قسم
+  const map = COMMON.map((w, i) => `<i class="l${level(w.id)}${i % 100 < 25 && i >= 100 ? ' sec' : ''}" title="${w.n}. ${esc(w.w)}"></i>`).join('');
+  const mastered = learnedIds().filter(id => level(id) === 3).length;
+  const weak = weakIds().length;
   return `
-  <div class="stats">
-    <div class="stat"><b>${lc}<span class="small muted">/1000</span></b><span>من الـ1000 كلمة</span></div>
-    <div class="stat"><b>${lw}<span class="small muted">/${WORK.length}</span></b><span>مصطلحات الشغل</span></div>
-    <div class="stat"><b>${learnedIds().filter(id => level(id) === 3).length}</b><span>كلمة محفوظة كويس</span></div>
-    <div class="stat"><b>${acc}%</b><span>نسبة إجاباتك الصح</span></div>
-    <div class="stat"><b>${streak()}</b><span>أيام ورا بعض</span></div>
-    <div class="stat"><b>${weakIds().length}</b><span>كلمة محتاجة تركيز</span></div>
+  <div class="card"><div class="row between"><h2>خريطة الـ1000 كلمة</h2><span class="small muted num-t">${lc} من 1000</span></div>
+    <p class="small muted" style="margin:0">كل مربع كلمة، وبيغمق كل ما تحفظها أكتر. كل 4 صفوف قسم من الأقسام العشرة.</p>
+    <div class="wmap" role="img" aria-label="اتعلمت ${lc} كلمة من 1000، منهم ${mastered} محفوظة">${map}</div>
+    <div class="row between"><div class="mapkey"><span><i style="background:var(--m0)"></i>لسه</span><span><i style="background:var(--m1)"></i>بتتعلم</span><span><i style="background:var(--m2)"></i>كويس</span><span><i style="background:var(--m3)"></i>محفوظة</span></div>
+    ${lc < 1000 ? `<span class="small muted">فاضل حوالي ${remainingDays} يوم</span>` : ''}</div>
   </div>
-  <div class="card"><h2>الـ1000 كلمة</h2><p class="small muted">بالمعدل الحالي (${S.settings.commonPerDay} كلمات في اليوم) فاضلك حوالي ${remainingDays} يوم.</p>${sec}</div>
+  <div class="stats">
+    <div class="stat"><b>${mastered}</b><span>كلمة محفوظة كويس</span></div>
+    <div class="stat"><b>${lw}<small>/${WORK.length}</small></b><span>مصطلحات الشغل</span></div>
+    <div class="stat"><b>${S.totals.answers ? acc + '%' : '—'}</b><span>إجاباتك الصح</span></div>
+    <div class="stat"><b>${streak()}</b><span>أيام ورا بعض</span></div>
+  </div>
+  ${weak ? `<div class="card row between"><span><b class="num-t">${weak}</b> كلمة محتاجة تركيز</span><button class="link" onclick="LIB.src='weak';LIB.q='';go('words')">راجعها ${UI.arrow}</button></div>` : ''}
   <div class="card"><h2>الإعدادات</h2>
     <h3>كلمات جديدة كل يوم من الـ1000</h3>
     <div class="chips">${[5, 10, 15, 20].map(n => `<button class="chip ${S.settings.commonPerDay === n ? 'on' : ''}" onclick="setSet('commonPerDay',${n})">${n}</button>`).join('')}</div>
@@ -571,9 +644,9 @@ function viewMe() {
   ${typeof syncCard === 'function' ? syncCard() : ''}
   <div class="card"><h2>نسخة احتياطية</h2>
     <p class="small muted">تقدر تنزّل ملف فيه كل تقدمك وترفعه تاني في أي وقت، حتى من غير حساب.</p>
-    <div class="row"><button class="btn ghost" onclick="exportData()">نزّل نسخة من تقدمي</button>
-    <label class="btn ghost">ارفع نسخة<input type="file" accept=".json" hidden onchange="importData(this.files[0])"></label>
-    <button class="btn danger" onclick="resetAll()">ابدأ من الأول</button></div>
+    <div class="row"><button class="btn ghost sm" onclick="exportData()">نزّل نسخة من تقدمي</button>
+    <label class="btn ghost sm">ارفع نسخة<input type="file" accept=".json" hidden onchange="importData(this.files[0])"></label>
+    <button class="btn danger sm" onclick="resetAll()">ابدأ من الأول</button></div>
   </div>`;
 }
 function setSet(k, v) {
@@ -589,17 +662,33 @@ function importData(f) {
   if (!f) return;
   f.text().then(t => {
     const d = JSON.parse(t); if (!d.words || !d.settings) throw 0;
-    if (!confirm('ده هيستبدل التقدم الحالي بالملف. موافق؟')) return;
-    S = Object.assign(DEFAULT(), d); save(); render(); toast('تم رفع التقدم');
+    return dialog({ title: 'ترفع النسخة دي؟', text: 'التقدم اللي في الملف هيحل مكان تقدمك الحالي، على الجهاز ده وفي حسابك.', ok: 'ارفعها' }).then(ok => {
+      if (!ok) return;
+      // resetAt بيخلّي المزامنة تعتمد الملف ومتدمجهوش مع القديم اللي على السيرفر
+      S = Object.assign(DEFAULT(), d, { resetAt: Date.now(), plan: null, owner: S.owner }); save(); render(); toast('اترفع التقدم');
+      if (typeof pushNow === 'function') pushNow(true);
+    });
   }).catch(() => toast('الملف ده مش مظبوط'));
 }
-function resetAll() {
-  if (!confirm('هيتمسح كل تقدمك ومش هيرجع. متأكد؟')) return;
-  S = DEFAULT(); save(); render();
+async function resetAll() {
+  const online = typeof SYNC !== 'undefined' && SYNC.user;
+  const ok = await dialog({
+    title: 'تبدأ من الأول؟', danger: true, ok: 'امسح كل تقدمي',
+    text: 'كل الكلمات والدروس والاختبارات هتتمسح من الجهاز ده ومن حسابك، ومش هترجع.' + (online ? ' اكتب كلمة السر بتاعة حسابك عشان نتأكد إنه إنت.' : ''),
+    fields: online ? [{ label: 'كلمة السر', type: 'password', ltr: true, ac: 'current-password' }] : [],
+    onOk: online ? ([p]) => verifyPassword(p) : null,
+  });
+  if (!ok) return;
+  // resetAt بيقول للمزامنة إن ده مسح مقصود، فالتقدم القديم اللي على السيرفر أو على أجهزة تانية ميرجعش
+  S = Object.assign(DEFAULT(), { resetAt: Date.now(), owner: S.owner, settings: S.settings });
+  save(); TAB = 'today'; render(); window.scrollTo(0, 0);
+  if (online) await pushNow(true);
+  toast('اتمسح التقدم، ابدأ من النهاردة');
 }
 
 // ===================== تشغيل =====================
 function boot() {
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', themeBtn);
   if (typeof initSync === 'function') initSync();
   $('#tabs').innerHTML = [['today', 'اليوم'], ['words', 'الكلمات'], ['grammar', 'الجرامر'], ['test', 'اختبارات'], ['me', 'تقدمي']]
     .map(([k, t]) => `<button data-tab="${k}" onclick="go('${k}')">${ICONS[k]}<span>${t}</span></button>`).join('');

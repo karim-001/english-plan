@@ -3,180 +3,367 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f6b5f">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
 <title>خطة الإنجليزي</title>
-<style>:root{
-  --bg:#f6f4ef; --card:#ffffff; --ink:#1d2321; --muted:#6b726f; --line:#e6e2d9;
-  --pri:#0f6b5f; --pri-soft:#e3f1ee; --acc:#c9772b; --acc-soft:#fbeee0;
-  --ok:#1f8a4c; --ok-soft:#e4f4ea; --bad:#c23b3b; --bad-soft:#fbe7e7;
-  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04);
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('english-plan-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>/* خطة الإنجليزي: مكتب مذاكرة، ورق دافي وحبر أخضر
+   مسافات على مقاس 4px، خط Readex Pro، لون مميز واحد */
+:root{
+  --bg:#f7f4ee; --card:#fdfbf7; --raised:#efe9df;
+  --ink:#1f1b16; --ink2:#5e554a; --muted:#7b7266;
+  --line:rgba(31,27,22,.09); --line2:rgba(31,27,22,.16);
+  --acc:#0f6b5f; --acc-ink:#fff; --acc-soft:rgba(15,107,95,.09);
+  --ok:#16794a; --ok-soft:rgba(22,121,74,.09); --bad:#c0392b; --bad-soft:rgba(192,57,43,.08);
+  --m0:rgba(31,27,22,.08); --m1:rgba(15,107,95,.28); --m2:rgba(15,107,95,.58); --m3:#0f6b5f;
+  --shadow-s:0 1px 2px rgba(31,27,22,.05);
+  --ease:cubic-bezier(.22,1,.36,1);
+  /* كارت الحفظ: ورق حقيقي في الوضعين */
+  --paper:#fffdf7; --paper-ink:#1f1b16; --paper-ink2:#5e554a; --paper-rule:rgba(70,120,170,.16); --paper-head:rgba(196,84,84,.45);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#141817;--card:#1d2221;--ink:#e9ecea;--muted:#9aa3a0;--line:#2c3331;
-  --pri:#4fb8a6;--pri-soft:#1d3531;--acc:#e3a15f;--acc-soft:#3a2c1d;--ok:#5cc98a;--ok-soft:#1b3326;--bad:#ef7b7b;--bad-soft:#3a2020;
-  --shadow:none}
+  :root:not([data-theme=light]){color-scheme:dark;
+    --bg:#161513; --card:#1c1a18; --raised:#262421;
+    --ink:#efe9de; --ink2:#aaa398; --muted:#8a847a;
+    --line:rgba(239,233,222,.08); --line2:rgba(239,233,222,.15);
+    --acc:#5fbfad; --acc-ink:#10201d; --acc-soft:rgba(95,191,173,.12);
+    --ok:#4cc38a; --ok-soft:rgba(76,195,138,.12); --bad:#e5484d; --bad-soft:rgba(229,72,77,.12);
+    --m0:rgba(239,233,222,.08); --m1:rgba(95,191,173,.3); --m2:rgba(95,191,173,.6); --m3:#5fbfad;
+    --shadow-s:none;
+    --paper:#f4efe4;
+  }
 }
+:root[data-theme=dark]{color-scheme:dark;
+    --bg:#161513; --card:#1c1a18; --raised:#262421;
+    --ink:#efe9de; --ink2:#aaa398; --muted:#8a847a;
+    --line:rgba(239,233,222,.08); --line2:rgba(239,233,222,.15);
+    --acc:#5fbfad; --acc-ink:#10201d; --acc-soft:rgba(95,191,173,.12);
+    --ok:#4cc38a; --ok-soft:rgba(76,195,138,.12); --bad:#e5484d; --bad-soft:rgba(229,72,77,.12);
+    --m0:rgba(239,233,222,.08); --m1:rgba(95,191,173,.3); --m2:rgba(95,191,173,.6); --m3:#5fbfad;
+    --shadow-s:none;
+    --paper:#f4efe4;
+}
+:root{color-scheme:light}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.6;padding-bottom:84px}
+body{background:var(--bg);color:var(--ink);font-family:"Readex Pro","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.7;letter-spacing:0;padding-bottom:88px;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
-.wrap{max-width:760px;margin:0 auto;padding:16px}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 4px;max-width:760px;margin:0 auto}
-header.top h1{font-size:19px;margin:0}
-header.top .sub{color:var(--muted);font-size:13px}
-.pill{display:inline-flex;align-items:center;gap:6px;background:var(--acc-soft);color:var(--acc);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+b,strong{font-weight:500}
+h1,h2,h3{font-weight:500;line-height:1.4}
+.num-t{font-variant-numeric:tabular-nums}
+.ic{width:16px;height:16px;flex-shrink:0;vertical-align:middle}
+
+.wrap{max-width:720px;margin:0 auto;padding:8px 16px 16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 8px;max-width:720px;margin:0 auto}
+header.top h1{font-size:18px;margin:0}
+header.top .sub{color:var(--muted);font-size:13px;line-height:1.4}
+.meta{display:inline-flex;align-items:center;gap:4px;color:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums}
+.meta .ic{color:var(--muted)}
+#sync:empty{display:none}
 
 nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs button{flex:1;max-width:150px;background:none;border:0;padding:10px 4px 12px;color:var(--muted);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav.tabs button svg{width:22px;height:22px}
-nav.tabs button.on{color:var(--pri);font-weight:600}
+nav.tabs button{flex:1;max-width:144px;background:none;border:0;padding:8px 4px 12px;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:color .15s var(--ease)}
+nav.tabs button svg{width:20px;height:20px}
+nav.tabs button.on{color:var(--acc);font-weight:500}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
-.card h2{font-size:17px;margin:0 0 6px}
-.card h3{font-size:15px;margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow-s)}
+.card h2{font-size:17px;margin:0 0 4px}
+.card h3{font-size:14px;color:var(--ink2);margin:20px 0 8px}
 .muted{color:var(--muted)}
 .small{font-size:13px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .between{justify-content:space-between}
 .grow{flex:1}
 
-.btn{border:0;border-radius:11px;padding:10px 18px;background:var(--pri);color:#fff;font-weight:600;font-size:15px}
-.btn:disabled{opacity:.45;cursor:default}
-.btn.ghost{background:var(--pri-soft);color:var(--pri)}
-.btn.plain{background:transparent;color:var(--muted);border:1px solid var(--line)}
-.btn.danger{background:var(--bad-soft);color:var(--bad)}
-.btn.big{width:100%;padding:14px;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid transparent;border-radius:10px;padding:8px 20px;background:var(--acc);color:var(--acc-ink);font-weight:500;font-size:15px;transition:background-color .15s var(--ease),transform .12s var(--ease),opacity .15s var(--ease)}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:disabled{background:var(--raised);color:var(--muted);cursor:default}
+.btn.ghost{background:var(--raised);color:var(--ink);border-color:var(--line)}
+.btn.plain{background:transparent;color:var(--ink2);border-color:var(--line2)}
+.btn.danger{background:transparent;color:var(--bad);border-color:var(--line2)}
+.btn.big{width:100%;min-height:48px;font-size:16px}
+.btn.sm{min-height:36px;padding:4px 16px;font-size:14px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-.steps{display:flex;flex-direction:column;gap:10px}
-.step{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
-.step .num{width:34px;height:34px;border-radius:50%;background:var(--pri-soft);color:var(--pri);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
-.step.done .num{background:var(--ok);color:#fff}
-.step.done{opacity:.8}
+/* خطة اليوم */
+.steps{display:flex;flex-direction:column;gap:8px}
+.step{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow-s)}
+.step .num{width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex-shrink:0;font-variant-numeric:tabular-nums}
+.step.next{border-color:var(--line2)}
+.step.next .num{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.step.done .num{background:var(--acc-soft);border-color:transparent;color:var(--acc)}
+.step.done .t{color:var(--ink2)}
 .step>div:nth-child(2){flex:1;min-width:0}
-.step .t{font-weight:600}
-.step .d{color:var(--muted);font-size:13px}
+.step .t{font-weight:500}
+.step .d{color:var(--muted);font-size:13px;line-height:1.6}
 .step .btn{margin-inline-start:auto;white-space:nowrap}
 
-.progress{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
-.progress>i{display:block;height:100%;background:var(--pri);border-radius:999px}
+.progress{height:6px;background:var(--m0);border-radius:3px;overflow:hidden}
+.progress>i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .4s var(--ease)}
 
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
-.stat b{display:block;font-size:24px;line-height:1.2}
-.stat span{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat b{display:block;font-size:28px;line-height:1.2;font-weight:500;font-variant-numeric:tabular-nums}
+.stat b small{font-size:14px;color:var(--muted);font-weight:400}
+.stat span{color:var(--ink2);font-size:13px}
 
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px}
-.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{min-height:32px;border:1px solid var(--line2);background:transparent;color:var(--ink2);border-radius:8px;padding:4px 12px;font-size:13px;font-variant-numeric:tabular-nums;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
-input[type=text],input[type=search],input[type=email],input[type=password],select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
-input:focus,select:focus{outline:2px solid var(--pri);outline-offset:1px}
+input[type=text],input[type=search],input[type=email],input[type=password],input[type=tel],select{font:inherit;color:inherit;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;width:100%}
+input::placeholder{color:var(--muted)}
+input[dir=ltr]{text-align:end}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:0}
 
-/* word list */
+/* مؤشر الحفظ: 5 شرط بتتملى كل ما الكلمة تثبت */
+.mem{display:inline-flex;gap:2px;direction:rtl;vertical-align:middle}
+.mem i{width:6px;height:10px;border-radius:2px;background:var(--m0)}
+.mem i.f{background:var(--acc)}
+.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+
+/* قايمة الكلمات */
 .wlist{display:flex;flex-direction:column}
-.witem{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;padding:11px 2px;border-bottom:1px solid var(--line);align-items:center}
+.witem{display:grid;grid-template-columns:32px 1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
 .witem:last-child{border-bottom:0}
-.witem .n{color:var(--muted);font-size:12px;min-width:30px;text-align:center}
+.witem .n{color:var(--muted);font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
 .witem .main{display:flex;flex-direction:column;min-width:0}
-.witem .en{font-weight:700;font-size:17px;direction:ltr;text-align:right}
-.witem .pr{color:var(--ok);font-size:13px;margin-inline-start:8px;font-weight:400}
-.witem .m{font-size:15px}
-.witem .exs{grid-column:2/4;font-size:13px;color:var(--muted)}
-.witem .exs .e{direction:ltr;display:block;text-align:right}
-.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--line);margin-inline-end:6px;vertical-align:middle}
-.dot.l1{background:var(--acc)} .dot.l2{background:var(--pri)} .dot.l3{background:var(--ok)}
+.witem .top{display:flex;align-items:center;gap:8px}
+.witem .en{font-weight:500;font-size:17px;direction:ltr;unicode-bidi:isolate}
+.witem .pr{color:var(--muted);font-size:13px}
+.witem .m{font-size:15px;color:var(--ink2)}
+.witem .exs{grid-column:2/4;font-size:13px;color:var(--muted);line-height:1.6}
+.witem .exs .e{direction:ltr;display:block;text-align:right;color:var(--ink2)}
 
-.say{border:0;background:var(--pri-soft);color:var(--pri);border-radius:50%;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-.say svg{width:20px;height:20px}
-.say.mini{width:28px;height:28px}
-.say.mini svg{width:15px;height:15px}
-.say.big{width:56px;height:56px}
-.say.big svg{width:28px;height:28px}
+.say{border:1px solid var(--line);background:var(--raised);color:var(--ink2);border-radius:50%;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.say svg{width:18px;height:18px}
+.say.mini{width:32px;height:32px}
+.say.mini svg{width:16px;height:16px}
+.say.big{width:52px;height:52px;background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.say.big svg{width:24px;height:24px}
+.say.slow{width:auto;border-radius:10px;padding:0 12px;height:36px;font-size:13px}
+@media (hover:hover){.say:hover{color:var(--acc)}.say.big:hover{color:var(--acc-ink)}}
 
-/* runner (flashcards / quizzes) */
+/* الشاشة الكاملة */
 .runner{position:fixed;inset:0;background:var(--bg);z-index:50;overflow:auto}
-.runner .bar{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:760px;margin:0 auto}
+.runner .bar{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:720px;margin:0 auto}
 .runner .bar .progress{flex:1}
-.runner .x{background:none;border:0;font-size:26px;line-height:1;color:var(--muted);padding:4px 8px}
-.runner .body{max-width:640px;margin:0 auto;padding:8px 16px 40px}
-.flash{text-align:center;padding:28px 18px}
-.flash .word{font-size:38px;font-weight:700;direction:ltr;margin:6px 0}
-.flash .pron{color:var(--ok);font-size:18px}
-.flash .mean{font-size:22px;font-weight:600;margin-top:14px}
-.flash .exbox{margin-top:16px;background:var(--bg);border-radius:12px;padding:12px}
-.flash .exbox .e{direction:ltr;font-size:17px}
-.hidden{visibility:hidden}
+.runner .x{background:none;border:0;color:var(--muted);width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px}
+.runner .x svg{width:20px;height:20px}
+.runner .body{max-width:600px;margin:0 auto;padding:8px 16px 40px;animation:rise .32s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.runner .body{animation:none}}
 
-.q-prompt{text-align:center;padding:22px 14px}
-.q-kind{color:var(--muted);font-size:13px;margin-bottom:6px}
-.q-big{font-size:30px;font-weight:700;margin:6px 0}
+/* كارت الحفظ */
+.flash{position:relative;text-align:center;padding:48px 24px 24px;margin:8px 0 16px;border-radius:6px;color:var(--paper-ink);
+  background:
+    linear-gradient(var(--paper-head),var(--paper-head)) 0 40px/100% 1px no-repeat,
+    repeating-linear-gradient(to bottom,transparent 0 31px,var(--paper-rule) 31px 32px) 0 72px/100% calc(100% - 72px) no-repeat,
+    var(--paper);
+  box-shadow:0 1px 2px rgba(31,27,22,.08),0 8px 24px rgba(31,27,22,.08)}
+.flash .meta-top{position:absolute;top:8px;inset-inline:16px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--paper-ink2);font-variant-numeric:tabular-nums}
+.flash .meta-top .mem i{background:rgba(31,27,22,.1)}
+.flash .meta-top .mem i.f{background:#0f6b5f}
+.flash .word{font-size:40px;line-height:1.2;font-weight:500;direction:ltr;margin:8px 0 4px}
+.flash .pron{color:var(--paper-ink2);font-size:17px}
+.flash .say{background:rgba(31,27,22,.05);border-color:rgba(31,27,22,.1);color:#3d362e}
+.flash .say.big{background:#0f6b5f;border-color:#0f6b5f;color:#fff}
+.flash .mean{font-size:22px;font-weight:500;margin-top:20px;line-height:1.5}
+.flash .exbox{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(31,27,22,.15)}
+.flash .exbox .e{direction:ltr;font-size:17px}
+.flash .exbox .muted{color:var(--paper-ink2)}
+.hidden{visibility:hidden}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin:0 0 16px}
+
+.q-prompt{text-align:center;padding:24px 16px}
+.q-kind{color:var(--muted);font-size:13px;margin-bottom:8px}
+.q-big{font-size:28px;font-weight:500;line-height:1.4;margin:4px 0 8px}
 .q-big.en{direction:ltr}
-.q-sent{font-size:20px;direction:ltr;margin:8px 0}
+.q-sent{font-size:20px;direction:ltr;margin:8px 0;line-height:1.6}
 .q-hint{color:var(--muted);font-size:14px}
-.opts{display:flex;flex-direction:column;gap:10px}
-.opt{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:14px 16px;text-align:start;font-size:17px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{min-height:52px;border:1px solid var(--line2);background:var(--card);border-radius:12px;padding:12px 16px;text-align:start;font-size:17px;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
 .opt.en{direction:ltr;text-align:left}
-@media (hover:hover){.opt:hover:not(:disabled){border-color:var(--pri)}}
-.opt.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+@media (hover:hover){.opt:hover:not(:disabled){border-color:var(--acc)}}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:500}
 .opt.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 .opt:disabled{cursor:default}
-.feedback{margin-top:14px;border-radius:12px;padding:12px 14px}
-.feedback.ok{background:var(--ok-soft)}
-.feedback.bad{background:var(--bad-soft)}
-.feedback .e{direction:ltr;display:block;text-align:right}
-.type-in{direction:ltr;text-align:center;font-size:22px !important;padding:14px !important}
+.feedback{margin-top:12px;border-radius:12px;padding:12px 16px;border:1px solid var(--line)}
+.feedback .tag{display:inline-flex;align-items:center;gap:4px;font-weight:500}
+.feedback.ok .tag{color:var(--ok)}
+.feedback.bad .tag{color:var(--bad)}
+.feedback .e{direction:ltr;display:block;text-align:right;color:var(--ink2)}
+.type-in{direction:ltr;text-align:center !important;font-size:22px !important;min-height:56px !important}
 .type-in.ok{border-color:var(--ok)!important;background:var(--ok-soft)!important}
 .type-in.bad{border-color:var(--bad)!important;background:var(--bad-soft)!important}
 
-.result{text-align:center;padding:24px 10px}
-.result .score{font-size:52px;font-weight:800;color:var(--pri)}
-.mist{margin-top:10px;text-align:start}
+.result{text-align:center;padding:32px 16px}
+.result .score{font-size:48px;line-height:1.2;font-weight:500;margin:8px 0;font-variant-numeric:tabular-nums}
+.mist{margin-top:12px;text-align:start}
 .mist .witem{grid-template-columns:1fr auto}
 
-/* grammar */
-.g-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
-.g-table th,.g-table td{border:1px solid var(--line);padding:7px 8px;text-align:start;vertical-align:top}
-.g-table th{background:var(--pri-soft);color:var(--pri)}
+/* خريطة الـ1000 كلمة */
+.wmap{display:grid;grid-template-columns:repeat(25,1fr);gap:2px;direction:rtl;margin:16px 0 12px}
+.wmap i{aspect-ratio:1;border-radius:2px;background:var(--m0)}
+.wmap i.l1{background:var(--m1)} .wmap i.l2{background:var(--m2)} .wmap i.l3{background:var(--m3)}
+.wmap i.sec{margin-top:4px}
+.mapkey{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.mapkey span{display:inline-flex;align-items:center;gap:4px}
+.mapkey i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.link{background:none;border:0;padding:0;color:var(--acc);font-size:14px;display:inline-flex;align-items:center;gap:4px}
+
+/* الجرامر */
+.g-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.g-table th,.g-table td{border:1px solid var(--line2);padding:8px;text-align:start;vertical-align:top}
+.g-table th{background:var(--raised);color:var(--ink2);font-weight:500}
 .en-i{font-family:inherit;unicode-bidi:isolate}
-.ex{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center;padding:8px 10px;margin:6px 0;background:var(--bg);border-radius:10px}
-.ex .en{direction:ltr;text-align:right;font-weight:600}
-.ex .ar{grid-column:1/2;color:var(--muted);font-size:14px}
-.ex .say{grid-row:1/3;grid-column:2}
-.note{background:var(--acc-soft);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
-.fix{display:flex;flex-direction:column;gap:2px;padding:8px 10px;margin:6px 0;border-radius:10px;background:var(--bg);font-size:14px}
-.fix .bad{color:var(--bad);text-decoration:line-through;text-align:right}
-.fix .good{color:var(--ok);font-weight:600;text-align:right}
-.lesson{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.ex{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center;padding:8px 12px;margin:8px 0;background:var(--raised);border-radius:10px}
+.ex .en{direction:ltr;text-align:right;font-weight:500}
+.ex .ar{grid-column:1/2;color:var(--ink2);font-size:14px}
+.ex .say{grid-row:1/3;grid-column:2;background:var(--card)}
+.note{border-inline-start:3px solid var(--acc);background:var(--acc-soft);border-radius:10px;border-start-start-radius:4px;border-end-start-radius:4px;padding:8px 12px;margin:12px 0;font-size:14px}
+.fix{display:flex;flex-direction:column;gap:4px;padding:8px 12px;margin:8px 0;border-radius:10px;background:var(--raised);font-size:14px}
+.fix span{display:flex;align-items:center;gap:8px}
+.fix .bad{color:var(--bad)}
+.fix .bad s{text-decoration-thickness:1px}
+.fix .good{color:var(--ok);font-weight:500}
+.lesson{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .lesson:last-child{border-bottom:0}
-.lesson .num{width:30px;height:30px;border-radius:50%;background:var(--pri-soft);color:var(--pri);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
-.lesson.done .num{background:var(--ok);color:#fff}
-.lesson .t{flex:1}
+.lesson .num{width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0;font-variant-numeric:tabular-nums}
+.lesson.done .num{background:var(--acc-soft);border-color:transparent;color:var(--acc)}
+.lesson .t{flex:1;min-width:0}
 
 .hist{font-size:14px}
-.hist div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
-label.chk{display:flex;align-items:center;gap:8px;padding:4px 0}
-.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:99;font-size:14px}
-@media (max-width:480px){.flash .word{font-size:32px}.q-big{font-size:26px}.step{flex-wrap:wrap}.step .btn{width:100%}}
+.hist div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hist div:last-child{border-bottom:0}
+label.chk{display:flex;align-items:center;gap:8px;min-height:36px}
+label.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:10px;z-index:99;font-size:14px;width:max-content;max-width:calc(100% - 32px)}
+@media (max-width:480px){.flash .word{font-size:36px}.q-big{font-size:24px}.step{flex-wrap:wrap}.step .btn{width:100%}}
+
+/* زرار الوضع الفاتح والغامق */
+.iconbtn{width:36px;height:36px;border:1px solid var(--line);background:transparent;color:var(--ink2);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.iconbtn .ic{width:18px;height:18px}
+@media (hover:hover){.iconbtn:hover{background:var(--raised);color:var(--ink)}}
+.btn.bad{background:var(--bad);color:#fff}
+
+/* شاشة الدخول */
+body.locked nav.tabs,body.locked #sync,body.locked #streak,body.locked #daylbl{display:none}
+body.locked{padding-bottom:32px}
+.gate{max-width:420px;margin:16px auto 0;padding:24px}
+.gate h2{font-size:20px;margin:0 0 4px}
+.gate>p{margin:0 0 20px}
+.gate form{display:flex;flex-direction:column}
+.seg{display:flex;gap:4px;padding:4px;background:var(--raised);border-radius:10px;margin-bottom:8px}
+.seg button{flex:1;min-height:36px;border:0;border-radius:6px;background:transparent;color:var(--ink2);font-size:14px;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:500;box-shadow:var(--shadow-s)}
+.fld{display:flex;flex-direction:column;gap:4px;margin-top:12px;font-size:13px;color:var(--ink2);min-width:0}
+.fld-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.msg{margin-top:12px;line-height:1.6}
+.msg:empty{display:none}
+.msg.err{color:var(--bad)}
+.msg.ok{color:var(--ok)}
+.gate .link{align-self:center}
+.acct{margin-bottom:8px}
+.acct bdi{text-align:end}
+
+/* نافذة الحوار */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom));background:rgba(20,18,15,.45);animation:fade .2s var(--ease)}
+@media (min-width:560px){.modal{align-items:center}}
+.sheet{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.14);animation:rise .32s var(--ease)}
+.sheet h2{font-size:18px;margin:0 0 4px}
+.sheet p{margin:0}
+.sheet .acts{justify-content:flex-end;flex-wrap:nowrap;margin-top:20px}
+.sheet .acts .btn{white-space:nowrap;padding-inline:16px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.modal,.sheet{animation:none}}
+@media (max-width:480px){#sync .lbl{display:none}.sheet .acts .btn{flex:1}}
 </style>
 </head>
 <body>
 <header class="top">
   <div><h1>خطة الإنجليزي</h1><div class="sub" id="daylbl"></div></div>
-  <div class="row" style="gap:8px"><span class="small muted" id="sync"></span><span class="pill" id="streak"></span></div>
+  <div class="row" style="gap:12px"><span class="meta" id="sync"></span><span class="meta" id="streak"></span><button class="iconbtn" id="themebtn" onclick="toggleTheme()"></button></div>
 </header>
 <main class="wrap" id="view"></main>
 <nav class="tabs" id="tabs"></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>const DATA = {"common":[{"id":"c1","n":1,"w":"the","p":"ذَ","m":"الـ (أداة تعريف)","ex":"the book","exa":"الكتاب"},{"id":"c2","n":2,"w":"to","p":"تو","m":"لـ / إلى","ex":"I go to work.","exa":"أنا بروح الشغل."},{"id":"c3","n":3,"w":"and","p":"أَند","m":"و","ex":"you and me","exa":"إنت وأنا"},{"id":"c4","n":4,"w":"of","p":"أُڤ","m":"من / بتاع (إضافة)","ex":"a cup of tea","exa":"كوباية شاي"},{"id":"c5","n":5,"w":"a","p":"أ","m":"أداة تنكير (واحد / حاجة)","ex":"a car","exa":"عربية"},{"id":"c6","n":6,"w":"in","p":"إِن","m":"في / جوه","ex":"in the room","exa":"جوه الأوضة"},{"id":"c7","n":7,"w":"I","p":"آي","m":"أنا","ex":"I am here.","exa":"أنا هنا."},{"id":"c8","n":8,"w":"that","p":"ذَت","m":"ده / إن","ex":"I know that.","exa":"أنا عارف ده."},{"id":"c9","n":9,"w":"for","p":"فُور","m":"لـ / عشان","ex":"This is for you.","exa":"ده ليك."},{"id":"c10","n":10,"w":"you","p":"يو","m":"إنت / إنتوا","ex":"Are you ok?","exa":"إنت كويس؟"},{"id":"c11","n":11,"w":"it","p":"إِت","m":"هو / هي (لغير العاقل)","ex":"It is good.","exa":"ده حلو."},{"id":"c12","n":12,"w":"on","p":"آن","m":"على / فوق","ex":"on the table","exa":"على الترابيزة"},{"id":"c13","n":13,"w":"with","p":"وِذ","m":"مع / بـ","ex":"Come with me.","exa":"تعالى معايا."},{"id":"c14","n":14,"w":"this","p":"ذِس","m":"ده / دي","ex":"This is my house.","exa":"ده بيتي."},{"id":"c15","n":15,"w":"be","p":"بي","m":"يكون / يبقى","ex":"I want to be ready.","exa":"عايز أكون جاهز."},{"id":"c16","n":16,"w":"as","p":"أَز","m":"زي / بما إن","ex":"as you like","exa":"زي ما تحب"},{"id":"c17","n":17,"w":"have","p":"هَڤ","m":"عنده / يملك","ex":"I have a car.","exa":"عندي عربية."},{"id":"c18","n":18,"w":"at","p":"أَت","m":"عند / في (مكان أو وقت)","ex":"at home","exa":"في البيت"},{"id":"c19","n":19,"w":"he","p":"هي","m":"هو","ex":"He is my friend.","exa":"هو صاحبي."},{"id":"c20","n":20,"w":"not","p":"نات","m":"مش / لا","ex":"I am not ready.","exa":"أنا مش جاهز."},{"id":"c21","n":21,"w":"by","p":"باي","m":"بواسطة / جنب","ex":"by car","exa":"بالعربية"},{"id":"c22","n":22,"w":"but","p":"بُت","m":"بس / لكن","ex":"I am tired but happy.","exa":"أنا تعبان بس مبسوط."},{"id":"c23","n":23,"w":"from","p":"فرُم","m":"من","ex":"I am from Egypt.","exa":"أنا من مصر."},{"id":"c24","n":24,"w":"my","p":"ماي","m":"بتاعي","ex":"my phone","exa":"تليفوني"},{"id":"c25","n":25,"w":"we","p":"وي","m":"إحنا","ex":"We are ready.","exa":"إحنا جاهزين."},{"id":"c26","n":26,"w":"or","p":"أُور","m":"أو / ولا","ex":"tea or coffee","exa":"شاي ولا قهوة"},{"id":"c27","n":27,"w":"your","p":"يُور","m":"بتاعك","ex":"your book","exa":"كتابك"},{"id":"c28","n":28,"w":"all","p":"أُول","m":"كل","ex":"all the people","exa":"كل الناس"},{"id":"c29","n":29,"w":"so","p":"سُو","m":"فـ / عشان كده / أوي","ex":"I am so tired.","exa":"أنا تعبان أوي."},{"id":"c30","n":30,"w":"his","p":"هِز","m":"بتاعه (للمذكر)","ex":"his car","exa":"عربيته"},{"id":"c31","n":31,"w":"they","p":"ذَي","m":"هم","ex":"They are late.","exa":"هم متأخرين."},{"id":"c32","n":32,"w":"me","p":"مي","m":"أنا (مفعول)","ex":"Call me.","exa":"كلمني."},{"id":"c33","n":33,"w":"if","p":"إِف","m":"لو","ex":"If you want, come.","exa":"لو عايز، تعالى."},{"id":"c34","n":34,"w":"one","p":"وُن","m":"واحد","ex":"one book","exa":"كتاب واحد"},{"id":"c35","n":35,"w":"can","p":"كَن","m":"يقدر / ممكن","ex":"Can you help me?","exa":"تقدر تساعدني؟"},{"id":"c36","n":36,"w":"will","p":"وِل","m":"هـ (للمستقبل)","ex":"I will call you.","exa":"هكلمك."},{"id":"c37","n":37,"w":"just","p":"جُست","m":"بس / لسه / حالاً","ex":"Just a minute.","exa":"لحظة واحدة."},{"id":"c38","n":38,"w":"like","p":"لايك","m":"زي / يحب","ex":"I like tea.","exa":"أنا بحب الشاي."},{"id":"c39","n":39,"w":"about","p":"أَباوت","m":"عن / حوالي","ex":"a book about Egypt","exa":"كتاب عن مصر"},{"id":"c40","n":40,"w":"up","p":"أُپ","m":"فوق / لأعلى","ex":"Stand up.","exa":"قوم."},{"id":"c41","n":41,"w":"what","p":"وُت","m":"إيه / ما","ex":"What is this?","exa":"ده إيه؟"},{"id":"c42","n":42,"w":"out","p":"آوت","m":"بره","ex":"go out","exa":"يخرج"},{"id":"c43","n":43,"w":"when","p":"وِن","m":"امتى / لما","ex":"When will you come?","exa":"هتيجي امتى؟"},{"id":"c44","n":44,"w":"more","p":"مُور","m":"أكتر","ex":"more water","exa":"ماية أكتر"},{"id":"c45","n":45,"w":"do","p":"دو","m":"يعمل","ex":"What do you do?","exa":"بتعمل إيه؟"},{"id":"c46","n":46,"w":"no","p":"نُو","m":"لأ / مفيش","ex":"No, thanks.","exa":"لأ، شكراً."},{"id":"c47","n":47,"w":"who","p":"هو","m":"مين","ex":"Who is he?","exa":"هو مين؟"},{"id":"c48","n":48,"w":"their","p":"ذِر","m":"بتاعهم","ex":"their house","exa":"بيتهم"},{"id":"c49","n":49,"w":"there","p":"ذِر","m":"هناك / في","ex":"There is a problem.","exa":"في مشكلة."},{"id":"c50","n":50,"w":"her","p":"هَر","m":"بتاعها / هي (مفعول)","ex":"her bag","exa":"شنطتها"},{"id":"c51","n":51,"w":"which","p":"وِتش","m":"أنهي","ex":"Which one?","exa":"أنهي واحد؟"},{"id":"c52","n":52,"w":"time","p":"تايم","m":"وقت","ex":"What time is it?","exa":"الساعة كام؟"},{"id":"c53","n":53,"w":"get","p":"جِت","m":"يوصل / يجيب / يبقى","ex":"I get home at six.","exa":"أوصل البيت الساعة ستة."},{"id":"c54","n":54,"w":"would","p":"وُد","m":"كان هـ (شرط / تأدب)","ex":"I would like tea.","exa":"كنت عايز شاي."},{"id":"c55","n":55,"w":"she","p":"شي","m":"هي","ex":"She is a doctor.","exa":"هي دكتورة."},{"id":"c56","n":56,"w":"people","p":"پيپَل","m":"ناس","ex":"many people","exa":"ناس كتير"},{"id":"c57","n":57,"w":"new","p":"نو","m":"جديد","ex":"a new phone","exa":"تليفون جديد"},{"id":"c58","n":58,"w":"how","p":"هاو","m":"إزاي / كام","ex":"How are you?","exa":"إزيك؟"},{"id":"c59","n":59,"w":"some","p":"سُم","m":"بعض / شوية","ex":"some water","exa":"شوية ماية"},{"id":"c60","n":60,"w":"them","p":"ذِم","m":"هم (مفعول)","ex":"I saw them.","exa":"شفتهم."},{"id":"c61","n":61,"w":"also","p":"أُولسُو","m":"كمان / برضه","ex":"I also work.","exa":"أنا بشتغل كمان."},{"id":"c62","n":62,"w":"now","p":"ناو","m":"دلوقتي","ex":"I am busy now.","exa":"أنا مشغول دلوقتي."},{"id":"c63","n":63,"w":"other","p":"أُذَر","m":"تاني / غيره","ex":"the other one","exa":"التاني"},{"id":"c64","n":64,"w":"its","p":"إِتس","m":"بتاعه (لغير العاقل)","ex":"its color","exa":"لونه"},{"id":"c65","n":65,"w":"our","p":"آوَر","m":"بتاعنا","ex":"our house","exa":"بيتنا"},{"id":"c66","n":66,"w":"than","p":"ذَن","m":"من (في المقارنة)","ex":"bigger than me","exa":"أكبر مني"},{"id":"c67","n":67,"w":"only","p":"أُونلي","m":"بس / فقط","ex":"only one","exa":"واحد بس"},{"id":"c68","n":68,"w":"good","p":"جُد","m":"كويس / حلو","ex":"a good job","exa":"شغل حلو"},{"id":"c69","n":69,"w":"into","p":"إِنتو","m":"جوه / لداخل","ex":"go into the room","exa":"يدخل الأوضة"},{"id":"c70","n":70,"w":"him","p":"هِم","m":"هو (مفعول)","ex":"I know him.","exa":"أنا أعرفه."},{"id":"c71","n":71,"w":"first","p":"فَرست","m":"أول","ex":"the first day","exa":"أول يوم"},{"id":"c72","n":72,"w":"after","p":"أَفتَر","m":"بعد","ex":"after lunch","exa":"بعد الغدا"},{"id":"c73","n":73,"w":"know","p":"نُو","m":"يعرف","ex":"I know him.","exa":"أنا أعرفه."},{"id":"c74","n":74,"w":"see","p":"سي","m":"يشوف","ex":"I see the car.","exa":"أنا شايف العربية."},{"id":"c75","n":75,"w":"two","p":"تو","m":"اتنين","ex":"two hours","exa":"ساعتين"},{"id":"c76","n":76,"w":"make","p":"مَيْك","m":"يعمل / يصنع","ex":"Make tea.","exa":"اعمل شاي."},{"id":"c77","n":77,"w":"think","p":"ثِنك","m":"يفكر / يفتكر","ex":"I think so.","exa":"أنا أظن كده."},{"id":"c78","n":78,"w":"over","p":"أُوڤَر","m":"فوق / خلص / أكتر من","ex":"over the table","exa":"فوق الترابيزة"},{"id":"c79","n":79,"w":"then","p":"ذِن","m":"بعدين / بعد كده","ex":"Then we go.","exa":"بعدين نروح."},{"id":"c80","n":80,"w":"any","p":"إِني","m":"أي","ex":"any time","exa":"أي وقت"},{"id":"c81","n":81,"w":"could","p":"كُد","m":"كان يقدر / ممكن","ex":"Could you help me?","exa":"ممكن تساعدني؟"},{"id":"c82","n":82,"w":"these","p":"ذيز","m":"دول","ex":"these books","exa":"الكتب دي"},{"id":"c83","n":83,"w":"want","p":"وانت","m":"عايز","ex":"I want water.","exa":"أنا عايز ماية."},{"id":"c84","n":84,"w":"back","p":"بَك","m":"ضهر / رجوع / ورا","ex":"come back","exa":"ارجع"},{"id":"c85","n":85,"w":"us","p":"أُس","m":"إحنا (مفعول)","ex":"with us","exa":"معانا"},{"id":"c86","n":86,"w":"go","p":"جُو","m":"يروح / يمشي","ex":"I go home.","exa":"أنا بروح البيت."},{"id":"c87","n":87,"w":"because","p":"بِكُوز","m":"عشان / لأن","ex":"I am late because of the traffic.","exa":"أنا متأخر عشان الزحمة."},{"id":"c88","n":88,"w":"well","p":"وِل","m":"كويس","ex":"He speaks well.","exa":"هو بيتكلم كويس."},{"id":"c89","n":89,"w":"way","p":"وَي","m":"طريق / طريقة","ex":"Which way?","exa":"أنهي طريق؟"},{"id":"c90","n":90,"w":"very","p":"ڤِري","m":"أوي / جداً","ex":"very good","exa":"كويس أوي"},{"id":"c91","n":91,"w":"most","p":"مُوست","m":"أغلب / أكتر","ex":"most people","exa":"أغلب الناس"},{"id":"c92","n":92,"w":"much","p":"مُتش","m":"كتير (لغير المعدود)","ex":"not much","exa":"مش كتير"},{"id":"c93","n":93,"w":"where","p":"وِر","m":"فين","ex":"Where are you?","exa":"إنت فين؟"},{"id":"c94","n":94,"w":"even","p":"إيڤِن","m":"حتى","ex":"even now","exa":"حتى دلوقتي"},{"id":"c95","n":95,"w":"should","p":"شُد","m":"لازم / المفروض","ex":"You should sleep.","exa":"المفروض تنام."},{"id":"c96","n":96,"w":"may","p":"مَي","m":"ممكن / يجوز · ومايو (شهر 5)","ex":"It may rain.","exa":"ممكن تمطر."},{"id":"c97","n":97,"w":"here","p":"هير","m":"هنا","ex":"Come here.","exa":"تعالى هنا."},{"id":"c98","n":98,"w":"need","p":"نيد","m":"محتاج","ex":"I need help.","exa":"أنا محتاج مساعدة."},{"id":"c99","n":99,"w":"really","p":"رِلي","m":"بجد / فعلاً","ex":"Really?","exa":"بجد؟"},{"id":"c100","n":100,"w":"year","p":"يِر","m":"سنة","ex":"next year","exa":"السنة الجاية"},{"id":"c101","n":101,"w":"work","p":"وَرك","m":"شغل / يشتغل","ex":"I work at home.","exa":"أنا بشتغل من البيت."},{"id":"c102","n":102,"w":"right","p":"رايت","m":"صح / يمين / حق","ex":"You are right.","exa":"إنت صح."},{"id":"c103","n":103,"w":"day","p":"دَي","m":"يوم","ex":"a good day","exa":"يوم حلو"},{"id":"c104","n":104,"w":"too","p":"تو","m":"كمان / أوي","ex":"Me too.","exa":"أنا كمان."},{"id":"c105","n":105,"w":"why","p":"واي","m":"ليه","ex":"Why?","exa":"ليه؟"},{"id":"c106","n":106,"w":"off","p":"أُوف","m":"مقفول / بعيد","ex":"Turn it off.","exa":"اقفله."},{"id":"c107","n":107,"w":"before","p":"بِفُور","m":"قبل","ex":"before work","exa":"قبل الشغل"},{"id":"c108","n":108,"w":"take","p":"تَيْك","m":"ياخد","ex":"Take this.","exa":"خد ده."},{"id":"c109","n":109,"w":"still","p":"ستِل","m":"لسه / برضه","ex":"I am still working.","exa":"أنا لسه بشتغل."},{"id":"c110","n":110,"w":"many","p":"مِني","m":"كتير (للمعدود)","ex":"many people","exa":"ناس كتير"},{"id":"c111","n":111,"w":"never","p":"نِڤَر","m":"عمره ما / أبداً","ex":"I never smoke.","exa":"أنا عمري ما دخنت."},{"id":"c112","n":112,"w":"those","p":"ذُوز","m":"دول (للبعيد)","ex":"those cars","exa":"العربيات دي"},{"id":"c113","n":113,"w":"say","p":"سَي","m":"يقول","ex":"Say it again.","exa":"قولها تاني."},{"id":"c114","n":114,"w":"life","p":"لايف","m":"حياة","ex":"a good life","exa":"حياة حلوة"},{"id":"c115","n":115,"w":"world","p":"وَرلد","m":"عالم","ex":"the whole world","exa":"العالم كله"},{"id":"c116","n":116,"w":"down","p":"داون","m":"تحت / لتحت","ex":"sit down","exa":"اقعد"},{"id":"c117","n":117,"w":"great","p":"جرَيْت","m":"عظيم / جامد","ex":"a great idea","exa":"فكرة جامدة"},{"id":"c118","n":118,"w":"through","p":"ثرو","m":"عن طريق / من خلال","ex":"through the door","exa":"من الباب"},{"id":"c119","n":119,"w":"last","p":"لَست","m":"آخر / اللي فات","ex":"last week","exa":"الأسبوع اللي فات"},{"id":"c120","n":120,"w":"while","p":"وايل","m":"بينما / في نفس الوقت","ex":"while I work","exa":"وانا بشتغل"},{"id":"c121","n":121,"w":"man","p":"مَن","m":"راجل","ex":"a tall man","exa":"راجل طويل"},{"id":"c122","n":122,"w":"love","p":"لُڤ","m":"يحب / حب","ex":"I love my family.","exa":"أنا بحب عيلتي."},{"id":"c123","n":123,"w":"look","p":"لُك","m":"يبص / يشوف","ex":"Look at this.","exa":"بص على ده."},{"id":"c124","n":124,"w":"use","p":"يوز","m":"يستخدم","ex":"Use this.","exa":"استخدم ده."},{"id":"c125","n":125,"w":"something","p":"سُمثِنج","m":"حاجة (مش محددة)","ex":"I want something.","exa":"عايز حاجة."},{"id":"c126","n":126,"w":"home","p":"هُوم","m":"بيت","ex":"I am at home.","exa":"أنا في البيت."},{"id":"c127","n":127,"w":"long","p":"لُونج","m":"طويل","ex":"a long day","exa":"يوم طويل"},{"id":"c128","n":128,"w":"same","p":"سَيْم","m":"نفس","ex":"the same thing","exa":"نفس الحاجة"},{"id":"c129","n":129,"w":"every","p":"إِڤَري","m":"كل","ex":"every day","exa":"كل يوم"},{"id":"c130","n":130,"w":"both","p":"بُوث","m":"الاتنين","ex":"both of us","exa":"إحنا الاتنين"},{"id":"c131","n":131,"w":"come","p":"كُم","m":"يجي / تعالى","ex":"Come here.","exa":"تعالى هنا."},{"id":"c132","n":132,"w":"three","p":"ثري","m":"تلاتة","ex":"three days","exa":"تلات أيام"},{"id":"c133","n":133,"w":"part","p":"پارت","m":"جزء","ex":"a part of it","exa":"جزء منه"},{"id":"c134","n":134,"w":"between","p":"بِتوين","m":"بين","ex":"between us","exa":"بينّا"},{"id":"c135","n":135,"w":"around","p":"أَراوند","m":"حوالين / حوالي","ex":"around the house","exa":"حوالين البيت"},{"id":"c136","n":136,"w":"find","p":"فايند","m":"يلاقي","ex":"I cannot find my key.","exa":"مش لاقي المفتاح."},{"id":"c137","n":137,"w":"always","p":"أُولوَيْز","m":"دايماً","ex":"I always drink tea.","exa":"أنا دايماً بشرب شاي."},{"id":"c138","n":138,"w":"better","p":"بِتَر","m":"أحسن","ex":"better than before","exa":"أحسن من الأول"},{"id":"c139","n":139,"w":"high","p":"هاي","m":"عالي","ex":"a high price","exa":"سعر عالي"},{"id":"c140","n":140,"w":"old","p":"أُولد","m":"قديم / عجوز","ex":"an old friend","exa":"صاحب قديم"},{"id":"c141","n":141,"w":"help","p":"هِلپ","m":"يساعد / مساعدة","ex":"Help me, please.","exa":"ساعدني، لو سمحت."},{"id":"c142","n":142,"w":"little","p":"لِتَل","m":"صغير / شوية","ex":"a little water","exa":"شوية ماية"},{"id":"c143","n":143,"w":"since","p":"سِنس","m":"من وقت / بما إن","ex":"since Monday","exa":"من يوم الاتنين"},{"id":"c144","n":144,"w":"another","p":"أَنُذَر","m":"تاني / واحد كمان","ex":"another cup","exa":"كوباية تانية"},{"id":"c145","n":145,"w":"own","p":"أُون","m":"بتاعه هو / يملك","ex":"my own car","exa":"عربيتي أنا"},{"id":"c146","n":146,"w":"under","p":"أُندَر","m":"تحت","ex":"under the table","exa":"تحت الترابيزة"},{"id":"c147","n":147,"w":"thing","p":"ثِنج","m":"حاجة","ex":"a small thing","exa":"حاجة صغيرة"},{"id":"c148","n":148,"w":"game","p":"جَيْم","m":"لعبة / ماتش","ex":"a good game","exa":"ماتش حلو"},{"id":"c149","n":149,"w":"during","p":"دُرِنج","m":"خلال / في وقت","ex":"during the meeting","exa":"خلال الميتينج"},{"id":"c150","n":150,"w":"give","p":"جِڤ","m":"يدي","ex":"Give me water.","exa":"اديني ماية."},{"id":"c151","n":151,"w":"school","p":"سكول","m":"مدرسة","ex":"my school","exa":"مدرستي"},{"id":"c152","n":152,"w":"place","p":"پلَيْس","m":"مكان","ex":"a nice place","exa":"مكان حلو"},{"id":"c153","n":153,"w":"house","p":"هاوس","m":"بيت","ex":"a big house","exa":"بيت كبير"},{"id":"c154","n":154,"w":"again","p":"أَجِن","m":"تاني","ex":"again and again","exa":"تاني وتالت"},{"id":"c155","n":155,"w":"next","p":"نِكست","m":"الجاي / بعد كده","ex":"next time","exa":"المرة الجاية"},{"id":"c156","n":156,"w":"each","p":"إيتش","m":"كل واحد","ex":"each one","exa":"كل واحد"},{"id":"c157","n":157,"w":"without","p":"وِثاوت","m":"من غير","ex":"without sugar","exa":"من غير سكر"},{"id":"c158","n":158,"w":"show","p":"شُو","m":"يورّي","ex":"Show me.","exa":"ورّيني."},{"id":"c159","n":159,"w":"must","p":"مُست","m":"لازم","ex":"You must go.","exa":"لازم تروح."},{"id":"c160","n":160,"w":"end","p":"إِند","m":"آخر / يخلص","ex":"the end","exa":"النهاية"},{"id":"c161","n":161,"w":"against","p":"أَجِنست","m":"ضد","ex":"against the wall","exa":"ضد الحيطة"},{"id":"c162","n":162,"w":"feel","p":"فيل","m":"يحس","ex":"I feel tired.","exa":"أنا حاسس إني تعبان."},{"id":"c163","n":163,"w":"big","p":"بِج","m":"كبير","ex":"a big house","exa":"بيت كبير"},{"id":"c164","n":164,"w":"team","p":"تيم","m":"فريق","ex":"our team","exa":"فريقنا"},{"id":"c165","n":165,"w":"sure","p":"شُر","m":"أكيد","ex":"Sure, I can.","exa":"أكيد، أقدر."},{"id":"c166","n":166,"w":"family","p":"فَمَلي","m":"عيلة","ex":"my family","exa":"عيلتي"},{"id":"c167","n":167,"w":"put","p":"پُت","m":"يحط","ex":"Put it here.","exa":"حطّه هنا."},{"id":"c168","n":168,"w":"keep","p":"كيپ","m":"يفضل / يحافظ على","ex":"Keep going.","exa":"كمّل."},{"id":"c169","n":169,"w":"please","p":"پليز","m":"لو سمحت","ex":"Water, please.","exa":"ماية، لو سمحت."},{"id":"c170","n":170,"w":"ever","p":"إِڤَر","m":"في يوم / أبداً","ex":"Have you ever been there?","exa":"رحت هناك قبل كده؟"},{"id":"c171","n":171,"w":"money","p":"مُني","m":"فلوس","ex":"I have no money.","exa":"مفيش معايا فلوس."},{"id":"c172","n":172,"w":"free","p":"فري","m":"فاضي / مجاني","ex":"Are you free now?","exa":"إنت فاضي دلوقتي؟"},{"id":"c173","n":173,"w":"second","p":"سِكَند","m":"ثانية / تاني","ex":"one second","exa":"ثانية واحدة"},{"id":"c174","n":174,"w":"someone","p":"سُموَن","m":"حد","ex":"someone called you","exa":"حد كلمك"},{"id":"c175","n":175,"w":"number","p":"نُمبَر","m":"رقم / عدد","ex":"my number","exa":"نوميرتي"},{"id":"c176","n":176,"w":"left","p":"لِفت","m":"شمال / سايب","ex":"Turn left.","exa":"خد شمال."},{"id":"c177","n":177,"w":"away","p":"أَوَي","m":"بعيد","ex":"The shop is far away.","exa":"المحل بعيد."},{"id":"c178","n":178,"w":"play","p":"پلَي","m":"يلعب","ex":"play football","exa":"يلعب كورة"},{"id":"c179","n":179,"w":"night","p":"نايت","m":"ليل","ex":"good night","exa":"تصبح على خير"},{"id":"c180","n":180,"w":"name","p":"نَيْم","m":"اسم","ex":"my name is Karim.","exa":"اسمي كريم."},{"id":"c181","n":181,"w":"city","p":"سِتي","m":"مدينة","ex":"a big city","exa":"مدينة كبيرة"},{"id":"c182","n":182,"w":"until","p":"أَنتِل","m":"لحد ما","ex":"wait until six","exa":"استنى لحد ستة"},{"id":"c183","n":183,"w":"let","p":"لِت","m":"يخلي / يسيب","ex":"Let me help.","exa":"خليني أساعد."},{"id":"c184","n":184,"w":"few","p":"فيو","m":"قليل (للمعدود)","ex":"a few days","exa":"كام يوم"},{"id":"c185","n":185,"w":"company","p":"كُمپَني","m":"شركة","ex":"I work in a company.","exa":"أنا بشتغل في شركة."},{"id":"c186","n":186,"w":"real","p":"ريل","m":"حقيقي","ex":"a real problem","exa":"مشكلة حقيقية"},{"id":"c187","n":187,"w":"different","p":"دِفَرَنت","m":"مختلف / تاني","ex":"a different day","exa":"يوم تاني"},{"id":"c188","n":188,"w":"set","p":"سِت","m":"يحط / يضبط / مجموعة","ex":"set the table","exa":"جهّز السفرة"},{"id":"c189","n":189,"w":"however","p":"هاوِڤَر","m":"بس / مع ذلك","ex":"It is hard. However, I will try.","exa":"صعب. بس هجرب."},{"id":"c190","n":190,"w":"group","p":"جروپ","m":"مجموعة / جروب","ex":"a small group","exa":"مجموعة صغيرة"},{"id":"c191","n":191,"w":"public","p":"پُبلِك","m":"عام / للكل","ex":"public transport","exa":"مواصلات عامة"},{"id":"c192","n":192,"w":"start","p":"ستارت","m":"يبدأ","ex":"Let us start.","exa":"خلينا نبدأ."},{"id":"c193","n":193,"w":"week","p":"ويك","m":"أسبوع","ex":"next week","exa":"الأسبوع الجاي"},{"id":"c194","n":194,"w":"business","p":"بِزنَس","m":"شغل / بيزنس","ex":"my business","exa":"شغلي"},{"id":"c195","n":195,"w":"system","p":"سِستَم","m":"نظام / سيستم","ex":"a new system","exa":"سيستم جديد"},{"id":"c196","n":196,"w":"today","p":"تَدَي","m":"النهاردة","ex":"today is Friday","exa":"النهاردة الجمعة"},{"id":"c197","n":197,"w":"nothing","p":"نُثِنج","m":"ولا حاجة","ex":"nothing, thanks","exa":"ولا حاجة، شكراً"},{"id":"c198","n":198,"w":"anything","p":"إِنيثِنج","m":"أي حاجة","ex":"Do you need anything?","exa":"محتاج أي حاجة؟"},{"id":"c199","n":199,"w":"person","p":"پَرسَن","m":"شخص","ex":"a nice person","exa":"شخص لطيف"},{"id":"c200","n":200,"w":"already","p":"أُولرِدي","m":"خلاص / أصلاً","ex":"I already ate.","exa":"أنا خلاص أكلت."},{"id":"c201","n":201,"w":"live","p":"لِڤ","m":"يعيش / يسكن","ex":"I live in Cairo.","exa":"أنا ساكن في القاهرة."},{"id":"c202","n":202,"w":"point","p":"پوينت","m":"نقطة / يشاور","ex":"a good point","exa":"نقطة مهمة"},{"id":"c203","n":203,"w":"read","p":"ريد","m":"يقرأ","ex":"I read every day.","exa":"أنا بقرا كل يوم."},{"id":"c204","n":204,"w":"change","p":"تشَيْنج","m":"يغير / فكة / تغيير","ex":"Change your plan.","exa":"غيّر خطتك."},{"id":"c205","n":205,"w":"full","p":"فُل","m":"مليان / شبعت","ex":"The bus is full.","exa":"الأتوبيس مليان."},{"id":"c206","n":206,"w":"yet","p":"يِت","m":"لسه / لحد دلوقتي","ex":"not yet","exa":"لسه لأ"},{"id":"c207","n":207,"w":"everything","p":"إِڤريثِنج","m":"كل حاجة","ex":"Everything is fine.","exa":"كل حاجة تمام."},{"id":"c208","n":208,"w":"enough","p":"إِنُف","m":"كفاية","ex":"That is enough.","exa":"ده كفاية."},{"id":"c209","n":209,"w":"tell","p":"تِل","m":"يقول / يحكي","ex":"Tell me.","exa":"قولّي."},{"id":"c210","n":210,"w":"mean","p":"مين","m":"يعني / يقصد","ex":"What do you mean?","exa":"تقصد إيه؟"},{"id":"c211","n":211,"w":"four","p":"فُور","m":"أربعة","ex":"four days","exa":"أربع أيام"},{"id":"c212","n":212,"w":"bad","p":"بَد","m":"وحش / سيء","ex":"a bad day","exa":"يوم وحش"},{"id":"c213","n":213,"w":"hard","p":"هارد","m":"صعب / جامد","ex":"This is hard.","exa":"ده صعب."},{"id":"c214","n":214,"w":"once","p":"وُنس","m":"مرة / زمان","ex":"once a week","exa":"مرة في الأسبوع"},{"id":"c215","n":215,"w":"water","p":"وُوتَر","m":"ماية","ex":"a glass of water","exa":"كوباية ماية"},{"id":"c216","n":216,"w":"stop","p":"ستاپ","m":"يقف / يوقف","ex":"Stop here.","exa":"قف هنا."},{"id":"c217","n":217,"w":"music","p":"ميوزِك","m":"مزيكا / موسيقى","ex":"I listen to music.","exa":"أنا بسمع مزيكا."},{"id":"c218","n":218,"w":"call","p":"كُول","m":"يكلم بالتليفون / ينادي","ex":"Call me later.","exa":"كلمني بعدين."},{"id":"c219","n":219,"w":"small","p":"سمُول","m":"صغير","ex":"a small car","exa":"عربية صغيرة"},{"id":"c220","n":220,"w":"believe","p":"بِليڤ","m":"يصدق / يؤمن","ex":"I believe you.","exa":"أنا مصدقك."},{"id":"c221","n":221,"w":"head","p":"هِد","m":"راس","ex":"my head","exa":"راسي"},{"id":"c222","n":222,"w":"white","p":"وايت","m":"أبيض","ex":"a white shirt","exa":"قميص أبيض"},{"id":"c223","n":223,"w":"national","p":"نَشَنَل","m":"وطني / قومي","ex":"national news","exa":"أخبار البلد"},{"id":"c224","n":224,"w":"try","p":"تراي","m":"يحاول / يجرب","ex":"Try again.","exa":"جرب تاني."},{"id":"c225","n":225,"w":"job","p":"جاب","m":"شغل / وظيفة","ex":"a new job","exa":"شغل جديد"},{"id":"c226","n":226,"w":"side","p":"سايد","m":"جنب / ناحية","ex":"this side","exa":"الناحية دي"},{"id":"c227","n":227,"w":"yes","p":"يِس","m":"أيوة / نعم","ex":"Yes, please.","exa":"أيوة، لو سمحت."},{"id":"c228","n":228,"w":"far","p":"فار","m":"بعيد","ex":"The airport is far.","exa":"المطار بعيد."},{"id":"c229","n":229,"w":"though","p":"ذُو","m":"مع إن","ex":"though it is late","exa":"مع إن الوقت متأخر"},{"id":"c230","n":230,"w":"line","p":"لاين","m":"خط / سطر","ex":"a long line","exa":"طابور طويل"},{"id":"c231","n":231,"w":"order","p":"أُوردَر","m":"يطلب / يأمر / طلب","ex":"I want to order food.","exa":"عايز أطلب أكل."},{"id":"c232","n":232,"w":"run","p":"رُن","m":"يجري / يدير","ex":"run fast","exa":"اجري بسرعة"},{"id":"c233","n":233,"w":"party","p":"پارتي","m":"حفلة / حزب","ex":"a birthday party","exa":"حفلة عيد ميلاد"},{"id":"c234","n":234,"w":"actually","p":"أَكتشوَلي","m":"في الحقيقة / أصلاً","ex":"Actually, I do not know.","exa":"في الحقيقة، أنا مش عارف."},{"id":"c235","n":235,"w":"later","p":"لَيْتَر","m":"بعدين","ex":"See you later.","exa":"أشوفك بعدين."},{"id":"c236","n":236,"w":"less","p":"لِس","m":"أقل","ex":"less sugar","exa":"سكر أقل"},{"id":"c237","n":237,"w":"open","p":"أُوپَن","m":"يفتح / مفتوح","ex":"Open the door.","exa":"افتح الباب."},{"id":"c238","n":238,"w":"country","p":"كُنتري","m":"بلد","ex":"my country","exa":"بلدي"},{"id":"c239","n":239,"w":"season","p":"سيزَن","m":"موسم / فصل","ex":"the rainy season","exa":"موسم الأمطار"},{"id":"c240","n":240,"w":"everyone","p":"إِڤريوَن","m":"كل الناس","ex":"Everyone is here.","exa":"كل الناس هنا."},{"id":"c241","n":241,"w":"together","p":"تَجِذَر","m":"مع بعض","ex":"we work together","exa":"إحنا بنشتغل مع بعض"},{"id":"c242","n":242,"w":"black","p":"بلَك","m":"أسود","ex":"a black car","exa":"عربية سودا"},{"id":"c243","n":243,"w":"area","p":"إِري","m":"منطقة / مساحة","ex":"this area","exa":"المنطقة دي"},{"id":"c244","n":244,"w":"war","p":"وُور","m":"حرب","ex":"the war is over","exa":"الحرب خلصت"},{"id":"c245","n":245,"w":"whole","p":"هُول","m":"كله / كامل","ex":"the whole day","exa":"اليوم كله"},{"id":"c246","n":246,"w":"story","p":"ستُوري","m":"قصة / حكاية","ex":"a short story","exa":"قصة قصيرة"},{"id":"c247","n":247,"w":"car","p":"كار","m":"عربية","ex":"my car","exa":"عربيتي"},{"id":"c248","n":248,"w":"face","p":"فَيْس","m":"وش","ex":"his face","exa":"وشه"},{"id":"c249","n":249,"w":"maybe","p":"مَيْبي","m":"يمكن","ex":"Maybe tomorrow.","exa":"يمكن بكرة."},{"id":"c250","n":250,"w":"five","p":"فايڤ","m":"خمسة","ex":"five minutes","exa":"خمس دقايق"},{"id":"c251","n":251,"w":"kind","p":"كايند","m":"طيب / نوع","ex":"He is very kind.","exa":"هو طيب أوي."},{"id":"c252","n":252,"w":"hope","p":"هُوپ","m":"يتمنى / أمل","ex":"I hope so.","exa":"أتمنى كده."},{"id":"c253","n":253,"w":"course","p":"كُورس","m":"كورس / دورة","ex":"an English course","exa":"كورس إنجليزي"},{"id":"c254","n":254,"w":"health","p":"هِلث","m":"صحة","ex":"my health","exa":"صحتي"},{"id":"c255","n":255,"w":"news","p":"نوز","m":"أخبار","ex":"good news","exa":"أخبار حلوة"},{"id":"c256","n":256,"w":"important","p":"إِمپُورتَنت","m":"مهم","ex":"an important message","exa":"رسالة مهمة"},{"id":"c257","n":257,"w":"within","p":"وِذِن","m":"خلال / في حدود","ex":"within two days","exa":"خلال يومين"},{"id":"c258","n":258,"w":"least","p":"ليست","m":"الأقل","ex":"at least","exa":"على الأقل"},{"id":"c259","n":259,"w":"young","p":"يُنج","m":"صغير في السن","ex":"a young man","exa":"شاب"},{"id":"c260","n":260,"w":"book","p":"بُك","m":"كتاب","ex":"a good book","exa":"كتاب حلو"},{"id":"c261","n":261,"w":"information","p":"إِنفَرمَيْشَن","m":"معلومات","ex":"more information","exa":"معلومات أكتر"},{"id":"c262","n":262,"w":"early","p":"أَرلي","m":"بدري","ex":"I wake up early.","exa":"أنا بصحى بدري."},{"id":"c263","n":263,"w":"thanks","p":"ثَنكس","m":"شكراً","ex":"Thanks a lot.","exa":"شكراً كتير."},{"id":"c264","n":264,"w":"able","p":"إيْبَل","m":"قادر","ex":"I am able to do it.","exa":"أنا قادر أعملها."},{"id":"c265","n":265,"w":"ago","p":"أَجُو","m":"من (وقت فات)","ex":"two days ago","exa":"من يومين"},{"id":"c266","n":266,"w":"hand","p":"هَند","m":"إيد","ex":"my hand","exa":"إيدي"},{"id":"c267","n":267,"w":"fact","p":"فَكت","m":"حقيقة","ex":"in fact","exa":"في الحقيقة"},{"id":"c268","n":268,"w":"mind","p":"مايند","m":"يهتم / عقل / مانع","ex":"Never mind.","exa":"معلش، ولا يهمك."},{"id":"c269","n":269,"w":"half","p":"هَف","m":"نص","ex":"half an hour","exa":"نص ساعة"},{"id":"c270","n":270,"w":"single","p":"سِنجَل","m":"أعزب / واحد بس","ex":"a single room","exa":"أوضة فردية"},{"id":"c271","n":271,"w":"often","p":"أُوفَن","m":"كتير / غالباً","ex":"I often walk.","exa":"أنا كتير بمشي."},{"id":"c272","n":272,"w":"problem","p":"پرابلَم","m":"مشكلة","ex":"a big problem","exa":"مشكلة كبيرة"},{"id":"c273","n":273,"w":"body","p":"بادي","m":"جسم","ex":"my body","exa":"جسمي"},{"id":"c274","n":274,"w":"food","p":"فود","m":"أكل","ex":"good food","exa":"أكل حلو"},{"id":"c275","n":275,"w":"pay","p":"پَي","m":"يدفع","ex":"I will pay now.","exa":"هدفع دلوقتي."},{"id":"c276","n":276,"w":"become","p":"بِكُم","m":"يبقى / يصبح","ex":"I want to become better.","exa":"عايز أبقى أحسن."},{"id":"c277","n":277,"w":"control","p":"كَنترُول","m":"يتحكم في","ex":"control the computer","exa":"تحكم في الكمبيوتر"},{"id":"c278","n":278,"w":"office","p":"أُوفِس","m":"مكتب (مكان)","ex":"I go to the office.","exa":"أنا بروح المكتب."},{"id":"c279","n":279,"w":"true","p":"ترو","m":"صح / حقيقي","ex":"Is that true?","exa":"ده صح؟"},{"id":"c280","n":280,"w":"large","p":"لارج","m":"كبير / واسع","ex":"a large room","exa":"أوضة كبيرة"},{"id":"c281","n":281,"w":"room","p":"روم","m":"أوضة","ex":"my room","exa":"أوضتي"},{"id":"c282","n":282,"w":"win","p":"وِن","m":"يكسب","ex":"I want to win.","exa":"عايز أكسب."},{"id":"c283","n":283,"w":"history","p":"هِستَري","m":"تاريخ","ex":"Egyptian history","exa":"التاريخ المصري"},{"id":"c284","n":284,"w":"university","p":"يونَڤَرسَتي","m":"جامعة","ex":"Cairo University","exa":"جامعة القاهرة"},{"id":"c285","n":285,"w":"wrong","p":"رُونج","m":"غلط","ex":"a wrong answer","exa":"إجابة غلط"},{"id":"c286","n":286,"w":"almost","p":"أُولمُوست","m":"تقريباً","ex":"almost done","exa":"خلاص تقريباً"},{"id":"c287","n":287,"w":"several","p":"سِڤرَل","m":"كذا / عدة","ex":"several times","exa":"كذا مرة"},{"id":"c288","n":288,"w":"girl","p":"جَرل","m":"بنت","ex":"a nice girl","exa":"بنت لطيفة"},{"id":"c289","n":289,"w":"remember","p":"رِمِمبَر","m":"يفتكر","ex":"I remember you.","exa":"أنا فاكرك."},{"id":"c290","n":290,"w":"matter","p":"مَتَر","m":"يهم / يفرق","ex":"It does not matter.","exa":"مش مهم، مايفرقش."},{"id":"c291","n":291,"w":"pretty","p":"پرِتي","m":"جميل / حلو","ex":"a pretty dress","exa":"فستان جميل"},{"id":"c292","n":292,"w":"along","p":"أَلُونج","m":"على طول / مع","ex":"along the street","exa":"على طول الشارع"},{"id":"c293","n":293,"w":"else","p":"إِلس","m":"تاني / غير كده","ex":"anything else?","exa":"حاجة تانية؟"},{"id":"c294","n":294,"w":"anyone","p":"إِنيوَن","m":"أي حد","ex":"Is anyone here?","exa":"في حد هنا؟"},{"id":"c295","n":295,"w":"friend","p":"فرِند","m":"صاحب","ex":"my best friend","exa":"أعز صاحبي"},{"id":"c296","n":296,"w":"understand","p":"أَندَرستَند","m":"يفهم","ex":"I understand.","exa":"أنا فاهم."},{"id":"c297","n":297,"w":"air","p":"إِر","m":"هوا","ex":"fresh air","exa":"هوا نضيف"},{"id":"c298","n":298,"w":"nice","p":"نايس","m":"حلو / لطيف","ex":"nice weather","exa":"جو حلو"},{"id":"c299","n":299,"w":"hit","p":"هِت","m":"يضرب","ex":"hit the ball","exa":"اضرب الكورة"},{"id":"c300","n":300,"w":"probably","p":"پرابَبلي","m":"على الأغلب","ex":"He is probably at home.","exa":"هو على الأغلب في البيت."},{"id":"c301","n":301,"w":"idea","p":"آيدِيا","m":"فكرة","ex":"a good idea","exa":"فكرة حلوة"},{"id":"c302","n":302,"w":"close","p":"كلوز","m":"يقفل","ex":"Close the window.","exa":"اقفل الشباك."},{"id":"c303","n":303,"w":"class","p":"كلَس","m":"فصل / حصة / كلاس","ex":"","exa":""},{"id":"c304","n":304,"w":"possible","p":"پاسَبَل","m":"ممكن","ex":"","exa":""},{"id":"c305","n":305,"w":"woman","p":"وُمَن","m":"ست / امرأة","ex":"a strong woman","exa":"ست قوية"},{"id":"c306","n":306,"w":"question","p":"كوِستشَن","m":"سؤال","ex":"a good question","exa":"سؤال حلو"},{"id":"c307","n":307,"w":"move","p":"موڤ","m":"يتحرك / ينقل","ex":"Move the chair.","exa":"حرّك الكرسي."},{"id":"c308","n":308,"w":"happy","p":"هَپي","m":"مبسوط","ex":"I am happy today.","exa":"أنا مبسوط النهاردة."},{"id":"c309","n":309,"w":"wait","p":"وَيْت","m":"يستنى","ex":"Wait for me.","exa":"استنيني."},{"id":"c310","n":310,"w":"ask","p":"أَسك","m":"يسأل / يطلب","ex":"Ask him.","exa":"اسأله."},{"id":"c311","n":311,"w":"leave","p":"ليڤ","m":"يمشي / يسيب","ex":"I leave at eight.","exa":"أنا بمشي الساعة تمانية."},{"id":"c312","n":312,"w":"watch","p":"واتش","m":"يتفرج / ساعة إيد","ex":"watch TV","exa":"يتفرج على التليفزيون"},{"id":"c313","n":313,"w":"late","p":"لَيْت","m":"متأخر","ex":"","exa":""},{"id":"c314","n":314,"w":"special","p":"سپِشَل","m":"مميز / خاص","ex":"","exa":""},{"id":"c315","n":315,"w":"data","p":"دَيْتا","m":"داتا / بيانات","ex":"","exa":""},{"id":"c316","n":316,"w":"million","p":"مِليَن","m":"مليون","ex":"a million pounds","exa":"مليون جنيه"},{"id":"c317","n":317,"w":"morning","p":"مُورنِنج","m":"الصبح","ex":"good morning","exa":"صباح الخير"},{"id":"c318","n":318,"w":"short","p":"شُورت","m":"قصير","ex":"a short trip","exa":"مشوار قصير"},{"id":"c319","n":319,"w":"stay","p":"ستَي","m":"يفضل / يقعد","ex":"","exa":""},{"id":"c320","n":320,"w":"light","p":"لايت","m":"نور / خفيف","ex":"","exa":""},{"id":"c321","n":321,"w":"police","p":"پَليس","m":"بوليس / شرطة","ex":"","exa":""},{"id":"c322","n":322,"w":"low","p":"لُو","m":"واطي","ex":"","exa":""},{"id":"c323","n":323,"w":"either","p":"إيذَر","m":"أي واحد من الاتنين","ex":"","exa":""},{"id":"c324","n":324,"w":"turn","p":"تَرن","m":"يلف / يحوّل","ex":"Turn left.","exa":"خد شمال."},{"id":"c325","n":325,"w":"reason","p":"ريزَن","m":"سبب","ex":"the reason why","exa":"السبب اللي عشانه"},{"id":"c326","n":326,"w":"red","p":"رِد","m":"أحمر","ex":"a red apple","exa":"تفاحة حمرا"},{"id":"c327","n":327,"w":"buy","p":"باي","m":"يشتري","ex":"I want to buy a phone.","exa":"عايز أشتري تليفون."},{"id":"c328","n":328,"w":"report","p":"ريپُورت","m":"يبلّغ / تقرير","ex":"","exa":""},{"id":"c329","n":329,"w":"rather","p":"رَذَر","m":"شوية / بالأحرى","ex":"","exa":""},{"id":"c330","n":330,"w":"soon","p":"سون","m":"قريب / بعد شوية","ex":"","exa":""},{"id":"c331","n":331,"w":"third","p":"ثَرد","m":"تالت","ex":"","exa":""},{"id":"c332","n":332,"w":"age","p":"إيْج","m":"سن","ex":"","exa":""},{"id":"c333","n":333,"w":"whether","p":"وِذَر","m":"إذا كان","ex":"","exa":""},{"id":"c334","n":334,"w":"heart","p":"هارت","m":"قلب","ex":"my heart","exa":"قلبي"},{"id":"c335","n":335,"w":"check","p":"تشِك","m":"يتأكد / يشيك","ex":"Check your email.","exa":"شيك على إيميلك."},{"id":"c336","n":336,"w":"among","p":"أَمُنج","m":"بين (وسط مجموعة)","ex":"","exa":""},{"id":"c337","n":337,"w":"myself","p":"مايسِلف","m":"نفسي","ex":"","exa":""},{"id":"c338","n":338,"w":"yourself","p":"يَرسِلف","m":"نفسك","ex":"","exa":""},{"id":"c339","n":339,"w":"child","p":"تشايلد","m":"طفل / عيّل","ex":"a small child","exa":"طفل صغير"},{"id":"c340","n":340,"w":"fire","p":"فايَر","m":"نار / حريقة","ex":"","exa":""},{"id":"c341","n":341,"w":"phone","p":"فُون","m":"تليفون / موبايل","ex":"","exa":""},{"id":"c342","n":342,"w":"although","p":"أُولذُو","m":"مع إن","ex":"","exa":""},{"id":"c343","n":343,"w":"easy","p":"إيزي","m":"سهل","ex":"This is easy.","exa":"ده سهل."},{"id":"c344","n":344,"w":"near","p":"نِر","m":"قريب","ex":"The bank is near.","exa":"البنك قريب."},{"id":"c345","n":345,"w":"behind","p":"بِهايند","m":"ورا","ex":"behind the door","exa":"ورا الباب"},{"id":"c346","n":346,"w":"six","p":"سِكس","m":"ستة","ex":"six o'clock","exa":"الساعة ستة"},{"id":"c347","n":347,"w":"plan","p":"پلَن","m":"يخطط / خطة","ex":"","exa":""},{"id":"c348","n":348,"w":"art","p":"آرت","m":"فن","ex":"","exa":""},{"id":"c349","n":349,"w":"building","p":"بِلدِنج","m":"عمارة / مبنى","ex":"","exa":""},{"id":"c350","n":350,"w":"market","p":"ماركَت","m":"سوق","ex":"","exa":""},{"id":"c351","n":351,"w":"quite","p":"كوايت","m":"شوية / خالص","ex":"","exa":""},{"id":"c352","n":352,"w":"ready","p":"رِدي","m":"جاهز","ex":"I am ready.","exa":"أنا جاهز."},{"id":"c353","n":353,"w":"son","p":"سُن","m":"ابن","ex":"my son","exa":"ابني"},{"id":"c354","n":354,"w":"list","p":"لِست","m":"لستة / قائمة","ex":"","exa":""},{"id":"c355","n":355,"w":"street","p":"ستريت","m":"شارع","ex":"","exa":""},{"id":"c356","n":356,"w":"available","p":"أَڤَيْلَبَل","m":"متاح","ex":"","exa":""},{"id":"c357","n":357,"w":"sometimes","p":"سَمتايمز","m":"ساعات / أحياناً","ex":"","exa":""},{"id":"c358","n":358,"w":"bring","p":"برِنج","m":"يجيب","ex":"Bring water.","exa":"هات ماية."},{"id":"c359","n":359,"w":"meet","p":"ميت","m":"يقابل","ex":"Let us meet at six.","exa":"خلينا نتقابل الساعة ستة."},{"id":"c360","n":360,"w":"experience","p":"إِكسپِريَنس","m":"يجرّب / خبرة","ex":"","exa":""},{"id":"c361","n":361,"w":"type","p":"تايپ","m":"يكتب على الكيبورد / نوع","ex":"","exa":""},{"id":"c362","n":362,"w":"college","p":"كالِج","m":"كلية","ex":"","exa":""},{"id":"c363","n":363,"w":"example","p":"إِجزَمپَل","m":"مثال","ex":"","exa":""},{"id":"c364","n":364,"w":"program","p":"پرُوجرَم","m":"برنامج","ex":"","exa":""},{"id":"c365","n":365,"w":"March","p":"مارتش","m":"مارس (شهر 3)","ex":"","exa":""},{"id":"c366","n":366,"w":"word","p":"وَرد","m":"كلمة","ex":"a new word","exa":"كلمة جديدة"},{"id":"c367","n":367,"w":"father","p":"فاذَر","m":"أب","ex":"my father","exa":"أبويا"},{"id":"c368","n":368,"w":"baby","p":"بَيْبي","m":"بيبي / طفل صغير","ex":"a baby boy","exa":"بيبي ولد"},{"id":"c369","n":369,"w":"study","p":"ستُدي","m":"يدرس / دراسة","ex":"","exa":""},{"id":"c370","n":370,"w":"chance","p":"تشَنس","m":"فرصة","ex":"","exa":""},{"id":"c371","n":371,"w":"song","p":"سُونج","m":"أغنية","ex":"","exa":""},{"id":"c372","n":372,"w":"process","p":"پراسِس","m":"عملية / إجراء","ex":"","exa":""},{"id":"c373","n":373,"w":"month","p":"مُنث","m":"شهر","ex":"next month","exa":"الشهر الجاي"},{"id":"c374","n":374,"w":"outside","p":"آوتسايد","m":"بره","ex":"outside the house","exa":"بره البيت"},{"id":"c375","n":375,"w":"across","p":"أَكرُوس","m":"عبر / الناحية التانية","ex":"","exa":""},{"id":"c376","n":376,"w":"himself","p":"هِمسِلف","m":"نفسه","ex":"","exa":""},{"id":"c377","n":377,"w":"mother","p":"مُذَر","m":"أم","ex":"my mother","exa":"أمي"},{"id":"c378","n":378,"w":"moment","p":"مُومَنت","m":"لحظة","ex":"one moment","exa":"لحظة"},{"id":"c379","n":379,"w":"cost","p":"كاست","m":"يكلف / تكلفة","ex":"How much does it cost?","exa":"بكام؟"},{"id":"c380","n":380,"w":"cut","p":"كُت","m":"يقطع","ex":"Cut the bread.","exa":"اقطع العيش."},{"id":"c381","n":381,"w":"road","p":"رُود","m":"طريق","ex":"","exa":""},{"id":"c382","n":382,"w":"town","p":"تاون","m":"بلدة / مدينة صغيرة","ex":"","exa":""},{"id":"c383","n":383,"w":"main","p":"مَيْن","m":"أساسي","ex":"","exa":""},{"id":"c384","n":384,"w":"instead","p":"إِنستِد","m":"بدل من كده","ex":"","exa":""},{"id":"c385","n":385,"w":"hear","p":"هير","m":"يسمع","ex":"I hear you.","exa":"أنا سامعك."},{"id":"c386","n":386,"w":"fine","p":"فاين","m":"كويس / تمام","ex":"I am fine.","exa":"أنا كويس."},{"id":"c387","n":387,"w":"wife","p":"وايف","m":"مرات / زوجة","ex":"my wife","exa":"مراتي"},{"id":"c388","n":388,"w":"fight","p":"فايت","m":"يتخانق / يحارب","ex":"","exa":""},{"id":"c389","n":389,"w":"rest","p":"رِست","m":"يرتاح / راحة","ex":"","exa":""},{"id":"c390","n":390,"w":"energy","p":"إِنَرجي","m":"طاقة","ex":"","exa":""},{"id":"c391","n":391,"w":"price","p":"پرايس","m":"سعر","ex":"","exa":""},{"id":"c392","n":392,"w":"summer","p":"سُمَر","m":"الصيف","ex":"","exa":""},{"id":"c393","n":393,"w":"beautiful","p":"بيوتَفَل","m":"جميل / حلو","ex":"a beautiful day","exa":"يوم جميل"},{"id":"c394","n":394,"w":"date","p":"دَيْت","m":"تاريخ / ميعاد","ex":"What is the date?","exa":"التاريخ كام؟"},{"id":"c395","n":395,"w":"miss","p":"مِس","m":"يفوت / يوحشني / يفتقد","ex":"","exa":""},{"id":"c396","n":396,"w":"strong","p":"سترُونج","m":"قوي","ex":"","exa":""},{"id":"c397","n":397,"w":"project","p":"پراجِكت","m":"مشروع","ex":"","exa":""},{"id":"c398","n":398,"w":"June","p":"جون","m":"يونيو","ex":"","exa":""},{"id":"c399","n":399,"w":"parents","p":"پِرَنتس","m":"الأهل / الوالدين","ex":"my parents","exa":"أهلي"},{"id":"c400","n":400,"w":"include","p":"إِنكلود","m":"يشمل","ex":"","exa":""},{"id":"c401","n":401,"w":"similar","p":"سِمَلَر","m":"متشابه / زي بعض","ex":"","exa":""},{"id":"c402","n":402,"w":"especially","p":"أَسپِشلي","m":"خصوصاً","ex":"","exa":""},{"id":"c403","n":403,"w":"account","p":"أَكاونت","m":"حساب / أكاونت","ex":"","exa":""},{"id":"c404","n":404,"w":"lead","p":"ليد","m":"يقود","ex":"","exa":""},{"id":"c405","n":405,"w":"share","p":"شِر","m":"يشارك / حصة","ex":"","exa":""},{"id":"c406","n":406,"w":"film","p":"فِلم","m":"فيلم","ex":"","exa":""},{"id":"c407","n":407,"w":"common","p":"كامَن","m":"شائع / عادي","ex":"","exa":""},{"id":"c408","n":408,"w":"perfect","p":"پَرفِكت","m":"مثالي / تمام","ex":"","exa":""},{"id":"c409","n":409,"w":"above","p":"أَبُڤ","m":"فوق","ex":"","exa":""},{"id":"c410","n":410,"w":"April","p":"إيْپرَل","m":"أبريل","ex":"","exa":""},{"id":"c411","n":411,"w":"hold","p":"هُولد","m":"يمسك","ex":"Hold this.","exa":"امسك ده."},{"id":"c412","n":412,"w":"happen","p":"هَپَن","m":"يحصل","ex":"What happened?","exa":"حصل إيه؟"},{"id":"c413","n":413,"w":"inside","p":"إِنسايد","m":"جوه","ex":"inside the bag","exa":"جوه الشنطة"},{"id":"c414","n":414,"w":"return","p":"رِتَرن","m":"يرجع","ex":"I return at six.","exa":"أنا برجع الساعة ستة."},{"id":"c415","n":415,"w":"test","p":"تِست","m":"يختبر / اختبار","ex":"","exa":""},{"id":"c416","n":416,"w":"star","p":"ستار","m":"نجمة","ex":"","exa":""},{"id":"c417","n":417,"w":"dead","p":"دِد","m":"ميت","ex":"","exa":""},{"id":"c418","n":418,"w":"online","p":"أُونلاين","m":"أونلاين","ex":"","exa":""},{"id":"c419","n":419,"w":"private","p":"پرايڤَت","m":"خاص / برايفت","ex":"","exa":""},{"id":"c420","n":420,"w":"hour","p":"آوَر","m":"ساعة (وقت)","ex":"one hour","exa":"ساعة واحدة"},{"id":"c421","n":421,"w":"sorry","p":"ساري","m":"آسف","ex":"Sorry, I am late.","exa":"آسف، أنا اتأخرت."},{"id":"c422","n":422,"w":"break","p":"برَيْك","m":"يكسر","ex":"","exa":""},{"id":"c423","n":423,"w":"wish","p":"وِش","m":"يتمنى","ex":"","exa":""},{"id":"c424","n":424,"w":"event","p":"إِڤِنت","m":"حدث / مناسبة","ex":"","exa":""},{"id":"c425","n":425,"w":"result","p":"رِزُلت","m":"نتيجة","ex":"","exa":""},{"id":"c426","n":426,"w":"training","p":"ترَيْنِنج","m":"تدريب","ex":"","exa":""},{"id":"c427","n":427,"w":"July","p":"جولاي","m":"يوليو","ex":"","exa":""},{"id":"c428","n":428,"w":"boy","p":"بوي","m":"ولد","ex":"a small boy","exa":"ولد صغير"},{"id":"c429","n":429,"w":"learn","p":"لَرن","m":"يتعلم","ex":"I learn English.","exa":"أنا بتعلم إنجليزي."},{"id":"c430","n":430,"w":"answer","p":"أَنسَر","m":"يرد / إجابة","ex":"Answer the phone.","exa":"رد على التليفون."},{"id":"c431","n":431,"w":"guess","p":"جِس","m":"يخمّن","ex":"","exa":""},{"id":"c432","n":432,"w":"finally","p":"فاينَلي","m":"أخيراً","ex":"","exa":""},{"id":"c433","n":433,"w":"hot","p":"هات","m":"حر / سخن","ex":"The tea is hot.","exa":"الشاي سخن."},{"id":"c434","n":434,"w":"park","p":"پارك","m":"يركن","ex":"","exa":""},{"id":"c435","n":435,"w":"press","p":"پرِس","m":"يدوس / يضغط","ex":"","exa":""},{"id":"c436","n":436,"w":"bank","p":"بَنك","m":"بنك","ex":"","exa":""},{"id":"c437","n":437,"w":"movie","p":"موڤي","m":"فيلم","ex":"","exa":""},{"id":"c438","n":438,"w":"alone","p":"أَلُون","m":"لوحده","ex":"","exa":""},{"id":"c439","n":439,"w":"themselves","p":"ذِمسِلڤز","m":"نفسهم","ex":"","exa":""},{"id":"c440","n":440,"w":"September","p":"سِپتِمبَر","m":"سبتمبر","ex":"","exa":""},{"id":"c441","n":441,"w":"sound","p":"ساوند","m":"صوت / يبان (بالسمع)","ex":"","exa":""},{"id":"c442","n":442,"w":"bill","p":"بِل","m":"فاتورة / حساب","ex":"","exa":""},{"id":"c443","n":443,"w":"meeting","p":"ميتِنج","m":"اجتماع / ميتينج","ex":"","exa":""},{"id":"c444","n":444,"w":"exactly","p":"إِجزَكتلي","m":"بالظبط","ex":"","exa":""},{"id":"c445","n":445,"w":"usually","p":"يوجَوَلي","m":"عادة","ex":"","exa":""},{"id":"c446","n":446,"w":"follow","p":"فالُو","m":"يتبع","ex":"follow me","exa":"امشي ورايا"},{"id":"c447","n":447,"w":"ok","p":"أُوكَي","m":"تمام / ماشي","ex":"OK, no problem.","exa":"تمام، مفيش مشكلة."},{"id":"c448","n":448,"w":"stand","p":"ستَند","m":"يقف","ex":"Stand here.","exa":"قف هنا."},{"id":"c449","n":449,"w":"save","p":"سَيْڤ","m":"يوفّر / ينقذ / يسجل","ex":"","exa":""},{"id":"c450","n":450,"w":"round","p":"راوند","m":"مدوّر","ex":"","exa":""},{"id":"c451","n":451,"w":"tax","p":"تَكس","m":"ضرايب","ex":"","exa":""},{"id":"c452","n":452,"w":"whatever","p":"وَتِڤَر","m":"أي حاجة","ex":"","exa":""},{"id":"c453","n":453,"w":"fast","p":"فَست","m":"سريع","ex":"a fast car","exa":"عربية سريعة"},{"id":"c454","n":454,"w":"blue","p":"بلو","m":"أزرق","ex":"a blue sky","exa":"سما زرقا"},{"id":"c455","n":455,"w":"green","p":"جرين","m":"أخضر","ex":"green tea","exa":"شاي أخضر"},{"id":"c456","n":456,"w":"eat","p":"إيت","m":"ياكل","ex":"I eat at eight.","exa":"أنا باكل الساعة تمانية."},{"id":"c457","n":457,"w":"drive","p":"درايڤ","m":"يسوق","ex":"I drive to work.","exa":"أنا بسوق للشغل."},{"id":"c458","n":458,"w":"fall","p":"فُول","m":"يقع","ex":"","exa":""},{"id":"c459","n":459,"w":"trust","p":"ترُست","m":"يثق","ex":"","exa":""},{"id":"c460","n":460,"w":"picture","p":"پِكتشَر","m":"صورة","ex":"","exa":""},{"id":"c461","n":461,"w":"size","p":"سايز","m":"مقاس / حجم","ex":"","exa":""},{"id":"c462","n":462,"w":"model","p":"مادَل","m":"موديل / نموذج","ex":"","exa":""},{"id":"c463","n":463,"w":"mom","p":"مام","m":"ماما","ex":"My mom cooks well.","exa":"ماما بتطبخ حلو."},{"id":"c464","n":464,"w":"key","p":"كي","m":"مفتاح","ex":"","exa":""},{"id":"c465","n":465,"w":"page","p":"پَيْج","m":"صفحة","ex":"","exa":""},{"id":"c466","n":466,"w":"science","p":"سايَنس","m":"علم","ex":"","exa":""},{"id":"c467","n":467,"w":"forward","p":"فُوروَرد","m":"لقدام","ex":"","exa":""},{"id":"c468","n":468,"w":"October","p":"آكتُوبَر","m":"أكتوبر","ex":"","exa":""},{"id":"c469","n":469,"w":"brother","p":"برُذَر","m":"أخ","ex":"my brother","exa":"أخويا"},{"id":"c470","n":470,"w":"send","p":"سِند","m":"يبعت","ex":"Send me the file.","exa":"ابعتلي الملف."},{"id":"c471","n":471,"w":"hate","p":"هَيْت","m":"يكره","ex":"I hate traffic.","exa":"أنا بكره الزحمة."},{"id":"c472","n":472,"w":"vote","p":"ڤُوت","m":"ينتخب / يصوّت","ex":"","exa":""},{"id":"c473","n":473,"w":"cup","p":"كُپ","m":"كوباية / فنجان","ex":"","exa":""},{"id":"c474","n":474,"w":"natural","p":"نَتشَرَل","m":"طبيعي","ex":"","exa":""},{"id":"c475","n":475,"w":"quality","p":"كوالَتي","m":"جودة","ex":"","exa":""},{"id":"c476","n":476,"w":"August","p":"آجَست","m":"أغسطس","ex":"","exa":""},{"id":"c477","n":477,"w":"November","p":"نُوڤِمبَر","m":"نوفمبر","ex":"","exa":""},{"id":"c478","n":478,"w":"complete","p":"كَمپليت","m":"يكمل / يخلص","ex":"","exa":""},{"id":"c479","n":479,"w":"blood","p":"بلُد","m":"دم","ex":"","exa":""},{"id":"c480","n":480,"w":"dog","p":"دُوج","m":"كلب","ex":"","exa":""},{"id":"c481","n":481,"w":"language","p":"لَنجوَج","m":"لغة","ex":"","exa":""},{"id":"c482","n":482,"w":"oil","p":"ويل","m":"زيت","ex":"","exa":""},{"id":"c483","n":483,"w":"amazing","p":"أَمَيْزِنج","m":"مذهل / جامد","ex":"","exa":""},{"id":"c484","n":484,"w":"serious","p":"سِريَس","m":"جدي / خطير (في الموضوع)","ex":"","exa":""},{"id":"c485","n":485,"w":"January","p":"جَنيوِري","m":"يناير","ex":"","exa":""},{"id":"c486","n":486,"w":"add","p":"أَد","m":"يضيف","ex":"","exa":""},{"id":"c487","n":487,"w":"enjoy","p":"إِنجوي","m":"يستمتع","ex":"","exa":""},{"id":"c488","n":488,"w":"kill","p":"كِل","m":"يقتل","ex":"","exa":""},{"id":"c489","n":489,"w":"poor","p":"پور","m":"فقير / وحش (في حاجة)","ex":"","exa":""},{"id":"c490","n":490,"w":"perhaps","p":"پَرهَپس","m":"يمكن","ex":"","exa":""},{"id":"c491","n":491,"w":"website","p":"وِبسايت","m":"موقع","ex":"","exa":""},{"id":"c492","n":492,"w":"decision","p":"دِسِجَن","m":"قرار","ex":"","exa":""},{"id":"c493","n":493,"w":"walk","p":"وُوك","m":"يمشي","ex":"I walk to work.","exa":"أنا بمشي للشغل."},{"id":"c494","n":494,"w":"hair","p":"هِر","m":"شعر","ex":"short hair","exa":"شعر قصير"},{"id":"c495","n":495,"w":"seven","p":"سِڤَن","m":"سبعة","ex":"seven days","exa":"سبع أيام"},{"id":"c496","n":496,"w":"lose","p":"لوز","m":"يخسر / يضيع","ex":"I lost my phone.","exa":"ضيعت تليفوني."},{"id":"c497","n":497,"w":"continue","p":"كَنتِنيو","m":"يكمل","ex":"","exa":""},{"id":"c498","n":498,"w":"cover","p":"كُڤَر","m":"يغطي","ex":"","exa":""},{"id":"c499","n":499,"w":"increase","p":"إِنكريس","m":"يزود / يزيد","ex":"","exa":""},{"id":"c500","n":500,"w":"pick","p":"پِك","m":"يختار / يقطف","ex":"","exa":""},{"id":"c501","n":501,"w":"seem","p":"سيم","m":"يبان / يظهر إن","ex":"","exa":""},{"id":"c502","n":502,"w":"sign","p":"ساين","m":"يمضي / يوقّع / لافتة","ex":"","exa":""},{"id":"c503","n":503,"w":"door","p":"دُور","m":"باب","ex":"","exa":""},{"id":"c504","n":504,"w":"foreign","p":"فُورَن","m":"أجنبي","ex":"","exa":""},{"id":"c505","n":505,"w":"simple","p":"سِمپَل","m":"بسيط","ex":"","exa":""},{"id":"c506","n":506,"w":"December","p":"دِسِمبَر","m":"ديسمبر","ex":"","exa":""},{"id":"c507","n":507,"w":"difficult","p":"دِفَكَلت","m":"صعب","ex":"English is difficult.","exa":"الإنجليزي صعب."},{"id":"c508","n":508,"w":"daughter","p":"دُوتَر","m":"بنت (الابنة)","ex":"my daughter","exa":"بنتي"},{"id":"c509","n":509,"w":"die","p":"داي","m":"يموت","ex":"","exa":""},{"id":"c510","n":510,"w":"bed","p":"بِد","m":"سرير","ex":"","exa":""},{"id":"c511","n":511,"w":"hospital","p":"هاسپِتَل","m":"مستشفى","ex":"","exa":""},{"id":"c512","n":512,"w":"paper","p":"پَيْپَر","m":"ورق / ورقة","ex":"","exa":""},{"id":"c513","n":513,"w":"voice","p":"ڤويس","m":"صوت","ex":"","exa":""},{"id":"c514","n":514,"w":"crazy","p":"كرَيْزي","m":"مجنون","ex":"","exa":""},{"id":"c515","n":515,"w":"modern","p":"مادَرن","m":"حديث / مودرن","ex":"","exa":""},{"id":"c516","n":516,"w":"popular","p":"پاپيَلَر","m":"مشهور / محبوب","ex":"","exa":""},{"id":"c517","n":517,"w":"safe","p":"سَيْف","m":"آمن / في أمان","ex":"","exa":""},{"id":"c518","n":518,"w":"whose","p":"هوز","m":"بتاع مين","ex":"","exa":""},{"id":"c519","n":519,"w":"listen","p":"لِسَن","m":"يسمع / يصغي","ex":"Listen to me.","exa":"اسمعني."},{"id":"c520","n":520,"w":"forget","p":"فَرجِت","m":"ينسى","ex":"Do not forget.","exa":"ماتنساش."},{"id":"c521","n":521,"w":"practice","p":"پرَكتَس","m":"يتمرن / ممارسة","ex":"","exa":""},{"id":"c522","n":522,"w":"earth","p":"أَرث","m":"الأرض","ex":"","exa":""},{"id":"c523","n":523,"w":"internet","p":"إِنتَرنِت","m":"إنترنت / نت","ex":"","exa":""},{"id":"c524","n":524,"w":"sea","p":"سي","m":"بحر","ex":"","exa":""},{"id":"c525","n":525,"w":"huge","p":"هيوج","m":"ضخم / كبير أوي","ex":"","exa":""},{"id":"c526","n":526,"w":"goal","p":"جُول","m":"هدف","ex":"","exa":""},{"id":"c527","n":527,"w":"offer","p":"أُوفَر","m":"يعرض / عرض","ex":"a good offer","exa":"عرض حلو"},{"id":"c528","n":528,"w":"ten","p":"تِن","m":"عشرة","ex":"ten minutes","exa":"عشر دقايق"},{"id":"c529","n":529,"w":"sleep","p":"سليپ","m":"ينام / نوم","ex":"I sleep at eleven.","exa":"أنا بنام الساعة حداشر."},{"id":"c530","n":530,"w":"mark","p":"مارك","m":"يعلّم / علامة","ex":"","exa":""},{"id":"c531","n":531,"w":"pass","p":"پَس","m":"يعدي / يمرر / ينجح","ex":"","exa":""},{"id":"c532","n":532,"w":"table","p":"تَيْبَل","m":"ترابيزة / جدول","ex":"","exa":""},{"id":"c533","n":533,"w":"truth","p":"تروث","m":"حقيقة / الصدق","ex":"","exa":""},{"id":"c534","n":534,"w":"deep","p":"ديپ","m":"غويط","ex":"","exa":""},{"id":"c535","n":535,"w":"below","p":"بِلُو","m":"تحت","ex":"","exa":""},{"id":"c536","n":536,"w":"visit","p":"ڤِزِت","m":"يزور","ex":"Visit us.","exa":"زورنا."},{"id":"c537","n":537,"w":"build","p":"بِلد","m":"يبني","ex":"","exa":""},{"id":"c538","n":538,"w":"ball","p":"بُول","m":"كورة","ex":"","exa":""},{"id":"c539","n":539,"w":"box","p":"باكس","m":"كرتونة / صندوق","ex":"","exa":""},{"id":"c540","n":540,"w":"card","p":"كارد","m":"كارت / كارتة","ex":"","exa":""},{"id":"c541","n":541,"w":"note","p":"نُوت","m":"ملاحظة / نوتة","ex":"","exa":""},{"id":"c542","n":542,"w":"piece","p":"پيس","m":"قطعة / حتة","ex":"","exa":""},{"id":"c543","n":543,"w":"wall","p":"وُول","m":"حيطة","ex":"","exa":""},{"id":"c544","n":544,"w":"dark","p":"دارك","m":"ضلمة / غامق","ex":"","exa":""},{"id":"c545","n":545,"w":"straight","p":"سترَيْت","m":"على طول / مستقيم","ex":"","exa":""},{"id":"c546","n":546,"w":"February","p":"فِبيَوِري","m":"فبراير","ex":"","exa":""},{"id":"c547","n":547,"w":"write","p":"رايت","m":"يكتب","ex":"Write your name.","exa":"اكتب اسمك."},{"id":"c548","n":548,"w":"tonight","p":"تَنايت","m":"الليلة","ex":"tonight at eight","exa":"الليلة الساعة تمانية"},{"id":"c549","n":549,"w":"speak","p":"سپيك","m":"يتكلم","ex":"I speak Arabic.","exa":"أنا بتكلم عربي."},{"id":"c550","n":550,"w":"respect","p":"رِسپِكت","m":"يحترم","ex":"","exa":""},{"id":"c551","n":551,"w":"pain","p":"پَيْن","m":"وجع / ألم","ex":"","exa":""},{"id":"c552","n":552,"w":"river","p":"رِڤَر","m":"نهر","ex":"","exa":""},{"id":"c553","n":553,"w":"married","p":"مِريد","m":"متجوز","ex":"","exa":""},{"id":"c554","n":554,"w":"eye","p":"آي","m":"عين","ex":"my eye","exa":"عيني"},{"id":"c555","n":555,"w":"cold","p":"كُولد","m":"بارد / برد","ex":"The water is cold.","exa":"الماية باردة."},{"id":"c556","n":556,"w":"tomorrow","p":"تَمارُو","m":"بكرة","ex":"See you tomorrow.","exa":"أشوفك بكرة."},{"id":"c557","n":557,"w":"eight","p":"إيْت","m":"تمانية","ex":"eight hours","exa":"تمان ساعات"},{"id":"c558","n":558,"w":"create","p":"كرييت","m":"يعمل / ينشئ","ex":"","exa":""},{"id":"c559","n":559,"w":"student","p":"ستودَنت","m":"طالب","ex":"","exa":""},{"id":"c560","n":560,"w":"funny","p":"فُني","m":"مضحك","ex":"","exa":""},{"id":"c561","n":561,"w":"except","p":"إِكسِپت","m":"ما عدا","ex":"","exa":""},{"id":"c562","n":562,"w":"recently","p":"ريسَنتلي","m":"مؤخراً","ex":"","exa":""},{"id":"c563","n":563,"w":"network","p":"نِتوَرك","m":"شبكة","ex":"","exa":""},{"id":"c564","n":564,"w":"brown","p":"براون","m":"بني","ex":"brown bread","exa":"عيش بني"},{"id":"c565","n":565,"w":"allow","p":"أَلاو","m":"يسمح","ex":"","exa":""},{"id":"c566","n":566,"w":"expect","p":"إِكسپِكت","m":"يتوقع","ex":"","exa":""},{"id":"c567","n":567,"w":"radio","p":"رَيْديُو","m":"راديو","ex":"","exa":""},{"id":"c568","n":568,"w":"station","p":"ستَيْشَن","m":"محطة","ex":"","exa":""},{"id":"c569","n":569,"w":"normal","p":"نُورمَل","m":"عادي","ex":"","exa":""},{"id":"c570","n":570,"w":"ahead","p":"أَهِد","m":"قدام","ex":"","exa":""},{"id":"c571","n":571,"w":"hi","p":"هاي","m":"هاي / أهلاً","ex":"Hi, Karim.","exa":"هاي يا كريم."},{"id":"c572","n":572,"w":"husband","p":"هُزبَند","m":"جوز / زوج","ex":"my husband","exa":"جوزي"},{"id":"c573","n":573,"w":"travel","p":"ترَڤَل","m":"يسافر","ex":"I travel a lot.","exa":"أنا بسافر كتير."},{"id":"c574","n":574,"w":"cross","p":"كرُوس","m":"يعدي / يعبر","ex":"","exa":""},{"id":"c575","n":575,"w":"join","p":"جوين","m":"ينضم / يشارك","ex":"","exa":""},{"id":"c576","n":576,"w":"message","p":"مِسَج","m":"رسالة / ميسدج","ex":"","exa":""},{"id":"c577","n":577,"w":"interesting","p":"إِنترَستِنج","m":"مثير للاهتمام","ex":"","exa":""},{"id":"c578","n":578,"w":"certainly","p":"سَرتَنلي","m":"أكيد","ex":"","exa":""},{"id":"c579","n":579,"w":"nearly","p":"نِرلي","m":"تقريباً","ex":"","exa":""},{"id":"c580","n":580,"w":"quickly","p":"كوِكلي","m":"بسرعة","ex":"","exa":""},{"id":"c581","n":581,"w":"consider","p":"كَنسِدَر","m":"يفكر في / يعتبر","ex":"","exa":""},{"id":"c582","n":582,"w":"drop","p":"دراپ","m":"يوقع / يسقط","ex":"","exa":""},{"id":"c583","n":583,"w":"kid","p":"كِد","m":"عيّل / طفل","ex":"","exa":""},{"id":"c584","n":584,"w":"positive","p":"پازَتِڤ","m":"إيجابي","ex":"","exa":""},{"id":"c585","n":585,"w":"link","p":"لِنك","m":"لينك / رابط","ex":"","exa":""},{"id":"c586","n":586,"w":"welcome","p":"وِلكَم","m":"أهلاً وسهلاً","ex":"","exa":""},{"id":"c587","n":587,"w":"sale","p":"سَيْل","m":"أوكازيون / بيع","ex":"","exa":""},{"id":"c588","n":588,"w":"minute","p":"مِنَت","m":"دقيقة","ex":"one minute","exa":"دقيقة واحدة"},{"id":"c589","n":589,"w":"sell","p":"سِل","m":"يبيع","ex":"He sells cars.","exa":"هو بيبيع عربيات."},{"id":"c590","n":590,"w":"nature","p":"نَيْتشَر","m":"طبيعة","ex":"","exa":""},{"id":"c591","n":591,"w":"quick","p":"كوِك","m":"سريع","ex":"","exa":""},{"id":"c592","n":592,"w":"immediately","p":"إِميديَتلي","m":"فوراً / على طول","ex":"","exa":""},{"id":"c593","n":593,"w":"unless","p":"أَنلِس","m":"إلا لو","ex":"","exa":""},{"id":"c594","n":594,"w":"clean","p":"كلين","m":"نضيف","ex":"a clean room","exa":"أوضة نضيفة"},{"id":"c595","n":595,"w":"spend","p":"سپِند","m":"يصرف / يقضي وقت","ex":"I spend time with my son.","exa":"أنا بقضي وقت مع ابني."},{"id":"c596","n":596,"w":"agree","p":"أَجري","m":"يوافق","ex":"","exa":""},{"id":"c597","n":597,"w":"computer","p":"كَمپيوتَر","m":"كمبيوتر","ex":"","exa":""},{"id":"c598","n":598,"w":"photo","p":"فُوتُو","m":"صورة (فوتو)","ex":"","exa":""},{"id":"c599","n":599,"w":"sun","p":"سُن","m":"شمس","ex":"","exa":""},{"id":"c600","n":600,"w":"favorite","p":"فَيْڤَرِت","m":"المفضل","ex":"","exa":""},{"id":"c601","n":601,"w":"manager","p":"مَنَجَر","m":"مدير","ex":"","exa":""},{"id":"c602","n":602,"w":"Friday","p":"فرايدي","m":"الجمعة","ex":"on Friday","exa":"يوم الجمعة"},{"id":"c603","n":603,"w":"search","p":"سَرتش","m":"يدور على / بحث","ex":"","exa":""},{"id":"c604","n":604,"w":"train","p":"ترَيْن","m":"يتدرب / يدرب","ex":"","exa":""},{"id":"c605","n":605,"w":"heavy","p":"هِڤي","m":"تقيل","ex":"","exa":""},{"id":"c606","n":606,"w":"wide","p":"وايد","m":"واسع / عريض","ex":"","exa":""},{"id":"c607","n":607,"w":"dad","p":"دَد","m":"بابا","ex":"My dad works here.","exa":"بابا بيشتغل هنا."},{"id":"c608","n":608,"w":"sister","p":"سِستَر","m":"أخت","ex":"my sister","exa":"أختي"},{"id":"c609","n":609,"w":"hotel","p":"هُوتِل","m":"فندق","ex":"","exa":""},{"id":"c610","n":610,"w":"lady","p":"لَيْدي","m":"سيدة / ست","ex":"","exa":""},{"id":"c611","n":611,"w":"letter","p":"لِتَر","m":"خطاب / حرف","ex":"","exa":""},{"id":"c612","n":612,"w":"product","p":"پرادَكت","m":"منتج","ex":"","exa":""},{"id":"c613","n":613,"w":"nobody","p":"نُوبادي","m":"ولا حد","ex":"","exa":""},{"id":"c614","n":614,"w":"hurt","p":"هَرت","m":"يوجع / يجرح","ex":"","exa":""},{"id":"c615","n":615,"w":"reach","p":"ريتش","m":"يوصل لـ","ex":"","exa":""},{"id":"c616","n":616,"w":"floor","p":"فلُور","m":"أرضية / دور","ex":"","exa":""},{"id":"c617","n":617,"w":"stupid","p":"ستوپَد","m":"غبي","ex":"","exa":""},{"id":"c618","n":618,"w":"successful","p":"سَكسِسفَل","m":"ناجح","ex":"","exa":""},{"id":"c619","n":619,"w":"contract","p":"كانترَكت","m":"عقد","ex":"","exa":""},{"id":"c620","n":620,"w":"degree","p":"دِجري","m":"شهادة جامعية","ex":"","exa":""},{"id":"c621","n":621,"w":"weekend","p":"ويكِند","m":"الويك إند / آخر الأسبوع","ex":"this weekend","exa":"الويك إند ده"},{"id":"c622","n":622,"w":"dance","p":"دَنس","m":"يرقص","ex":"","exa":""},{"id":"c623","n":623,"w":"wonder","p":"وُندَر","m":"يتساءل","ex":"","exa":""},{"id":"c624","n":624,"w":"active","p":"أَكتِڤ","m":"نشيط / فعّال","ex":"","exa":""},{"id":"c625","n":625,"w":"none","p":"نُن","m":"ولا واحد","ex":"","exa":""},{"id":"c626","n":626,"w":"Sunday","p":"سُندَي","m":"الحد","ex":"on Sunday","exa":"يوم الحد"},{"id":"c627","n":627,"w":"wear","p":"وِر","m":"يلبس","ex":"I wear a shirt.","exa":"أنا بلبس قميص."},{"id":"c628","n":628,"w":"imagine","p":"إِمَجَن","m":"يتخيل","ex":"","exa":""},{"id":"c629","n":629,"w":"protect","p":"پرَتِكت","m":"يحمي","ex":"","exa":""},{"id":"c630","n":630,"w":"beach","p":"بيتش","m":"بحر / شط","ex":"","exa":""},{"id":"c631","n":631,"w":"spring","p":"سپرِنج","m":"الربيع","ex":"","exa":""},{"id":"c632","n":632,"w":"clearly","p":"كلِرلي","m":"بوضوح","ex":"","exa":""},{"id":"c633","n":633,"w":"cash","p":"كَش","m":"كاش / فلوس في الإيد","ex":"","exa":""},{"id":"c634","n":634,"w":"skin","p":"سكِن","m":"جلد","ex":"my skin","exa":"جلدي"},{"id":"c635","n":635,"w":"yesterday","p":"يِستَردَي","m":"امبارح","ex":"I saw him yesterday.","exa":"شفتو امبارح."},{"id":"c636","n":636,"w":"choose","p":"تشوز","m":"يختار","ex":"Choose one.","exa":"اختار واحد."},{"id":"c637","n":637,"w":"finish","p":"فِنِش","m":"يخلص","ex":"I finish at five.","exa":"أنا بخلص الساعة خمسة."},{"id":"c638","n":638,"w":"dream","p":"دريم","m":"يحلم / حلم","ex":"","exa":""},{"id":"c639","n":639,"w":"touch","p":"تُتش","m":"يلمس","ex":"","exa":""},{"id":"c640","n":640,"w":"color","p":"كُلَر","m":"لون","ex":"","exa":""},{"id":"c641","n":641,"w":"necessary","p":"نِسَسِري","m":"ضروري","ex":"","exa":""},{"id":"c642","n":642,"w":"rich","p":"رِتش","m":"غني","ex":"","exa":""},{"id":"c643","n":643,"w":"sweet","p":"سويت","m":"حلو / لذيذ","ex":"","exa":""},{"id":"c644","n":644,"w":"easily","p":"إيزَلي","m":"بسهولة","ex":"","exa":""},{"id":"c645","n":645,"w":"analysis","p":"أَنَلَسَس","m":"تحليل","ex":"","exa":""},{"id":"c646","n":646,"w":"address","p":"أَدرِس","m":"عنوان","ex":"","exa":""},{"id":"c647","n":647,"w":"anyway","p":"إِنيوَي","m":"على أي حال","ex":"","exa":""},{"id":"c648","n":648,"w":"closed","p":"كلُوزد","m":"مقفول","ex":"The shop is closed.","exa":"المحل مقفول."},{"id":"c649","n":649,"w":"drink","p":"درِنك","m":"يشرب / مشروب","ex":"I drink tea.","exa":"أنا بشرب شاي."},{"id":"c650","n":650,"w":"sit","p":"سِت","m":"يقعد","ex":"Sit down, please.","exa":"اقعد، لو سمحت."},{"id":"c651","n":651,"w":"doubt","p":"داوت","m":"يشك","ex":"","exa":""},{"id":"c652","n":652,"w":"notice","p":"نُوتَس","m":"يلاحظ","ex":"","exa":""},{"id":"c653","n":653,"w":"doctor","p":"داكتَر","m":"دكتور","ex":"","exa":""},{"id":"c654","n":654,"w":"fish","p":"فِش","m":"سمك","ex":"","exa":""},{"id":"c655","n":655,"w":"machine","p":"مَشين","m":"ماكينة","ex":"","exa":""},{"id":"c656","n":656,"w":"trip","p":"ترِپ","m":"مشوار / رحلة","ex":"","exa":""},{"id":"c657","n":657,"w":"carry","p":"كَري","m":"يشيل","ex":"Can you carry this?","exa":"تقدر تشيل ده؟"},{"id":"c658","n":658,"w":"explain","p":"إِكسپلَيْن","m":"يشرح","ex":"Explain it again.","exa":"اشرحها تاني."},{"id":"c659","n":659,"w":"plant","p":"پلَنت","m":"يزرع / نبات","ex":"","exa":""},{"id":"c660","n":660,"w":"winter","p":"وِنتَر","m":"الشتا","ex":"","exa":""},{"id":"c661","n":661,"w":"teacher","p":"تيتشَر","m":"مدرس","ex":"my English teacher","exa":"مدرس الإنجليزي بتاعي"},{"id":"c662","n":662,"w":"sick","p":"سِك","m":"عيّان / مريض","ex":"My son is sick.","exa":"ابني عيّان."},{"id":"c663","n":663,"w":"shop","p":"شاپ","m":"محل","ex":"","exa":""},{"id":"c664","n":664,"w":"broken","p":"برُوكَن","m":"مكسور / بايظ","ex":"","exa":""},{"id":"c665","n":665,"w":"responsible","p":"ريسپانسَبَل","m":"مسؤول","ex":"","exa":""},{"id":"c666","n":666,"w":"otherwise","p":"أُذَروايز","m":"وإلا","ex":"","exa":""},{"id":"c667","n":667,"w":"foot","p":"فُت","m":"قدم","ex":"my foot","exa":"قدمي"},{"id":"c668","n":668,"w":"Saturday","p":"سَتَردي","m":"السبت","ex":"on Saturday","exa":"يوم السبت"},{"id":"c669","n":669,"w":"nine","p":"ناين","m":"تسعة","ex":"nine months","exa":"تسع شهور"},{"id":"c670","n":670,"w":"avoid","p":"أَڤويد","m":"يتجنب","ex":"","exa":""},{"id":"c671","n":671,"w":"catch","p":"كَتش","m":"يمسك / يلحق","ex":"","exa":""},{"id":"c672","n":672,"w":"camera","p":"كَمَرا","m":"كاميرا","ex":"","exa":""},{"id":"c673","n":673,"w":"weather","p":"وِذَر","m":"جو / طقس","ex":"","exa":""},{"id":"c674","n":674,"w":"therefore","p":"ذِرفُور","m":"عشان كده","ex":"","exa":""},{"id":"c675","n":675,"w":"evening","p":"إيڤنِنج","m":"بالليل (المسا)","ex":"good evening","exa":"مساء الخير"},{"id":"c676","n":676,"w":"coffee","p":"كافي","m":"قهوة","ex":"","exa":""},{"id":"c677","n":677,"w":"library","p":"لايبرِري","m":"مكتبة","ex":"","exa":""},{"id":"c678","n":678,"w":"app","p":"أَپ","m":"تطبيق / أب","ex":"","exa":""},{"id":"c679","n":679,"w":"interview","p":"إِنتَرڤيو","m":"مقابلة","ex":"","exa":""},{"id":"c680","n":680,"w":"slow","p":"سلُو","m":"بطيء / على مهله","ex":"The internet is slow.","exa":"النت بطيء."},{"id":"c681","n":681,"w":"accept","p":"أَكسِپت","m":"يقبل","ex":"","exa":""},{"id":"c682","n":682,"w":"appear","p":"أَپِر","m":"يظهر / يبان","ex":"","exa":""},{"id":"c683","n":683,"w":"receive","p":"رَسيڤ","m":"يستلم","ex":"","exa":""},{"id":"c684","n":684,"w":"ride","p":"رايد","m":"يركب (عجلة / حصان)","ex":"","exa":""},{"id":"c685","n":685,"w":"serve","p":"سَرڤ","m":"يخدم / يقدّم","ex":"","exa":""},{"id":"c686","n":686,"w":"glass","p":"جلَس","m":"كوباية / إزاز","ex":"","exa":""},{"id":"c687","n":687,"w":"tree","p":"تري","m":"شجرة","ex":"","exa":""},{"id":"c688","n":688,"w":"fat","p":"فَت","m":"تخين","ex":"","exa":""},{"id":"c689","n":689,"w":"wonderful","p":"وُندَرفَل","m":"رائع","ex":"","exa":""},{"id":"c690","n":690,"w":"screen","p":"سكرين","m":"شاشة","ex":"","exa":""},{"id":"c691","n":691,"w":"sad","p":"سَد","m":"زعلان / حزين","ex":"Why are you sad?","exa":"إنت زعلان ليه؟"},{"id":"c692","n":692,"w":"begin","p":"بِجِن","m":"يبدأ","ex":"","exa":""},{"id":"c693","n":693,"w":"lie","p":"لاي","m":"يكدب / يستلقي","ex":"","exa":""},{"id":"c694","n":694,"w":"worry","p":"وَري","m":"يقلق","ex":"","exa":""},{"id":"c695","n":695,"w":"engine","p":"إِنجَن","m":"موتور","ex":"","exa":""},{"id":"c696","n":696,"w":"wind","p":"وِند","m":"هوا / ريح","ex":"","exa":""},{"id":"c697","n":697,"w":"famous","p":"فَيْمَس","m":"مشهور","ex":"","exa":""},{"id":"c698","n":698,"w":"twice","p":"توايس","m":"مرتين","ex":"","exa":""},{"id":"c699","n":699,"w":"everybody","p":"إِڤريبادي","m":"كل الناس","ex":"","exa":""},{"id":"c700","n":700,"w":"airport","p":"إِرپُورت","m":"مطار","ex":"","exa":""},{"id":"c701","n":701,"w":"mouth","p":"ماوث","m":"بق / فم","ex":"Open your mouth.","exa":"افتح بقك."},{"id":"c702","n":702,"w":"count","p":"كاونت","m":"يعد / يحسب","ex":"","exa":""},{"id":"c703","n":703,"w":"realize","p":"ريالايز","m":"يدرك / ينتبه إن","ex":"","exa":""},{"id":"c704","n":704,"w":"remain","p":"رِمَيْن","m":"يفضل / يتبقى","ex":"","exa":""},{"id":"c705","n":705,"w":"throw","p":"ثرُو","m":"يرمي","ex":"","exa":""},{"id":"c706","n":706,"w":"bus","p":"بُس","m":"أتوبيس","ex":"","exa":""},{"id":"c707","n":707,"w":"lake","p":"لَيْك","m":"بحيرة","ex":"","exa":""},{"id":"c708","n":708,"w":"fresh","p":"فرِش","m":"طازج / فريش","ex":"","exa":""},{"id":"c709","n":709,"w":"smart","p":"سمارت","m":"شاطر / ذكي","ex":"","exa":""},{"id":"c710","n":710,"w":"mostly","p":"مُوستلي","m":"أغلب الوقت","ex":"","exa":""},{"id":"c711","n":711,"w":"fourth","p":"فُورث","m":"رابع","ex":"","exa":""},{"id":"c712","n":712,"w":"pull","p":"پُل","m":"يشد","ex":"","exa":""},{"id":"c713","n":713,"w":"push","p":"پُش","m":"يزق / يدفع","ex":"","exa":""},{"id":"c714","n":714,"w":"hill","p":"هِل","m":"تلة","ex":"","exa":""},{"id":"c715","n":715,"w":"seat","p":"سيت","m":"كرسي / مكان قعدة","ex":"","exa":""},{"id":"c716","n":716,"w":"village","p":"ڤِلَج","m":"قرية","ex":"","exa":""},{"id":"c717","n":717,"w":"budget","p":"بُجِت","m":"ميزانية","ex":"","exa":""},{"id":"c718","n":718,"w":"click","p":"كلِك","m":"يدوس / كليك","ex":"","exa":""},{"id":"c719","n":719,"w":"target","p":"تارجَت","m":"الرقم المطلوب / هدف","ex":"","exa":""},{"id":"c720","n":720,"w":"apply","p":"أَپلاي","m":"يقدّم (طلب) / يطبق","ex":"","exa":""},{"id":"c721","n":721,"w":"enter","p":"إِنتَر","m":"يدخل","ex":"","exa":""},{"id":"c722","n":722,"w":"ring","p":"رِنج","m":"يرن / خاتم","ex":"","exa":""},{"id":"c723","n":723,"w":"rise","p":"رايز","m":"يعلى / يرتفع","ex":"","exa":""},{"id":"c724","n":724,"w":"spread","p":"سپرِد","m":"يفرد / ينتشر","ex":"","exa":""},{"id":"c725","n":725,"w":"waste","p":"وَيْست","m":"يضيّع / إسراف","ex":"","exa":""},{"id":"c726","n":726,"w":"animal","p":"أَنَمَل","m":"حيوان","ex":"","exa":""},{"id":"c727","n":727,"w":"weird","p":"وِرد","m":"غريب / غريب الأطوار","ex":"","exa":""},{"id":"c728","n":728,"w":"Monday","p":"مُندي","m":"الاتنين","ex":"on Monday","exa":"يوم الاتنين"},{"id":"c729","n":729,"w":"window","p":"وِندُو","m":"شباك","ex":"","exa":""},{"id":"c730","n":730,"w":"healthy","p":"هِلثي","m":"صحي / معافى","ex":"","exa":""},{"id":"c731","n":731,"w":"obviously","p":"آبڤيَسلي","m":"من الواضح","ex":"","exa":""},{"id":"c732","n":732,"w":"somebody","p":"سُمبادي","m":"حد","ex":"","exa":""},{"id":"c733","n":733,"w":"improve","p":"إِمپروڤ","m":"يحسّن","ex":"","exa":""},{"id":"c734","n":734,"w":"bag","p":"بَج","m":"شنطة","ex":"","exa":""},{"id":"c735","n":735,"w":"television","p":"تِلَڤِجَن","m":"تليفزيون","ex":"","exa":""},{"id":"c736","n":736,"w":"trouble","p":"ترُبَل","m":"مشكلة / وجع دماغ","ex":"","exa":""},{"id":"c737","n":737,"w":"correct","p":"كَرِكت","m":"صح / صحيح","ex":"","exa":""},{"id":"c738","n":738,"w":"dangerous","p":"دَيْنجَرَس","m":"خطير","ex":"","exa":""},{"id":"c739","n":739,"w":"decide","p":"دِسايد","m":"يقرر","ex":"","exa":""},{"id":"c740","n":740,"w":"produce","p":"پرَدوس","m":"ينتج","ex":"","exa":""},{"id":"c741","n":741,"w":"shut","p":"شُت","m":"يقفل","ex":"","exa":""},{"id":"c742","n":742,"w":"cat","p":"كَت","m":"قط","ex":"","exa":""},{"id":"c743","n":743,"w":"dinner","p":"دِنَر","m":"عشا","ex":"","exa":""},{"id":"c744","n":744,"w":"aware","p":"أَوِر","m":"واعي / منتبه","ex":"","exa":""},{"id":"c745","n":745,"w":"impossible","p":"إِمپاسَبَل","m":"مستحيل","ex":"","exa":""},{"id":"c746","n":746,"w":"proud","p":"پراود","m":"فخور","ex":"","exa":""},{"id":"c747","n":747,"w":"fifth","p":"فِفث","m":"خامس","ex":"","exa":""},{"id":"c748","n":748,"w":"herself","p":"هَرسِلف","m":"نفسها","ex":"","exa":""},{"id":"c749","n":749,"w":"garden","p":"جاردَن","m":"جنينة","ex":"","exa":""},{"id":"c750","n":750,"w":"lucky","p":"لُكي","m":"محظوظ","ex":"","exa":""},{"id":"c751","n":751,"w":"software","p":"سُوفتوِر","m":"سوفتوير / برنامج","ex":"","exa":""},{"id":"c752","n":752,"w":"copy","p":"كاپي","m":"ينسخ / نسخة","ex":"","exa":""},{"id":"c753","n":753,"w":"neither","p":"نيذَر","m":"ولا واحد من الاتنين","ex":"","exa":""},{"id":"c754","n":754,"w":"birthday","p":"بَرثدَي","m":"عيد ميلاد","ex":"my birthday","exa":"عيد ميلادي"},{"id":"c755","n":755,"w":"wake","p":"وَيْك","m":"يصحى","ex":"I wake up at seven.","exa":"أنا بصحى الساعة سبعة."},{"id":"c756","n":756,"w":"request","p":"رِكوِست","m":"يطلب / طلب","ex":"","exa":""},{"id":"c757","n":757,"w":"apple","p":"أَپَل","m":"تفاحة","ex":"","exa":""},{"id":"c758","n":758,"w":"dress","p":"درِس","m":"فستان","ex":"","exa":""},{"id":"c759","n":759,"w":"map","p":"مَپ","m":"خريطة","ex":"","exa":""},{"id":"c760","n":760,"w":"boss","p":"باس","m":"مدير / رئيس","ex":"","exa":""},{"id":"c761","n":761,"w":"busy","p":"بِزي","m":"مشغول","ex":"I am busy today.","exa":"أنا مشغول النهاردة."},{"id":"c762","n":762,"w":"develop","p":"دِڤِلَپ","m":"يطوّر","ex":"","exa":""},{"id":"c763","n":763,"w":"fix","p":"فِكس","m":"يصلّح","ex":"","exa":""},{"id":"c764","n":764,"w":"fly","p":"فلاي","m":"يطير","ex":"","exa":""},{"id":"c765","n":765,"w":"raise","p":"رَيْز","m":"يرفع / يربي","ex":"","exa":""},{"id":"c766","n":766,"w":"suggest","p":"سَجِست","m":"يقترح","ex":"","exa":""},{"id":"c767","n":767,"w":"treat","p":"تريت","m":"يعامل / يعالج","ex":"","exa":""},{"id":"c768","n":768,"w":"driver","p":"درايڤَر","m":"سواق","ex":"","exa":""},{"id":"c769","n":769,"w":"farm","p":"فارم","m":"مزرعة","ex":"","exa":""},{"id":"c770","n":770,"w":"file","p":"فايل","m":"ملف","ex":"","exa":""},{"id":"c771","n":771,"w":"dry","p":"دراي","m":"ينشف / ناشف","ex":"","exa":""},{"id":"c772","n":772,"w":"lovely","p":"لُڤلي","m":"جميل / لطيف","ex":"","exa":""},{"id":"c773","n":773,"w":"forever","p":"فَرِڤَر","m":"للأبد","ex":"","exa":""},{"id":"c774","n":774,"w":"arm","p":"آرم","m":"دراع","ex":"my arm","exa":"دراعي"},{"id":"c775","n":775,"w":"reduce","p":"رَدوس","m":"يقلل","ex":"","exa":""},{"id":"c776","n":776,"w":"taste","p":"تَيْست","m":"يدوق / طعم","ex":"","exa":""},{"id":"c777","n":777,"w":"medicine","p":"مِدَسَن","m":"دوا / طب","ex":"","exa":""},{"id":"c778","n":778,"w":"mountain","p":"ماونتَن","m":"جبل","ex":"","exa":""},{"id":"c779","n":779,"w":"sport","p":"سپُورت","m":"رياضة","ex":"","exa":""},{"id":"c780","n":780,"w":"tea","p":"تي","m":"شاي","ex":"","exa":""},{"id":"c781","n":781,"w":"excellent","p":"إِكسَلَنت","m":"ممتاز","ex":"","exa":""},{"id":"c782","n":782,"w":"honest","p":"آنَست","m":"صادق / أمين","ex":"","exa":""},{"id":"c783","n":783,"w":"hello","p":"هَلُو","m":"أهلاً / السلام عليكم","ex":"Hello, how are you?","exa":"أهلاً، إزيك؟"},{"id":"c784","n":784,"w":"afternoon","p":"أَفتَرنون","m":"بعد الضهر","ex":"this afternoon","exa":"بعد الضهر ده"},{"id":"c785","n":785,"w":"kick","p":"كِك","m":"يرفس / يشوط","ex":"","exa":""},{"id":"c786","n":786,"w":"clothes","p":"كلُوذز","m":"هدوم","ex":"","exa":""},{"id":"c787","n":787,"w":"plane","p":"پلَيْن","m":"طيارة","ex":"","exa":""},{"id":"c788","n":788,"w":"sky","p":"سكاي","m":"سما","ex":"","exa":""},{"id":"c789","n":789,"w":"useful","p":"يوسفَل","m":"مفيد","ex":"","exa":""},{"id":"c790","n":790,"w":"quarter","p":"كوَارتَر","m":"ربع","ex":"","exa":""},{"id":"c791","n":791,"w":"tired","p":"تايَرد","m":"تعبان","ex":"I am very tired.","exa":"أنا تعبان أوي."},{"id":"c792","n":792,"w":"warm","p":"وُورم","m":"دفا / دافي","ex":"warm water","exa":"ماية دافية"},{"id":"c793","n":793,"w":"cheap","p":"تشيپ","m":"رخيص","ex":"a cheap phone","exa":"تليفون رخيص"},{"id":"c794","n":794,"w":"hundred","p":"هُندرَد","m":"مية","ex":"a hundred pounds","exa":"مية جنيه"},{"id":"c795","n":795,"w":"mix","p":"مِكس","m":"يخلط","ex":"","exa":""},{"id":"c796","n":796,"w":"promise","p":"پرامَس","m":"يوعد / وعد","ex":"","exa":""},{"id":"c797","n":797,"w":"rain","p":"رَيْن","m":"تمطر / مطر","ex":"","exa":""},{"id":"c798","n":798,"w":"remove","p":"ريموڤ","m":"يشيل / يزيل","ex":"","exa":""},{"id":"c799","n":799,"w":"boat","p":"بُوت","m":"مركب","ex":"","exa":""},{"id":"c800","n":800,"w":"terrible","p":"تِرَبَل","m":"فظيع / وحش أوي","ex":"","exa":""},{"id":"c801","n":801,"w":"anywhere","p":"إِنيوِر","m":"في أي مكان","ex":"","exa":""},{"id":"c802","n":802,"w":"afraid","p":"أَفرَيْد","m":"خايف","ex":"I am afraid of dogs.","exa":"أنا بخاف من الكلاب."},{"id":"c803","n":803,"w":"moon","p":"مون","m":"قمر","ex":"","exa":""},{"id":"c804","n":804,"w":"expensive","p":"إِكسپِنسِڤ","m":"غالي","ex":"This car is expensive.","exa":"العربية دي غالية."},{"id":"c805","n":805,"w":"yellow","p":"يِلُو","m":"أصفر","ex":"a yellow car","exa":"عربية صفرا"},{"id":"c806","n":806,"w":"jump","p":"جُمپ","m":"ينط","ex":"","exa":""},{"id":"c807","n":807,"w":"chair","p":"تشِر","m":"كرسي","ex":"","exa":""},{"id":"c808","n":808,"w":"suddenly","p":"سُدَنلي","m":"فجأة","ex":"","exa":""},{"id":"c809","n":809,"w":"update","p":"أَپدَيْت","m":"تحديث / يحدّث","ex":"","exa":""},{"id":"c810","n":810,"w":"exercise","p":"إِكسَرسايز","m":"يتمرن / تمرين","ex":"","exa":""},{"id":"c811","n":811,"w":"email","p":"إيمَيْل","m":"إيميل / بريد إلكتروني","ex":"","exa":""},{"id":"c812","n":812,"w":"restaurant","p":"رِستَرانت","m":"مطعم","ex":"","exa":""},{"id":"c813","n":813,"w":"sugar","p":"شُجَر","m":"سكر","ex":"","exa":""},{"id":"c814","n":814,"w":"soft","p":"سافت","m":"طري / ناعم","ex":"","exa":""},{"id":"c815","n":815,"w":"surprised","p":"سَرپرايزد","m":"متفاجئ","ex":"","exa":""},{"id":"c816","n":816,"w":"download","p":"داونلُود","m":"ينزّل / تحميل","ex":"","exa":""},{"id":"c817","n":817,"w":"teach","p":"تيتش","m":"يدرّس","ex":"Teach me English.","exa":"درّسني إنجليزي."},{"id":"c818","n":818,"w":"feed","p":"فيد","m":"يطعّم / يأكل حد","ex":"","exa":""},{"id":"c819","n":819,"w":"mistake","p":"مِستَيْك","m":"غلطة","ex":"","exa":""},{"id":"c820","n":820,"w":"schedule","p":"سكِجُل","m":"جدول / مواعيد","ex":"","exa":""},{"id":"c821","n":821,"w":"angry","p":"أَنجري","m":"متضايق / غضبان","ex":"He is angry.","exa":"هو متضايق."},{"id":"c822","n":822,"w":"leg","p":"لِج","m":"رجل","ex":"my leg","exa":"رجلي"},{"id":"c823","n":823,"w":"holiday","p":"هالَدَي","m":"أجازة / عيد","ex":"a long holiday","exa":"أجازة طويلة"},{"id":"c824","n":824,"w":"laugh","p":"لَف","m":"يضحك","ex":"We laugh a lot.","exa":"إحنا بنضحك كتير."},{"id":"c825","n":825,"w":"discuss","p":"دِسكُس","m":"يناقش","ex":"","exa":""},{"id":"c826","n":826,"w":"pack","p":"پَك","m":"يعبّي / يحزم","ex":"","exa":""},{"id":"c827","n":827,"w":"perform","p":"پَرفُورم","m":"يؤدي / يعمل عرض","ex":"","exa":""},{"id":"c828","n":828,"w":"lunch","p":"لُنتش","m":"غدا","ex":"","exa":""},{"id":"c829","n":829,"w":"milk","p":"مِلك","m":"لبن","ex":"","exa":""},{"id":"c830","n":830,"w":"snow","p":"سنُو","m":"تلج","ex":"","exa":""},{"id":"c831","n":831,"w":"comfortable","p":"كُمفَرتَبَل","m":"مريح","ex":"","exa":""},{"id":"c832","n":832,"w":"weak","p":"ويك","m":"ضعيف","ex":"","exa":""},{"id":"c833","n":833,"w":"everywhere","p":"إِڤريوِر","m":"في كل مكان","ex":"","exa":""},{"id":"c834","n":834,"w":"cook","p":"كُك","m":"يطبخ","ex":"I cook dinner.","exa":"أنا بطبخ العشا."},{"id":"c835","n":835,"w":"measure","p":"مِجَر","m":"يقيس","ex":"","exa":""},{"id":"c836","n":836,"w":"kitchen","p":"كِتشَن","m":"مطبخ","ex":"","exa":""},{"id":"c837","n":837,"w":"cute","p":"كيوت","m":"لطيف / كيوت","ex":"","exa":""},{"id":"c838","n":838,"w":"quiet","p":"كوايَت","m":"هادي","ex":"","exa":""},{"id":"c839","n":839,"w":"twenty","p":"توِنتي","m":"عشرين","ex":"","exa":""},{"id":"c840","n":840,"w":"task","p":"تَسك","m":"تاسك / مهمة","ex":"","exa":""},{"id":"c841","n":841,"w":"thousand","p":"ثاوزَند","m":"ألف","ex":"a thousand pounds","exa":"ألف جنيه"},{"id":"c842","n":842,"w":"smile","p":"سمايل","m":"يبتسم / ابتسامة","ex":"Smile, please.","exa":"ابتسم، لو سمحت."},{"id":"c843","n":843,"w":"fill","p":"فِل","m":"يملا","ex":"","exa":""},{"id":"c844","n":844,"w":"friendly","p":"فرِندلي","m":"ودود / لطيف","ex":"","exa":""},{"id":"c845","n":845,"w":"strange","p":"سترَيْنج","m":"غريب","ex":"","exa":""},{"id":"c846","n":846,"w":"temperature","p":"تِمپرَتشَر","m":"درجة الحرارة","ex":"","exa":""},{"id":"c847","n":847,"w":"neck","p":"نِك","m":"رقبة","ex":"my neck hurts.","exa":"رقبتي بتوجعني."},{"id":"c848","n":848,"w":"Tuesday","p":"توزدي","m":"التلات","ex":"on Tuesday","exa":"يوم التلات"},{"id":"c849","n":849,"w":"zero","p":"زِرُو","m":"صفر","ex":"zero problems","exa":"صفر مشاكل"},{"id":"c850","n":850,"w":"bird","p":"بَرد","m":"طير / عصفورة","ex":"","exa":""},{"id":"c851","n":851,"w":"chicken","p":"تشِكَن","m":"فراخ","ex":"","exa":""},{"id":"c852","n":852,"w":"meat","p":"ميت","m":"لحمة","ex":"","exa":""},{"id":"c853","n":853,"w":"shirt","p":"شَرت","m":"قميص","ex":"","exa":""},{"id":"c854","n":854,"w":"worried","p":"وَريد","m":"قلقان","ex":"","exa":""},{"id":"c855","n":855,"w":"Thursday","p":"ثَرزدَي","m":"الخميس","ex":"on Thursday","exa":"يوم الخميس"},{"id":"c856","n":856,"w":"wave","p":"وَيْڤ","m":"يلوّح / موجة","ex":"","exa":""},{"id":"c857","n":857,"w":"usual","p":"يوجَوَل","m":"معتاد","ex":"","exa":""},{"id":"c858","n":858,"w":"ourselves","p":"آوَرسِلڤز","m":"نفسنا","ex":"","exa":""},{"id":"c859","n":859,"w":"fail","p":"فَيْل","m":"يفشل / يسقط (في امتحان)","ex":"","exa":""},{"id":"c860","n":860,"w":"recommend","p":"رِكَمِند","m":"ينصح بـ / يرشح","ex":"","exa":""},{"id":"c861","n":861,"w":"breakfast","p":"برِكفَست","m":"فطار","ex":"","exa":""},{"id":"c862","n":862,"w":"customer","p":"كُستَمَر","m":"عميل","ex":"","exa":""},{"id":"c863","n":863,"w":"bright","p":"برايت","m":"منوّر / ذكي","ex":"","exa":""},{"id":"c864","n":864,"w":"upset","p":"أَپسِت","m":"متضايق / زعلان","ex":"","exa":""},{"id":"c865","n":865,"w":"ticket","p":"تِكَت","m":"تذكرة","ex":"","exa":""},{"id":"c866","n":866,"w":"switch","p":"سوِتش","m":"يبدّل / يفتح ويقفل","ex":"","exa":""},{"id":"c867","n":867,"w":"newspaper","p":"نوزپَيْپَر","m":"جريدة","ex":"","exa":""},{"id":"c868","n":868,"w":"salt","p":"سُولت","m":"ملح","ex":"","exa":""},{"id":"c869","n":869,"w":"scared","p":"سكِرد","m":"خايف","ex":"","exa":""},{"id":"c870","n":870,"w":"empty","p":"إِمپتي","m":"فاضي (من جوه)","ex":"an empty bottle","exa":"إزازة فاضية"},{"id":"c871","n":871,"w":"Wednesday","p":"وِنزدي","m":"الأربع","ex":"on Wednesday","exa":"يوم الأربع"},{"id":"c872","n":872,"w":"cry","p":"كراي","m":"يعيط","ex":"The baby is crying.","exa":"البيبي بيعيط."},{"id":"c873","n":873,"w":"dollar","p":"دالَر","m":"دولار","ex":"","exa":""},{"id":"c874","n":874,"w":"careful","p":"كِرفَل","m":"حريص / خد بالك","ex":"","exa":""},{"id":"c875","n":875,"w":"delivery","p":"دِلِڤَري","m":"توصيل","ex":"","exa":""},{"id":"c876","n":876,"w":"replace","p":"ريپلَيْس","m":"يبدل / يستبدل","ex":"","exa":""},{"id":"c877","n":877,"w":"guest","p":"جِست","m":"ضيف","ex":"","exa":""},{"id":"c878","n":878,"w":"sentence","p":"سِنتَنس","m":"جملة","ex":"","exa":""},{"id":"c879","n":879,"w":"prefer","p":"پرَفَر","m":"يفضّل","ex":"","exa":""},{"id":"c880","n":880,"w":"bottle","p":"باتَل","m":"إزازة","ex":"","exa":""},{"id":"c881","n":881,"w":"cheese","p":"تشيز","m":"جبنة","ex":"","exa":""},{"id":"c882","n":882,"w":"fruit","p":"فروت","m":"فاكهة","ex":"","exa":""},{"id":"c883","n":883,"w":"describe","p":"دِسكرايب","m":"يوصف","ex":"","exa":""},{"id":"c884","n":884,"w":"tool","p":"تول","m":"أداة","ex":"","exa":""},{"id":"c885","n":885,"w":"excuse","p":"إِكسكيوس","m":"عذر / يعذر","ex":"","exa":""},{"id":"c886","n":886,"w":"anybody","p":"إِنيبَدي","m":"أي حد","ex":"","exa":""},{"id":"c887","n":887,"w":"dirty","p":"دَرتي","m":"وسخ","ex":"My hands are dirty.","exa":"إيديا وسخة."},{"id":"c888","n":888,"w":"deliver","p":"دِلِڤَر","m":"يوصّل","ex":"","exa":""},{"id":"c889","n":889,"w":"prepare","p":"پريپِر","m":"يجهّز","ex":"","exa":""},{"id":"c890","n":890,"w":"factory","p":"فَكتَري","m":"مصنع","ex":"","exa":""},{"id":"c891","n":891,"w":"plate","p":"پلَيْت","m":"طبق","ex":"","exa":""},{"id":"c892","n":892,"w":"rice","p":"رايس","m":"رز","ex":"","exa":""},{"id":"c893","n":893,"w":"hide","p":"هايد","m":"يخبي / يستخبى","ex":"","exa":""},{"id":"c894","n":894,"w":"manage","p":"مَنَج","m":"يدير / يقدر يتدبر","ex":"","exa":""},{"id":"c895","n":895,"w":"print","p":"پرِنت","m":"يطبع","ex":"","exa":""},{"id":"c896","n":896,"w":"sing","p":"سِنج","m":"يغني","ex":"","exa":""},{"id":"c897","n":897,"w":"bathroom","p":"بَثروم","m":"حمام","ex":"","exa":""},{"id":"c898","n":898,"w":"calm","p":"كام","m":"هادي","ex":"","exa":""},{"id":"c899","n":899,"w":"exciting","p":"إِكسايتِنج","m":"مثير / حلو أوي","ex":"","exa":""},{"id":"c900","n":900,"w":"wet","p":"وِت","m":"مبلول","ex":"","exa":""},{"id":"c901","n":901,"w":"client","p":"كلايَنت","m":"عميل","ex":"","exa":""},{"id":"c902","n":902,"w":"burn","p":"بَرن","m":"يحرق / يحترق","ex":"","exa":""},{"id":"c903","n":903,"w":"cake","p":"كَيْك","m":"كيك / تورتة","ex":"","exa":""},{"id":"c904","n":904,"w":"loud","p":"لاود","m":"عالي (صوت)","ex":"","exa":""},{"id":"c905","n":905,"w":"hardly","p":"هاردلي","m":"بالعافية / نادراً","ex":"","exa":""},{"id":"c906","n":906,"w":"tall","p":"تُول","m":"طويل (للطول)","ex":"a tall building","exa":"عمارة عالية"},{"id":"c907","n":907,"w":"pink","p":"پِنك","m":"بمبي","ex":"a pink dress","exa":"فستان بمبي"},{"id":"c908","n":908,"w":"paint","p":"پَيْنت","m":"يدهن / يرسم","ex":"","exa":""},{"id":"c909","n":909,"w":"recognize","p":"رِكَجنايز","m":"يتعرف على","ex":"","exa":""},{"id":"c910","n":910,"w":"nose","p":"نُوز","m":"مناخير","ex":"my nose","exa":"مناخيري"},{"id":"c911","n":911,"w":"lock","p":"لاك","m":"يقفل بالمفتاح","ex":"","exa":""},{"id":"c912","n":912,"w":"contain","p":"كَنتَيْن","m":"يحتوي على","ex":"","exa":""},{"id":"c913","n":913,"w":"lift","p":"لِفت","m":"يشيل / يرفع","ex":"","exa":""},{"id":"c914","n":914,"w":"reply","p":"رِپلاي","m":"يرد","ex":"","exa":""},{"id":"c915","n":915,"w":"bread","p":"برِد","m":"عيش","ex":"","exa":""},{"id":"c916","n":916,"w":"shoulder","p":"شُولدَر","m":"كتف","ex":"","exa":""},{"id":"c917","n":917,"w":"document","p":"داكيَمِنت","m":"مستند / ملف","ex":"","exa":""},{"id":"c918","n":918,"w":"smell","p":"سمِل","m":"يشم / ريحة","ex":"","exa":""},{"id":"c919","n":919,"w":"chocolate","p":"تشُوكلَت","m":"شوكولاتة","ex":"","exa":""},{"id":"c920","n":920,"w":"finger","p":"فِنجَر","m":"صبع","ex":"my finger","exa":"صباعي"},{"id":"c921","n":921,"w":"grey","p":"جرَي","m":"رمادي","ex":"a grey shirt","exa":"قميص رمادي"},{"id":"c922","n":922,"w":"earn","p":"أَرن","m":"يكسب (دخل)","ex":"","exa":""},{"id":"c923","n":923,"w":"meal","p":"ميل","m":"وجبة","ex":"","exa":""},{"id":"c924","n":924,"w":"pocket","p":"پاكَت","m":"جيب","ex":"","exa":""},{"id":"c925","n":925,"w":"thin","p":"ثِن","m":"رفيع","ex":"","exa":""},{"id":"c926","n":926,"w":"chart","p":"تشارت","m":"رسم بياني","ex":"","exa":""},{"id":"c927","n":927,"w":"wash","p":"واش","m":"يغسل","ex":"Wash your hands.","exa":"اغسل إيديك."},{"id":"c928","n":928,"w":"bedroom","p":"بِدروم","m":"أوضة نوم","ex":"","exa":""},{"id":"c929","n":929,"w":"cloud","p":"كلاود","m":"سحابة","ex":"","exa":""},{"id":"c930","n":930,"w":"egg","p":"إِج","m":"بيضة","ex":"","exa":""},{"id":"c931","n":931,"w":"thick","p":"ثِك","m":"تخين (سُأ مك)","ex":"","exa":""},{"id":"c932","n":932,"w":"marry","p":"مِري","m":"يتجوز","ex":"","exa":""},{"id":"c933","n":933,"w":"vacation","p":"ڤَيْكَيْشَن","m":"أجازة","ex":"","exa":""},{"id":"c934","n":934,"w":"congratulations","p":"كُونجَرَتشُولَيْشَنز","m":"مبروك","ex":"","exa":""},{"id":"c935","n":935,"w":"bye","p":"باي","m":"سلام / باي","ex":"Bye, see you.","exa":"سلام، أشوفك بعدين."},{"id":"c936","n":936,"w":"arrive","p":"أَرايڤ","m":"يوصل","ex":"","exa":""},{"id":"c937","n":937,"w":"pen","p":"پِن","m":"قلم جاف","ex":"","exa":""},{"id":"c938","n":938,"w":"thirty","p":"ثَردي","m":"تلاتين","ex":"","exa":""},{"id":"c939","n":939,"w":"salary","p":"سَلَري","m":"مرتب","ex":"","exa":""},{"id":"c940","n":940,"w":"twelve","p":"توِلڤ","m":"اتناشر","ex":"","exa":""},{"id":"c941","n":941,"w":"discount","p":"دِسكاونت","m":"خصم","ex":"","exa":""},{"id":"c942","n":942,"w":"feedback","p":"فيدبَك","m":"فيدباك / ملاحظات","ex":"","exa":""},{"id":"c943","n":943,"w":"toilet","p":"تويلَت","m":"حمام / تواليت","ex":"","exa":""},{"id":"c944","n":944,"w":"presentation","p":"پرِزَنتَيْشَن","m":"عرض تقديمي","ex":"","exa":""},{"id":"c945","n":945,"w":"database","p":"دَيْتَبَيْس","m":"قاعدة بيانات","ex":"","exa":""},{"id":"c946","n":946,"w":"invite","p":"إِنڤايت","m":"يعزم / يدعو","ex":"","exa":""},{"id":"c947","n":947,"w":"relax","p":"رِلَكس","m":"يرتاح / يسترخي","ex":"","exa":""},{"id":"c948","n":948,"w":"fifty","p":"فِفتي","m":"خمسين","ex":"","exa":""},{"id":"c949","n":949,"w":"exam","p":"إِجزَم","m":"امتحان","ex":"","exa":""},{"id":"c950","n":950,"w":"grandfather","p":"جرَندفاذَر","m":"جد","ex":"my grandfather","exa":"جدي"},{"id":"c951","n":951,"w":"shoe","p":"شو","m":"جزمة","ex":"","exa":""},{"id":"c952","n":952,"w":"climb","p":"كلايم","m":"يطلع / يتسلق","ex":"","exa":""},{"id":"c953","n":953,"w":"delete","p":"دِليت","m":"يمسح","ex":"","exa":""},{"id":"c954","n":954,"w":"fever","p":"فيڤَر","m":"سخونية","ex":"","exa":""},{"id":"c955","n":955,"w":"swim","p":"سويم","m":"يعوم","ex":"","exa":""},{"id":"c956","n":956,"w":"forty","p":"فُورتي","m":"أربعين","ex":"","exa":""},{"id":"c957","n":957,"w":"taxi","p":"تَكسي","m":"تاكسي","ex":"","exa":""},{"id":"c958","n":958,"w":"aunt","p":"أَنت","m":"عمة / خالة","ex":"my aunt","exa":"خالتي"},{"id":"c959","n":959,"w":"soup","p":"سوپ","m":"شوربة","ex":"","exa":""},{"id":"c960","n":960,"w":"wallet","p":"وُولَت","m":"محفظة","ex":"","exa":""},{"id":"c961","n":961,"w":"grandmother","p":"جرَندمَذَر","m":"جدة / ست الكل","ex":"my grandmother","exa":"تيتا"},{"id":"c962","n":962,"w":"fifteen","p":"فِفتين","m":"خمستاشر","ex":"","exa":""},{"id":"c963","n":963,"w":"homework","p":"هُوموَرك","m":"واجب","ex":"","exa":""},{"id":"c964","n":964,"w":"sandwich","p":"سَندوِتش","m":"ساندويتش","ex":"","exa":""},{"id":"c965","n":965,"w":"eleven","p":"إِلِڤَن","m":"حداشر","ex":"","exa":""},{"id":"c966","n":966,"w":"deadline","p":"دِدلاين","m":"ميعاد التسليم / ديدلاين","ex":"","exa":""},{"id":"c967","n":967,"w":"neighbor","p":"نَيْبَر","m":"جار","ex":"my neighbor","exa":"جاري"},{"id":"c968","n":968,"w":"potato","p":"پَتَيْتُو","m":"بطاطس","ex":"","exa":""},{"id":"c969","n":969,"w":"keyboard","p":"كيبُورد","m":"كيبورد","ex":"","exa":""},{"id":"c970","n":970,"w":"tooth","p":"توث","m":"سنة (ضرس)","ex":"my tooth","exa":"سنّي"},{"id":"c971","n":971,"w":"password","p":"پَسوَرد","m":"باسورد / كلمة سر","ex":"","exa":""},{"id":"c972","n":972,"w":"lamp","p":"لَمپ","m":"لمبة / أباجورة","ex":"","exa":""},{"id":"c973","n":973,"w":"passport","p":"پَسپُورت","m":"جواز سفر / باسبور","ex":"","exa":""},{"id":"c974","n":974,"w":"fork","p":"فُورك","m":"شوكة","ex":"","exa":""},{"id":"c975","n":975,"w":"borrow","p":"بارُو","m":"يستلف","ex":"","exa":""},{"id":"c976","n":976,"w":"upload","p":"أُپلُود","m":"يرفع (ملف)","ex":"","exa":""},{"id":"c977","n":977,"w":"colleague","p":"كاليج","m":"زميل","ex":"","exa":""},{"id":"c978","n":978,"w":"headache","p":"هِدَيْك","m":"صداع","ex":"","exa":""},{"id":"c979","n":979,"w":"pencil","p":"پِنسَل","m":"قلم رصاص","ex":"","exa":""},{"id":"c980","n":980,"w":"sixteen","p":"سِكستين","m":"ستاشر","ex":"","exa":""},{"id":"c981","n":981,"w":"vegetable","p":"ڤِجتَبَل","m":"خضار","ex":"","exa":""},{"id":"c982","n":982,"w":"sixty","p":"سِكستي","m":"ستين","ex":"","exa":""},{"id":"c983","n":983,"w":"lend","p":"لِند","m":"يسلّف (يدي حد فلوس)","ex":"","exa":""},{"id":"c984","n":984,"w":"receipt","p":"رِسيت","m":"إيصال / ريسيت","ex":"","exa":""},{"id":"c985","n":985,"w":"polite","p":"پَلايت","m":"مؤدب","ex":"","exa":""},{"id":"c986","n":986,"w":"thirteen","p":"ثَرتين","m":"تلاتاشر","ex":"","exa":""},{"id":"c987","n":987,"w":"spoon","p":"سپون","m":"معلقة","ex":"","exa":""},{"id":"c988","n":988,"w":"fourteen","p":"فُورتين","m":"أربعتاشر","ex":"","exa":""},{"id":"c989","n":989,"w":"seventeen","p":"سِڤَنتين","m":"سبعتاشر","ex":"","exa":""},{"id":"c990","n":990,"w":"tomato","p":"تَمَيْتُو","m":"طماطم","ex":"","exa":""},{"id":"c991","n":991,"w":"eighteen","p":"إيْتين","m":"تمنتاشر","ex":"","exa":""},{"id":"c992","n":992,"w":"supermarket","p":"سوپَرماركِت","m":"سوبر ماركت","ex":"","exa":""},{"id":"c993","n":993,"w":"seventy","p":"سِڤَنتي","m":"سبعين","ex":"","exa":""},{"id":"c994","n":994,"w":"eighty","p":"إيْتي","m":"تمانين","ex":"","exa":""},{"id":"c995","n":995,"w":"thirsty","p":"ثَرستي","m":"عطشان","ex":"I am thirsty.","exa":"أنا عطشان."},{"id":"c996","n":996,"w":"notebook","p":"نُوتبُك","m":"نوتبوك / كشكول","ex":"","exa":""},{"id":"c997","n":997,"w":"folder","p":"فُولدَر","m":"فولدر","ex":"","exa":""},{"id":"c998","n":998,"w":"ninety","p":"ناينتي","m":"تسعين","ex":"","exa":""},{"id":"c999","n":999,"w":"nineteen","p":"ناينتين","m":"تسعتاشر","ex":"","exa":""},{"id":"c1000","n":1000,"w":"login","p":"لُوجِن","m":"تسجيل دخول","ex":"","exa":""}],"work":[{"id":"w0","w":"data","m":"بيانات","ex":"We collect data every day.","exa":"بنجمع البيانات كل يوم.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w1","w":"dataset","m":"مجموعة بيانات (جدول كامل)","ex":"This dataset has 10,000 rows.","exa":"مجموعة البيانات دي فيها 10,000 صف.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w2","w":"database","m":"قاعدة بيانات","ex":"All the orders are in the database.","exa":"كل الأوردرات موجودة في قاعدة البيانات.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w3","w":"table","m":"جدول","ex":"Open the table and check the columns.","exa":"افتح الجدول وراجع الأعمدة.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w4","w":"row","m":"صف","ex":"Each row is one customer.","exa":"كل صف هو عميل واحد.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w5","w":"column","m":"عمود","ex":"The price column is empty.","exa":"عمود السعر فاضي.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w6","w":"field","m":"حقل","ex":"Fill in the name field.","exa":"اكتب الاسم في حقل السم.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w7","w":"record","m":"سجل (صف واحد كامل)","ex":"We keep one record for each order.","exa":"بنحتفظ بسجل واحد لكل أوردر.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w8","w":"value","m":"قيمة","ex":"This value is wrong.","exa":"القيمة دي غلط.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w9","w":"missing value","m":"قيمة ناقصة","ex":"The age column has missing values.","exa":"عمود السن فيه قيم ناقصة.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w10","w":"outlier","m":"قيمة شاذة (بعيدة عن الباقي)","ex":"This outlier makes the average too high.","exa":"القيمة الشاذة دي بتخلي المتوسط عالي أوي.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w11","w":"duplicate","m":"مكرر","ex":"Delete the duplicate rows.","exa":"امسح الصفوف المكررة.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w12","w":"clean the data","m":"ينضّف البيانات","ex":"I clean the data before the analysis.","exa":"أنا بنضّف البيانات قبل التحليل.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w13","w":"analysis","m":"تحليل","ex":"The analysis shows a clear trend.","exa":"التحليل بيوضّح اتجاه واضح.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w14","w":"trend","m":"اتجاه عام","ex":"Sales show an upward trend.","exa":"المبيعات بتظهر اتجاه طالع لفوق.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w15","w":"average","m":"المتوسط","ex":"The average price is 50 dollars.","exa":"متوسط السعر 50 دولار.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w16","w":"distribution","m":"توزيع","ex":"The distribution is not normal.","exa":"التوزيع مش طبيعي.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w17","w":"sample","m":"عينة (جزء من البيانات)","ex":"We tested a sample of 500 users.","exa":"جرّبنا عينة من 500 مستخدم.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w18","w":"report","m":"تقرير","ex":"I send a report every Monday.","exa":"بابعت تقرير كل يوم اتنين.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w19","w":"dashboard","m":"لوحة معلومات","ex":"The dashboard shows today's numbers.","exa":"لوحة المعلومات بتعرض أرقام النهارده.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w20","w":"chart","m":"رسم بياني","ex":"Add a chart to the report.","exa":"ضيف رسم بياني للتقرير.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w21","w":"insight","m":"فكرة مفيدة تستخلصها من البيانات","ex":"The data gives us useful insights.","exa":"البيانات بتدّينا أفكار مفيدة.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w22","w":"metric","m":"مقياس (رقم بنقيس بيه)","ex":"Revenue is our most important metric.","exa":"الإيرادات هي أهم مقياس عندنا.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w23","w":"KPI","m":"مؤشر أداء رئيسي","ex":"Our KPI for this month is 95%.","exa":"مؤشر الأداء بتاعنا الشهر ده 95%.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w24","w":"forecast","m":"توقّع للمستقبل","ex":"The forecast says sales will grow.","exa":"التوقّع بيقول إن المبيعات هتزيد.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w25","w":"accuracy","m":"دقة","ex":"The model has 90% accuracy.","exa":"دقة الموديل 90%.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w26","w":"summary","m":"ملخص","ex":"Write a short summary of the results.","exa":"اكتب ملخص قصير للنتايج.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w27","w":"source","m":"المصدر","ex":"Always check the data source.","exa":"اتأكد دايمًا من مصدر البيانات.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w28","w":"filter","m":"فلتر / تصفية","ex":"Filter the table by date.","exa":"صفّي الجدول حسب التاريخ.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w29","w":"sort","m":"يرتّب","ex":"Sort the list from high to low.","exa":"رتّب القائمة من الأعلى للأقل.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w30","w":"query","m":"استعلام (طلب بيانات من الداتابيز)","ex":"This query returns all users.","exa":"الاستعلام ده بيرجّع كل المستخدمين.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w31","w":"percentage","m":"نسبة مئوية","ex":"Only 20 percent of users clicked.","exa":"20% بس من المستخدمين ضغطوا عليه.","sec":"البيانات والتحليل","secEn":"Data & Analysis","ph":false},{"id":"w32","w":"model","m":"نموذج","ex":"We trained a new model.","exa":"دربنا نموذج جديد.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w33","w":"train","m":"يدرّب","ex":"We train the model on old data.","exa":"بندرّب الموديل على بيانات قديمة.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w34","w":"training data","m":"بيانات التدريب","ex":"The training data must be clean.","exa":"لازم بيانات التدريب تكون نضيفة.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w35","w":"test","m":"يختبر","ex":"We test the model on new data.","exa":"بنختبر الموديل على بيانات جديدة.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w36","w":"prediction","m":"تنبؤ","ex":"The prediction was correct.","exa":"التنبؤ كان صح.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w37","w":"feature","m":"خاصية / متغير داخل في الحساب","ex":"Age is an important feature.","exa":"السن خاصية مهمة.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w38","w":"target","m":"الهدف اللي عايزين نتوقعه","ex":"The target is the final price.","exa":"الهدف هو السعر النهائي.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w39","w":"label","m":"التصنيف الصحيح للبيانات","ex":"Each image has a label.","exa":"كل صورة ليها تصنيف.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w40","w":"algorithm","m":"خوارزمية (طريقة حساب)","ex":"This algorithm is faster.","exa":"الخوارزمية دي أسرع.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w41","w":"machine learning","m":"تعلّم الآلة","ex":"Machine learning finds patterns in data.","exa":"تعلّم الآلة بيلاقي أنماط في البيانات.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w42","w":"deep learning","m":"التعلّم العميق","ex":"Deep learning needs a lot of data.","exa":"التعلّم العميق محتاج بيانات كتير.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w43","w":"neural network","m":"شبكة عصبية","ex":"A neural network has many layers.","exa":"الشبكة العصبية فيها طبقات كتير.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w44","w":"classification","m":"تصنيف (يختار فئة)","ex":"Classification decides: spam or not spam.","exa":"التصنيف بيقرر: سبام ولا مش سبام.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w45","w":"regression","m":"انحدار (يتوقع رقم)","ex":"Regression predicts a number, like the price.","exa":"الانحدار بيتوقع رقم، زي السعر.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w46","w":"underfitting","m":"النموذج ضعيف ومبسّط زيادة","ex":"Underfitting means the model is too simple.","exa":"الـ Underfitting معناه إن الموديل بسيط زيادة عن اللزوم.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w47","w":"hyperparameter","m":"إعداد بتظبطه انت قبل التدريب","ex":"We changed one hyperparameter.","exa":"غيّرنا إعداد واحد (hyperparameter).","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w48","w":"cross-validation","m":"تحقق متقاطع (تقييم أعدل)","ex":"Cross-validation gives a fair score.","exa":"التحقق المتقاطع بيدّي نتيجة عادلة.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w49","w":"LLM","m":"نموذج لغوي كبير زي ChatGPT","ex":"An LLM can write and translate text.","exa":"الـ LLM يقدر يكتب ويترجم نصوص.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w50","w":"prompt","m":"الطلب أو السؤال اللي بتكتبه للموديل","ex":"Write a clear prompt.","exa":"اكتب برومبت واضح.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w51","w":"token","m":"أصغر وحدة نص الموديل بيقراها","ex":"The text is 500 tokens long.","exa":"النص طوله 500 توكن.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w52","w":"embedding","m":"تحويل النص لأرقام بتشيل المعنى","ex":"Embeddings help us find similar texts.","exa":"الـ Embeddings بتساعدنا نلاقي نصوص متشابهة.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w53","w":"fine-tuning","m":"تظبيط موديل جاهز على بياناتك","ex":"Fine-tuning makes the model better for our work.","exa":"الـ Fine-tuning بيخلي الموديل أحسن لشغلنا.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w54","w":"RAG","m":"الموديل يدور في ملفاتك الأول ثم يجاوب","ex":"RAG answers from our own documents.","exa":"الـ RAG بيجاوب من مستنداتنا احنا.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w55","w":"hallucination","m":"معلومة غلط الموديل بيألفها","ex":"Check the answer, it may be a hallucination.","exa":"راجع الإجابة، ممكن تكون هلوسة.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w56","w":"inference","m":"تشغيل الموديل للحصول على إجابة","ex":"Inference takes two seconds.","exa":"الـ Inference بياخد ثانيتين.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w57","w":"context window","m":"حجم النص اللي الموديل شايفه مرة واحدة","ex":"The file is bigger than the context window.","exa":"الملف أكبر من الـ context window.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w58","w":"API","m":"واجهة برمجية (طريقة تكلم بيها نظام)","ex":"We call the model through an API.","exa":"بنكلّم الموديل من خلال API.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w59","w":"agent","m":"وكيل ذكي ينفّذ خطوات لوحده","ex":"The agent books the ticket for you.","exa":"الوكيل بيحجزلك التذكرة.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w60","w":"automation","m":"أتمتة (تشغيل الشغل لوحده)","ex":"Automation saves me two hours a day.","exa":"الأتمتة بتوفّر عليا ساعتين في اليوم.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w61","w":"annotation","m":"تعليم البيانات (تسمية صح)","ex":"Annotation is slow but important.","exa":"الـ Annotation بطيء بس مهم.","sec":"الذكاء الاصطناعي وتعلّم الآلة","secEn":"Ai & Machine Learning","ph":false},{"id":"w62","w":"deployment","m":"نشر الموديل علشان يشتغل","ex":"Deployment is next week.","exa":"النشر الأسبوع الجاي.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w63","w":"code","m":"كود برمجي","ex":"The code works fine.","exa":"الكود شغال كويس.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w64","w":"script","m":"سكربت (كود صغير بيشتغل لوحده)","ex":"I wrote a small script to clean the files.","exa":"كتبت سكربت صغير ينضّف الملفات.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w65","w":"function","m":"دالة","ex":"This function returns a number.","exa":"الدالة دي بترجّع رقم.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w66","w":"bug","m":"خطأ في الكود","ex":"There is a bug in the code.","exa":"فيه خطأ في الكود.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w67","w":"debug","m":"يصلّح الأخطاء","ex":"I need one hour to debug this.","exa":"محتاج ساعة علشان أصلّح الخطأ ده.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w68","w":"library","m":"مكتبة برمجية جاهزة","ex":"Pandas is a Python library.","exa":"Pandas مكتبة بايثون.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w69","w":"Python","m":"لغة بايثون","ex":"I use Python every day.","exa":"باستخدم بايثون كل يوم.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w70","w":"SQL","m":"لغة التعامل مع قواعد البيانات","ex":"Write an SQL query to get the sales.","exa":"اكتب استعلام SQL يجيب المبيعات.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w71","w":"server","m":"سيرفر / خادم","ex":"The model runs on a server.","exa":"الموديل شغال على سيرفر.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w72","w":"cloud","m":"الحوسبة السحابية","ex":"All our data is in the cloud.","exa":"كل بياناتنا على الكلاود.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w73","w":"pipeline","m":"خط معالجة بيمشي خطوة خطوة","ex":"The pipeline runs every night.","exa":"الـ Pipeline بتشتغل كل ليلة.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w74","w":"ETL","m":"سحب البيانات وتحويلها وتحميلها","ex":"The ETL job failed last night.","exa":"شغل الـ ETL فشل إمبارح بالليل.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w75","w":"version","m":"إصدار","ex":"Use the latest version.","exa":"استخدم آخر إصدار.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w76","w":"backup","m":"نسخة احتياطية","ex":"Make a backup before you change it.","exa":"اعمل نسخة احتياطية قبل ما تغيّر.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w77","w":"access","m":"صلاحية دخول","ex":"I don't have access to that folder.","exa":"معنديش صلاحية دخول للمجلد ده.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w78","w":"permission","m":"تصريح","ex":"Ask IT for permission.","exa":"اطلب تصريح من الـIT.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w79","w":"file","m":"ملف","ex":"Send me the file.","exa":"ابعتلي الملف.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w80","w":"folder","m":"مجلد","ex":"Save it in the shared folder.","exa":"احفظه في المجلد المشترك.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w81","w":"spreadsheet","m":"شيت إكسل","ex":"Update the spreadsheet with today's numbers.","exa":"حدّث الشيت بأرقام النهارده.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w82","w":"formula","m":"معادلة","ex":"This formula gives the total.","exa":"المعادلة دي بتدّي الإجمالي.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w83","w":"integrate","m":"يربط نظامين مع بعض","ex":"We integrate the agent with the LMS.","exa":"بنربط الوكيل مع الـLMS.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w84","w":"tool","m":"أداة","ex":"This tool saves me time.","exa":"الأداة دي بتوفّر عليا وقت.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w85","w":"documentation","m":"شرح ومراجع للكود","ex":"Read the documentation first.","exa":"اقرا التوثيق الأول.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w86","w":"code review","m":"مراجعة الكود قبل الدمج","ex":"We do a code review before merging.","exa":"بنعمل مراجعة للكود قبل الدمج.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w87","w":"merge","m":"يدمج التعديلات في الكود","ex":"I will merge the branch today.","exa":"هدمج الفرع النهارده.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w88","w":"repository","m":"مكان الكود المحفوظ","ex":"The code is in the repository.","exa":"الكود موجود في الـrepository.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w89","w":"notebook","m":"ملف تجارب بايثون","ex":"I run the analysis in a notebook.","exa":"باشغّل التحليل في نوتبوك.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w90","w":"package","m":"حزمة برمجية جاهزة","ex":"Install the package first.","exa":"نزّل الحزمة الأول.","sec":"الأدوات وهندسة البيانات","secEn":"Tools & Data Engineering","ph":false},{"id":"w91","w":"download","m":"ينزّل ملف","ex":"Download the file and open it.","exa":"نزّل الملف وافتحه.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w92","w":"meeting","m":"اجتماع","ex":"I have a meeting at 10.","exa":"عندي اجتماع الساعة 10.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w93","w":"agenda","m":"جدول أعمال الاجتماع","ex":"The agenda has three items.","exa":"جدول الأعمال فيه تلات نقط.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w94","w":"minutes","m":"محضر الاجتماع","ex":"Can you take the minutes?","exa":"ينفع تكتب محضر الاجتماع؟","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w95","w":"action item","m":"مهمة مطلوبة بعد الاجتماع","ex":"My action item is to send the report.","exa":"المهمة المطلوبة مني إني أبعت التقرير.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w96","w":"deadline","m":"الموعد النهائي","ex":"The deadline is Sunday.","exa":"الموعد النهائي يوم الأحد.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w97","w":"deliverable","m":"اللي المفروض تسلّمه","ex":"The first deliverable is a dashboard.","exa":"أول تسليم هو لوحة معلومات.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w98","w":"scope","m":"نطاق العمل","ex":"That change is out of scope.","exa":"التغيير ده برّه نطاق الشغل.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w99","w":"requirement","m":"متطلب","ex":"The client sent new requirements.","exa":"العميل بعت متطلبات جديدة.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w100","w":"stakeholder","m":"صاحب مصلحة في المشروع","ex":"I will update the stakeholders.","exa":"هحدّث أصحاب المصلحة.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w101","w":"client","m":"العميل","ex":"The client liked the demo.","exa":"العميل حب العرض التجريبي.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w102","w":"feedback","m":"ملاحظات ورأي","ex":"Thanks for the feedback.","exa":"شكرًا على الملاحظات.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w103","w":"update","m":"تحديث / مستجدات","ex":"Here is a quick update.","exa":"ده تحديث سريع.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w104","w":"escalate","m":"تصعّد المشكلة لحد أعلى","ex":"If it is blocked, escalate it.","exa":"لو متوقفة، صعّدها.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w105","w":"align","m":"تتفقوا وتتزامنوا","ex":"Let's align before Friday.","exa":"خلينا نتفق قبل الجمعة.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w106","w":"sync","m":"اجتماع سريع للمزامنة","ex":"We have a quick sync at 9.","exa":"عندنا اجتماع سريع الساعة 9.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w107","w":"follow up","m":"يتابع","ex":"I will follow up tomorrow.","exa":"هتابع بكرة.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w108","w":"timeline","m":"الجدول الزمني","ex":"The timeline is too tight.","exa":"الجدول الزمني ضيّق أوي.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w109","w":"milestone","m":"مرحلة إنجاز","ex":"We finished the first milestone.","exa":"خلّصنا أول مرحلة.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w110","w":"kickoff","m":"بداية المشروع","ex":"The kickoff meeting is Monday.","exa":"اجتماع بداية المشروع يوم الاتنين.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w111","w":"budget","m":"ميزانية","ex":"The budget is limited.","exa":"الميزانية محدودة.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w112","w":"revenue","m":"إيرادات","ex":"Revenue grew 20% this quarter.","exa":"الإيرادات زادت 20% الربع ده.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w113","w":"cost","m":"تكلفة","ex":"The cost is too high.","exa":"التكلفة عالية أوي.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w114","w":"profit","m":"ربح","ex":"We need to increase profit.","exa":"لازم نزوّد الربح.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w115","w":"ROI","m":"العائد على الاستثمار","ex":"The ROI is not clear yet.","exa":"العائد على الاستثمار لسه مش واضح.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w116","w":"target","m":"الهدف الرقمي","ex":"Our sales target is 100k.","exa":"هدف مبيعاتنا 100 ألف.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w117","w":"quarter","m":"ربع سنة","ex":"Q4 ends in December.","exa":"الربع الرابع بيخلص في ديسمبر.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w118","w":"decision","m":"قرار","ex":"We need a decision today.","exa":"محتاجين قرار النهارده.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w119","w":"approve","m":"يوافق","ex":"Please approve the plan.","exa":"وافق على الخطة لو سمحت.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w120","w":"estimate","m":"تقدير","ex":"Give me a rough estimate.","exa":"اديني تقدير تقريبي.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w121","w":"issue","m":"مشكلة","ex":"We have an issue with the server.","exa":"عندنا مشكلة في السيرفر.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w122","w":"risk","m":"خطر / مخاطرة","ex":"What is the risk here?","exa":"إيه الخطر هنا؟","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w123","w":"solution","m":"حل","ex":"I found a simple solution.","exa":"لقيت حل بسيط.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w124","w":"propose","m":"يقترح","ex":"I propose a new plan.","exa":"بقترح خطة جديدة.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w125","w":"agreement","m":"اتفاق","ex":"We reached an agreement.","exa":"وصلنا لاتفاق.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w126","w":"contract","m":"عقد","ex":"The contract is signed.","exa":"العقد اتوقّع.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w127","w":"invoice","m":"فاتورة","ex":"Send the invoice to finance.","exa":"ابعت الفاتورة للحسابات.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w128","w":"salary","m":"راتب","ex":"The salary is paid monthly.","exa":"الراتب بيتدفع شهريًا.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w129","w":"remote work","m":"عمل عن بعد","ex":"Remote work saves me time.","exa":"الشغل عن بُعد بيوفّر عليا وقت.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w130","w":"onboarding","m":"تهيئة الموظف الجديد","ex":"Onboarding takes one week.","exa":"تهيئة الموظف بتاخد أسبوع.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w131","w":"responsibility","m":"مسؤولية","ex":"Data quality is my responsibility.","exa":"جودة البيانات مسؤوليتي.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w132","w":"task","m":"مهمة","ex":"This task is almost done.","exa":"المهمة دي قربت تخلص.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w133","w":"schedule","m":"جدول مواعيد","ex":"The schedule changed.","exa":"الجدول اتغيّر.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w134","w":"standup","m":"اجتماع سريع للفريق أول اليوم","ex":"We have a standup at 9 every morning.","exa":"عندنا ستاند أب الساعة 9 كل صباح.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w135","w":"one-on-one","m":"اجتماع ثنائي مع المدير","ex":"I have a one-on-one with my manager today.","exa":"عندي اجتماع فردي مع مديري النهارده.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w136","w":"EOD","m":"قبل نهاية اليوم","ex":"I will finish it by EOD.","exa":"هخلّصه قبل نهاية اليوم.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w137","w":"loop in","m":"يضيف حد في المحادثة","ex":"Please loop in the client.","exa":"ضيف العميل في المحادثة لو سمحت.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w138","w":"bandwidth","m":"وقت وطاقة متاحة للشغل","ex":"I don't have the bandwidth this week.","exa":"معنديش وقت ولا طاقة الأسبوع ده.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w139","w":"takeaway","m":"أهم نقطة تخرج بيها","ex":"The main takeaway is clear.","exa":"أهم نقطة واضحة.","sec":"البيزنس والشغل","secEn":"Business & Work","ph":false},{"id":"w140","w":"Can you repeat that, please?","m":"ممكن تعيد الكلام تاني؟","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w141","w":"Sorry, I didn't catch that.","m":"معلش، مفهمتش (ملاحقتش أسمع).","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w142","w":"Let me make sure I understand: you mean ... ?","m":"خليني أتأكد إني فاهم: قصدك إن ... ؟","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w143","w":"Can we move the meeting to Sunday?","m":"ينفع نأجل الاجتماع للحد؟","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w144","w":"I'll send you an update by end of day.","m":"هبعتلك تحديث قبل نهاية اليوم.","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w145","w":"Just to confirm, the meeting is at 4 PM, right?","m":"للتأكيد بس، الاجتماع الساعة 4 العصر، صح؟","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w146","w":"It will take about two hours.","m":"هياخد حوالي ساعتين.","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w147","w":"I'm working on it. I'll share an update tomorrow.","m":"شغال عليه، وهبعتلك تحديث بكرة.","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w148","w":"The task is done. Please review it.","m":"المهمة خلصت، من فضلك راجعها.","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w149","w":"I have a question about the requirements.","m":"عندي سؤال بخصوص المتطلبات.","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w150","w":"Could you explain this part in more detail?","m":"ينفع تشرح الجزء ده بتفصيل أكتر؟","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w151","w":"I'm not sure yet. Let me check and get back to you.","m":"مش متأكد لسه، خليني أشوف وأرد عليك.","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w152","w":"Thanks for your feedback, I'll fix it today.","m":"شكرًا على ملاحظاتك، هصلحها النهاردة.","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w153","w":"Can you send me the file, please?","m":"ممكن تبعتلي الملف من فضلك؟","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w154","w":"Could we have a quick call?","m":"ينفع نعمل مكالمة سريعة؟","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w155","w":"I'll send you the file after the meeting.","m":"هبعتلك الملف بعد الاجتماع.","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w156","w":"Can you help me with this task?","m":"ممكن تساعدني في المهمة دي؟","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w157","w":"I'm still waiting for the data.","m":"لسه مستني الداتا.","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w158","w":"The numbers are not final yet.","m":"الأرقام لسه مش نهائية.","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w159","w":"Sorry for the late reply.","m":"آسف على التأخير في الرد.","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w160","w":"Can we schedule a meeting next week?","m":"ينفع نحدد اجتماع الأسبوع الجاي؟","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true},{"id":"w161","w":"I didn't understand the last part.","m":"مفهمتش الجزء الأخير.","ex":"","exa":"","sec":"جمل جاهزة للشغل","secEn":"Ready-To-Use Phrases","ph":true}]};
 // ===================== أساسيات =====================
-const SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+const SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
 const ICONS = {
-  today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>',
-  words: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
-  grammar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>',
-  test: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
-  me: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>',
+  today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>',
+  words: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+  grammar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>',
+  test: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  me: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>',
 };
+// أيقونات lucide بخط واحد
+const ic = d => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const UI = {
+  check: ic('<path d="M20 6 9 17l-5-5"/>'),
+  x: ic('<path d="M18 6 6 18M6 6l12 12"/>'),
+  flame: ic('<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'),
+  cloud: ic('<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>'),
+  cloudOff: ic('<path d="m2 2 20 20"/><path d="M5.78 5.78A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.31-.2"/><path d="M21.53 16.42A4.5 4.5 0 0 0 17.5 10h-1.79A7 7 0 0 0 10.5 5.2"/>'),
+  arrow: ic('<path d="M19 12H5M12 19l-7-7 7-7"/>'),
+  sun: ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'),
+  moon: ic('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
+};
+// ---- نافذة حوار (بدل confirm و prompt بتوع المتصفح) ----
+// onOk بترجع رسالة غلط (نص) عشان النافذة تفضل مفتوحة، أو أي حاجة تانية عشان تتقفل
+function dialog({ title, text = '', fields = [], ok = 'تمام', cancel = 'إلغاء', danger = false, onOk }) {
+  return new Promise(resolve => {
+    const el = document.createElement('div'); el.className = 'modal';
+    el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+      <h2 id="dlg-t">${title}</h2>${text ? `<p class="small muted">${text}</p>` : ''}
+      ${fields.map((f, i) => `<label class="fld"><span>${f.label}</span><input id="dlg-f${i}" type="${f.type || 'text'}" ${f.ltr ? 'dir="ltr"' : ''} autocomplete="${f.ac || 'off'}"></label>`).join('')}
+      <div class="small msg err" id="dlg-err" role="alert"></div>
+      <div class="row acts">${cancel ? `<button class="btn plain" data-x>${cancel}</button>` : ''}<button class="btn ${danger ? 'bad' : ''}" data-ok>${ok}</button></div></div>`;
+    document.body.appendChild(el);
+    const key = e => { if (e.key === 'Escape' && cancel) close(false); };
+    const close = v => { el.remove(); document.removeEventListener('keydown', key); resolve(v); };
+    document.addEventListener('keydown', key);
+    el.addEventListener('click', e => { if (e.target === el && cancel) close(false); });
+    el.querySelector('[data-x]')?.addEventListener('click', () => close(false));
+    const okBtn = el.querySelector('[data-ok]');
+    const run = async () => {
+      if (okBtn.disabled) return;
+      const vals = fields.map((f, i) => el.querySelector('#dlg-f' + i).value);
+      let r;
+      if (onOk) { okBtn.disabled = true; try { r = await onOk(vals); } catch (e) { r = 'مفيش اتصال بالنت'; } okBtn.disabled = false; }
+      if (typeof r === 'string') { el.querySelector('#dlg-err').textContent = r; return; }
+      close(vals.length ? vals : true);
+    };
+    okBtn.addEventListener('click', run);
+    el.querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') run(); }));
+    setTimeout(() => (el.querySelector('input') || okBtn).focus(), 50);
+  });
+}
+// ---- الوضع الفاتح والغامق ----
+const THEME_KEY = 'english-plan-theme';
+const curTheme = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+function themeBtn() {
+  const b = document.getElementById('themebtn'); if (!b) return;
+  const d = curTheme() === 'dark', t = d ? 'الوضع الفاتح' : 'الوضع الغامق';
+  b.innerHTML = d ? UI.sun : UI.moon; b.title = t; b.setAttribute('aria-label', t);
+  document.querySelectorAll('meta[name=theme-color]').forEach(m => m.content = d ? '#161513' : '#f7f4ee');
+}
+function toggleTheme() {
+  const t = curTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t; try { localStorage.setItem(THEME_KEY, t); } catch (e) { }
+  themeBtn();
+}
+// مؤشر الحفظ: 5 شرط، بتتملى حسب صندوق المراجعة
+function memTicks(id) {
+  const w = S.words[id]; const n = w ? Math.min(w.b, MASTER_BOX) : 0;
+  const label = ['لسه متعلمتهاش', 'بتتعلم', 'بتتعلم', 'كويس', 'كويس', 'محفوظة'][n];
+  return `<span class="mem" title="مؤشر الحفظ: ${label}" aria-label="مؤشر الحفظ ${n} من 5">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= n ? 'f' : ''}"></i>`).join('')}</span>`;
+}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -357,11 +544,11 @@ let R = null;
 function openRunner(title) {
   closeRunner();
   const el = document.createElement('div'); el.className = 'runner'; el.id = 'runner';
-  el.innerHTML = `<div class="bar"><button class="x" aria-label="خروج" onclick="confirmClose()">×</button><div class="progress"><i id="rprog" style="width:0"></i></div><span class="small muted" id="rcount"></span></div><div class="body" id="rbody"></div>`;
+  el.innerHTML = `<div class="bar"><button class="x" aria-label="خروج" onclick="confirmClose()">${UI.x}</button><div class="progress"><i id="rprog" style="width:0"></i></div><span class="small muted" id="rcount"></span></div><div class="body" id="rbody"></div>`;
   document.body.appendChild(el); document.body.style.overflow = 'hidden';
 }
-function confirmClose() {
-  if (R && R.dirty && !R.finished && !confirm('عايز تخرج؟ اللي جاوبته اتسجل، بس الجولة مش هتتحسب خلصت.')) return;
+async function confirmClose() {
+  if (R && R.dirty && !R.finished && !(await dialog({ title: 'تخرج من الجولة؟', text: 'اللي جاوبته اتسجل، بس الجولة مش هتتحسب إنها خلصت.', ok: 'اخرج', cancel: 'كمّل' }))) return;
   closeRunner(); render();
 }
 function closeRunner() { const r = $('#runner'); if (r) r.remove(); document.body.style.overflow = ''; if (window.speechSynthesis) speechSynthesis.cancel(); R = null; }
@@ -376,17 +563,17 @@ function startLearn(ids, onDone) {
 function showCard() {
   const { ids, i } = R; const w = ALL.get(ids[i]); setProg(i, ids.length);
   $('#rbody').innerHTML = `
-  <div class="card flash">
-    <div class="small muted">${w.src === 'common' ? `كلمة رقم ${w.n} من الـ1000` : esc(w.sec)}</div>
+  <div class="flash">
+    <div class="meta-top"><span>${w.src === 'common' ? `كلمة ${w.n} من 1000` : esc(w.sec)}</span>${memTicks(w.id)}</div>
     <div class="word">${esc(w.w)}</div>
     ${w.p ? `<div class="pron">${esc(w.p)}</div>` : ''}
-    <div class="row" style="justify-content:center;margin-top:10px">${sayBtn(w.w, 'big')}<button class="say" data-say="${esc(w.w)}" data-slow="1" title="بطيء" style="font-size:12px;width:auto;border-radius:999px;padding:0 12px">بطيء</button></div>
+    <div class="row" style="justify-content:center;margin-top:12px">${sayBtn(w.w, 'big')}<button class="say slow" data-say="${esc(w.w)}" data-slow="1">بطيء</button></div>
     <div id="reveal" class="${R.shown ? '' : 'hidden'}">
       <div class="mean">${esc(w.m)}</div>
       ${w.ex ? `<div class="exbox"><div class="row" style="justify-content:center"><span class="e">${esc(w.ex)}</span>${sayBtn(w.ex, 'mini')}</div><div class="muted">${esc(w.exa)}</div></div>` : ''}
     </div>
   </div>
-  <p class="small muted" style="text-align:center">${R.shown ? 'اقرا الكلمة والجملة بصوت عالي مرتين، وبعدين كمّل.' : 'حاول تفتكر المعنى الأول، وبعدين اكشفه.'}</p>
+  <p class="hint">${R.shown ? 'اقرا الكلمة والجملة بصوت عالي مرتين، وبعدين كمّل' : 'حاول تفتكر المعنى الأول، وبعدين اكشفه'}</p>
   <div class="row">
     ${i > 0 ? '<button class="btn plain" onclick="R.i--;R.shown=true;showCard()">السابق</button>' : ''}
     ${R.shown ? `<button class="btn grow" onclick="nextCard()">${i === ids.length - 1 ? 'خلصت، يلا الاختبار' : 'التالي'}</button>`
@@ -415,7 +602,7 @@ function showQ() {
     const w = q.word;
     if (q.type === 'en2ar') head = `<div class="q-big en">${esc(w.w)}</div><div class="row" style="justify-content:center">${sayBtn(w.w)}</div>`;
     else if (q.type === 'ar2en') head = `<div class="q-big">${esc(w.m)}</div>`;
-    else if (q.type === 'listen') head = `<div class="row" style="justify-content:center;margin:10px 0">${sayBtn(w.w, 'big')}<button class="say" data-say="${esc(w.w)}" data-slow="1" style="font-size:12px;width:auto;border-radius:999px;padding:0 12px">بطيء</button></div>`;
+    else if (q.type === 'listen') head = `<div class="row" style="justify-content:center;margin:8px 0">${sayBtn(w.w, 'big')}<button class="say slow" data-say="${esc(w.w)}" data-slow="1">بطيء</button></div>`;
     else if (q.type === 'cloze') head = `<div class="q-sent">${esc(q.sent)}</div><div class="q-hint">${esc(w.exa)}</div>`;
     else if (q.type === 'spell') head = `<div class="q-big">${esc(w.m)}</div><div class="row" style="justify-content:center">${sayBtn(w.w)}</div><div class="q-hint">اسمع لو محتاج مساعدة</div>`;
     head = `<div class="q-kind">${QTYPES[q.type]}</div>` + head;
@@ -465,7 +652,7 @@ function finishAnswer(ok) {
     say(w.w);
   }
   markActive(); save();
-  $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? 'صح! 👏' : 'غلط'}</b><div>${info}</div></div>
+  $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}"><span class="tag">${ok ? UI.check + 'صح' : UI.x + 'غلط'}</span><div>${info}</div></div>
     <button class="btn big" style="margin-top:12px" id="nextb" onclick="nextQ()">${R.i === R.qs.length - 1 ? 'النتيجة' : 'التالي'}</button>`;
   const nb = $('#nextb'); if (nb && !$('#tin')) nb.focus();
 }
@@ -476,7 +663,7 @@ function showResult() {
   S.history.unshift({ date: today(), title: R.title, score: R.right, total: n });
   S.history = S.history.slice(0, 60); save();
   setProg(n - 1, n); $('#rprog').style.width = '100%';
-  const msg = pct >= 90 ? 'ممتاز! كمّل كده 🔥' : pct >= 70 ? 'كويس جداً، راجع الغلطات تحت.' : pct >= 50 ? 'مش وحش، الغلطات دي هترجعلك في المراجعة.' : 'ولا يهمك، المراجعة بتثبّت. جرب تاني بكرة.';
+  const msg = pct >= 90 ? 'ممتاز، كمّل كده' : pct >= 70 ? 'كويس جداً، راجع الغلطات تحت' : pct >= 50 ? 'مش وحش، الغلطات دي هترجعلك في المراجعة' : 'ولا يهمك، المراجعة بتثبّت. جرب تاني بكرة.';
   const mist = R.wrongs.map(q => q.type === 'gram'
     ? `<div class="witem"><div class="main"><span class="en">${esc(q.q.replace('___', q.o[q.a]))}</span><span class="m small muted">${esc(q.why || '')}</span></div></div>`
     : `<div class="witem"><div class="main"><span class="en">${esc(q.word.w)}</span><span class="m">${esc(q.word.m)}</span></div>${sayBtn(q.word.w, 'mini')}</div>`).join('');
@@ -497,9 +684,14 @@ function retryWrong() {
 let TAB = 'today';
 let LIB = { src: 'common', sec: 0, q: '' };
 function render() {
+  const gate = typeof gateView === 'function' ? gateView() : '';
+  document.body.classList.toggle('locked', !!gate);
+  themeBtn();
+  if (gate) { $('#view').innerHTML = gate; return; }
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === TAB));
   const plan = ensurePlan();
-  $('#streak').textContent = `🔥 ${streak()} يوم`;
+  const st = streak();
+  $('#streak').innerHTML = st ? `${UI.flame}<span>${st} ${st === 1 ? 'يوم' : st <= 10 ? 'أيام' : 'يوم'} ورا بعض</span>` : '';
   $('#daylbl').textContent = `اليوم رقم ${dayNumber()}`;
   const v = $('#view');
   v.innerHTML = { today: viewToday, words: viewWords, grammar: viewGrammar, test: viewTest, me: viewMe }[TAB](plan);
@@ -516,38 +708,41 @@ function viewToday(p) {
   const steps = [];
   steps.push({
     done: due.length === 0, t: 'مراجعة القديم',
-    d: due.length ? `${due.length} كلمة عليها الدور تتراجع النهاردة${due.length > 30 ? ' (هتتقسم على جولات من 30)' : ''}` : (p.reviewDone ? 'خلصت مراجعة النهاردة 👏' : 'مفيش مراجعة النهاردة'),
-    btn: due.length ? `<button class="btn" onclick="doReview()">${p.reviewDone ? 'كمّل' : 'ابدأ'} (${Math.min(due.length, 30)})</button>` : '',
+    d: due.length ? `${due.length} كلمة عليها الدور تتراجع النهاردة${due.length > 30 ? ' (هتتقسم على جولات من 30)' : ''}` : (p.reviewDone ? 'خلصت مراجعة النهاردة' : 'مفيش مراجعة النهاردة'),
+    btn: due.length ? `<button class="btn %B%" onclick="doReview()">${p.reviewDone ? 'كمّل' : 'ابدأ'} (${Math.min(due.length, 30)})</button>` : '',
   });
   steps.push({
     done: p.learnDone, t: 'كلمات جديدة',
-    d: newWords.length ? `${nc.length} من الـ1000 كلمة${nw.length ? ` + ${nw.length} من مصطلحات الشغل` : ''}${p.reduced ? ' · قللنا الجديد النهاردة عشان المراجعة كتير' : ''}` : (p.reduced ? 'النهاردة مراجعة بس، المراجعة متراكمة' : 'خلصت كل الكلمات! 🎉'),
-    btn: newWords.length ? `<button class="btn ${p.learnDone ? 'ghost' : ''}" onclick="doLearn()">${p.learnDone ? 'ذاكرهم تاني' : 'ابدأ'}</button>` : '',
+    d: newWords.length ? `${nc.length} من الـ1000 كلمة${nw.length ? ` + ${nw.length} من مصطلحات الشغل` : ''}${p.reduced ? ' · قللنا الجديد النهاردة عشان المراجعة كتير' : ''}` : (p.reduced ? 'النهاردة مراجعة بس، المراجعة متراكمة' : 'خلصت كل الكلمات'),
+    btn: newWords.length ? `<button class="btn %B%" onclick="doLearn()">${p.learnDone ? 'ذاكرهم تاني' : 'ابدأ'}</button>` : '',
   });
   if (p.gram) steps.push({
     done: p.gramDone, t: g ? `جرامر: ${g.title}` : 'تمرين جرامر',
     d: g ? 'درس جديد: اقرا الشرح وحل التمرين' : 'أسئلة سريعة على الدروس اللي خلصتها',
-    btn: `<button class="btn ${p.gramDone ? 'ghost' : ''}" onclick="doGram()">${g ? 'افتح الدرس' : 'ابدأ'}</button>`,
+    btn: `<button class="btn %B%" onclick="doGram()">${g ? 'افتح الدرس' : 'ابدأ'}</button>`,
   });
   steps.push({
     done: p.quizDone, t: 'اختبار اليوم',
     d: 'على كلمات النهاردة + كلمات قديمة عشوائي',
-    btn: `<button class="btn ${p.quizDone ? 'ghost' : ''}" ${p.learnDone || !newWords.length ? '' : 'disabled title="خلص الكلمات الجديدة الأول"'} onclick="doDailyQuiz()">${p.quizDone ? 'تاني' : 'ابدأ'}</button>`,
+    btn: `<button class="btn %B%" ${p.learnDone || !newWords.length ? '' : 'disabled title="خلص الكلمات الجديدة الأول"'} onclick="doDailyQuiz()">${p.quizDone ? 'تاني' : 'ابدأ'}</button>`,
   });
   const doneCount = steps.filter(s => s.done).length;
   const totalLearned = learnedIds().length;
+  // الخطوة الجاية بس ليها الزرار الأساسي
+  const nextI = steps.findIndex(s => !s.done && s.btn && !/disabled/.test(s.btn));
+  steps.forEach((s, i) => { s.next = i === nextI; s.btn = s.btn.replace('%B%', s.next ? '' : 'ghost'); });
   return `
   <div class="card">
-    <div class="row between"><h2>خطة النهاردة</h2><span class="small muted">${doneCount} من ${steps.length}</span></div>
-    <div class="progress" style="margin:8px 0 4px"><i style="width:${100 * doneCount / steps.length}%"></i></div>
-    <div class="small muted">${doneCount === steps.length ? 'خلصت يومك! ✅ استنى بكرة للكلمات الجديدة، أو اعمل اختبار من صفحة «اختبارات».' : 'امشي بالترتيب: المراجعة الأول عشان القديم يثبت، وبعدين الجديد.'}</div>
+    <div class="row between"><h2>خطة النهاردة</h2><span class="small muted num-t">${doneCount} من ${steps.length}</span></div>
+    <div class="progress" style="margin:12px 0 8px"><i style="width:${100 * doneCount / steps.length}%"></i></div>
+    <div class="small muted">${doneCount === steps.length ? 'خلصت يومك. الكلمات الجديدة بكرة، ولو عايز تذاكر أكتر اعمل اختبار من صفحة «اختبارات».' : 'امشي بالترتيب: المراجعة الأول عشان القديم يثبت، وبعدين الجديد.'}</div>
   </div>
-  <div class="steps">${steps.map((s, i) => `<div class="step ${s.done ? 'done' : ''}"><div class="num">${s.done ? '✓' : i + 1}</div><div><div class="t">${s.t}</div><div class="d">${s.d}</div></div>${s.btn}</div>`).join('')}</div>
-  ${newWords.length ? `<div class="card" style="margin-top:14px"><h2>كلمات النهاردة</h2><div class="wlist">${newWords.map(wordRow).join('')}</div></div>` : ''}
-  <div class="stats">
-    <div class="stat"><b>${totalLearned}</b><span>كلمة اتعلمتها</span></div>
-    <div class="stat"><b>${learnedIds().filter(id => level(id) === 3).length}</b><span>كلمة ثابتة (محفوظة)</span></div>
-    <div class="stat"><b>${Object.keys(S.grammar).length}/${GRAMMAR.length}</b><span>درس جرامر</span></div>
+  <div class="steps">${steps.map((s, i) => `<div class="step ${s.done ? 'done' : ''} ${s.next ? 'next' : ''}"><div class="num">${s.done ? UI.check : i + 1}</div><div><div class="t">${s.t}</div><div class="d">${s.d}</div></div>${s.btn}</div>`).join('')}</div>
+  ${newWords.length ? `<div class="card" style="margin-top:12px"><h2>كلمات النهاردة</h2><div class="wlist">${newWords.map(wordRow).join('')}</div></div>` : ''}
+  <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat"><b>${totalLearned}</b><span>اتعلمتها</span></div>
+    <div class="stat"><b>${learnedIds().filter(id => level(id) === 3).length}</b><span>محفوظة</span></div>
+    <div class="stat"><b>${Object.keys(S.grammar).length}<small>/${GRAMMAR.length}</small></b><span>درس جرامر</span></div>
   </div>`;
 }
 function doReview() {
@@ -583,7 +778,7 @@ function wordRow(w) {
   const lv = level(w.id);
   return `<div class="witem">
     <div class="n">${w.n ? w.n : ''}</div>
-    <div class="main"><span class="en"><span class="dot l${lv}" title="${['جديدة', 'بتتعلم', 'كويس', 'محفوظة'][lv]}"></span>${esc(w.w)}${w.p ? `<span class="pr">${esc(w.p)}</span>` : ''}</span><span class="m">${esc(w.m)}</span></div>
+    <div class="main"><span class="top"><span class="en">${esc(w.w)}</span>${w.p ? `<span class="pr">${esc(w.p)}</span>` : ''}${lv ? memTicks(w.id) : ''}</span><span class="m">${esc(w.m)}</span></div>
     ${sayBtn(w.w, 'mini')}
     ${w.ex ? `<div class="exs"><span class="e">${esc(w.ex)}</span>${esc(w.exa)}</div>` : ''}
   </div>`;
@@ -605,22 +800,22 @@ function viewWords() {
   const learnedInView = list.filter(w => isLearned(w.id)).length;
   return `
   <div class="card">
-    <input type="search" id="wsearch" placeholder="دوّر على كلمة بالإنجليزي أو بالعربي..." value="${esc(LIB.q)}">
+    <input type="search" id="wsearch" placeholder="دوّر بالإنجليزي أو بالعربي" value="${esc(LIB.q)}">
     <div class="chips">
       ${[['common', 'الـ1000 كلمة'], ['work', 'مصطلحات الشغل'], ['mine', 'اللي اتعلمته'], ['weak', 'الكلمات الصعبة']].map(([k, t]) => `<button class="chip ${LIB.src === k && !LIB.q ? 'on' : ''}" onclick="LIB.src='${k}';LIB.sec=0;LIB.q='';render()">${t}</button>`).join('')}
     </div>
     ${LIB.q ? '' : `<div class="chips">${chips}</div>`}
-    <div class="row between small muted"><span>${list.length} كلمة · اتعلمت منهم ${learnedInView}</span>
-      <span><span class="dot"></span>جديدة <span class="dot l1"></span>بتتعلم <span class="dot l2"></span>كويس <span class="dot l3"></span>محفوظة</span></div>
-    ${list.length && !LIB.q ? `<div class="row" style="margin-top:10px"><button class="btn ghost" onclick="quizList()">اختبرني في القائمة دي</button></div>` : ''}
+    <div class="row between small muted"><span class="num-t">${list.length} كلمة · اتعلمت منهم ${learnedInView}</span>
+      <span class="legend"><span class="mem">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= 3 ? 'f' : ''}"></i>`).join('')}</span>مؤشر الحفظ: بيتملى كل ما الكلمة تثبت</span></div>
+    ${list.length && !LIB.q ? `<div class="row" style="margin-top:12px"><button class="btn ghost sm" onclick="quizList()">اختبرني في القائمة دي</button></div>` : ''}
   </div>
-  <div class="card"><div class="wlist" id="wl">${list.length ? list.map(wordRow).join('') : '<p class="muted">مفيش كلمات هنا لسه.</p>'}</div></div>`;
+  <div class="card"><div class="wlist" id="wl">${list.length ? list.map(wordRow).join('') : '<p class="muted">مفيش كلمات هنا لسه</p>'}</div></div>`;
 }
 function bindWords() {
   const s = $('#wsearch');
   s.addEventListener('input', () => {
     LIB.q = s.value; const list = libList();
-    $('#wl').innerHTML = list.length ? list.slice(0, 200).map(wordRow).join('') : '<p class="muted">مفيش نتايج.</p>';
+    $('#wl').innerHTML = list.length ? list.slice(0, 200).map(wordRow).join('') : '<p class="muted">مفيش نتايج</p>';
   });
 }
 function quizList() {
@@ -635,7 +830,7 @@ function viewGrammar() {
   return `
   <div class="card"><h2>دروس الجرامر</h2>
     <p class="small muted">من الصفر وبالترتيب. كل درس شرح قصير بأمثلة تقدر تسمعها، وفي آخره تمرين. الخطة بتديك درس جديد كل ${S.settings.gramEvery} يوم، وفي النص تمرين على اللي فات. تقدر تفتح أي درس في أي وقت.</p>
-    ${GRAMMAR.map((g, i) => `<div class="lesson ${S.grammar[g.id] ? 'done' : ''}"><div class="num">${S.grammar[g.id] ? '✓' : i + 1}</div>
+    ${GRAMMAR.map((g, i) => `<div class="lesson ${S.grammar[g.id] ? 'done' : ''}"><div class="num">${S.grammar[g.id] ? UI.check : i + 1}</div>
       <div class="t"><b>${esc(g.title)}</b><div class="small muted" dir="ltr" style="text-align:right">${esc(g.en)}</div></div>
       <button class="btn ${next && next.id === g.id ? '' : 'ghost'}" onclick="openLesson('${g.id}')">${S.grammar[g.id] ? 'راجع' : 'افتح'}</button></div>`).join('')}
   </div>
@@ -655,7 +850,7 @@ function lessonQuiz(id) {
     if (pct >= 60) {
       if (!S.grammar[id]) S.grammar[id] = today();
       if (S.plan && S.plan.gram === id) S.plan.gramDone = true;
-      save(); toast('الدرس اتسجل إنه خلص ✅');
+      save(); toast('الدرس اتسجل إنه خلص');
     } else toast('محتاج 60% عشان الدرس يتحسب. راجع الشرح وجرب تاني.');
   });
 }
@@ -712,21 +907,24 @@ function viewMe() {
   const lc = learnedIds('common').length, lw = learnedIds('work').length;
   const acc = S.totals.answers ? Math.round(100 * S.totals.correct / S.totals.answers) : 0;
   const remainingDays = Math.ceil((COMMON.length - lc) / Math.max(1, S.settings.commonPerDay));
-  const sec = SECT_NAMES.map((n, i) => {
-    const ids = COMMON.slice(i * 100, i * 100 + 100).map(w => w.id);
-    const l = ids.filter(isLearned).length, m = ids.filter(id => level(id) === 3).length;
-    return `<div style="margin:6px 0"><div class="row between small"><span>القسم ${n}</span><span class="muted">${l}/100 · محفوظ ${m}</span></div><div class="progress"><i style="width:${l}%"></i></div></div>`;
-  }).join('');
+  // كل مربع كلمة، بالترتيب من 1 لـ 1000، كل 100 كلمة (4 صفوف) قسم
+  const map = COMMON.map((w, i) => `<i class="l${level(w.id)}${i % 100 < 25 && i >= 100 ? ' sec' : ''}" title="${w.n}. ${esc(w.w)}"></i>`).join('');
+  const mastered = learnedIds().filter(id => level(id) === 3).length;
+  const weak = weakIds().length;
   return `
-  <div class="stats">
-    <div class="stat"><b>${lc}<span class="small muted">/1000</span></b><span>من الـ1000 كلمة</span></div>
-    <div class="stat"><b>${lw}<span class="small muted">/${WORK.length}</span></b><span>مصطلحات الشغل</span></div>
-    <div class="stat"><b>${learnedIds().filter(id => level(id) === 3).length}</b><span>كلمة محفوظة كويس</span></div>
-    <div class="stat"><b>${acc}%</b><span>نسبة إجاباتك الصح</span></div>
-    <div class="stat"><b>${streak()}</b><span>أيام ورا بعض</span></div>
-    <div class="stat"><b>${weakIds().length}</b><span>كلمة محتاجة تركيز</span></div>
+  <div class="card"><div class="row between"><h2>خريطة الـ1000 كلمة</h2><span class="small muted num-t">${lc} من 1000</span></div>
+    <p class="small muted" style="margin:0">كل مربع كلمة، وبيغمق كل ما تحفظها أكتر. كل 4 صفوف قسم من الأقسام العشرة.</p>
+    <div class="wmap" role="img" aria-label="اتعلمت ${lc} كلمة من 1000، منهم ${mastered} محفوظة">${map}</div>
+    <div class="row between"><div class="mapkey"><span><i style="background:var(--m0)"></i>لسه</span><span><i style="background:var(--m1)"></i>بتتعلم</span><span><i style="background:var(--m2)"></i>كويس</span><span><i style="background:var(--m3)"></i>محفوظة</span></div>
+    ${lc < 1000 ? `<span class="small muted">فاضل حوالي ${remainingDays} يوم</span>` : ''}</div>
   </div>
-  <div class="card"><h2>الـ1000 كلمة</h2><p class="small muted">بالمعدل الحالي (${S.settings.commonPerDay} كلمات في اليوم) فاضلك حوالي ${remainingDays} يوم.</p>${sec}</div>
+  <div class="stats">
+    <div class="stat"><b>${mastered}</b><span>كلمة محفوظة كويس</span></div>
+    <div class="stat"><b>${lw}<small>/${WORK.length}</small></b><span>مصطلحات الشغل</span></div>
+    <div class="stat"><b>${S.totals.answers ? acc + '%' : '—'}</b><span>إجاباتك الصح</span></div>
+    <div class="stat"><b>${streak()}</b><span>أيام ورا بعض</span></div>
+  </div>
+  ${weak ? `<div class="card row between"><span><b class="num-t">${weak}</b> كلمة محتاجة تركيز</span><button class="link" onclick="LIB.src='weak';LIB.q='';go('words')">راجعها ${UI.arrow}</button></div>` : ''}
   <div class="card"><h2>الإعدادات</h2>
     <h3>كلمات جديدة كل يوم من الـ1000</h3>
     <div class="chips">${[5, 10, 15, 20].map(n => `<button class="chip ${S.settings.commonPerDay === n ? 'on' : ''}" onclick="setSet('commonPerDay',${n})">${n}</button>`).join('')}</div>
@@ -741,9 +939,9 @@ function viewMe() {
   ${typeof syncCard === 'function' ? syncCard() : ''}
   <div class="card"><h2>نسخة احتياطية</h2>
     <p class="small muted">تقدر تنزّل ملف فيه كل تقدمك وترفعه تاني في أي وقت، حتى من غير حساب.</p>
-    <div class="row"><button class="btn ghost" onclick="exportData()">نزّل نسخة من تقدمي</button>
-    <label class="btn ghost">ارفع نسخة<input type="file" accept=".json" hidden onchange="importData(this.files[0])"></label>
-    <button class="btn danger" onclick="resetAll()">ابدأ من الأول</button></div>
+    <div class="row"><button class="btn ghost sm" onclick="exportData()">نزّل نسخة من تقدمي</button>
+    <label class="btn ghost sm">ارفع نسخة<input type="file" accept=".json" hidden onchange="importData(this.files[0])"></label>
+    <button class="btn danger sm" onclick="resetAll()">ابدأ من الأول</button></div>
   </div>`;
 }
 function setSet(k, v) {
@@ -759,17 +957,33 @@ function importData(f) {
   if (!f) return;
   f.text().then(t => {
     const d = JSON.parse(t); if (!d.words || !d.settings) throw 0;
-    if (!confirm('ده هيستبدل التقدم الحالي بالملف. موافق؟')) return;
-    S = Object.assign(DEFAULT(), d); save(); render(); toast('تم رفع التقدم');
+    return dialog({ title: 'ترفع النسخة دي؟', text: 'التقدم اللي في الملف هيحل مكان تقدمك الحالي، على الجهاز ده وفي حسابك.', ok: 'ارفعها' }).then(ok => {
+      if (!ok) return;
+      // resetAt بيخلّي المزامنة تعتمد الملف ومتدمجهوش مع القديم اللي على السيرفر
+      S = Object.assign(DEFAULT(), d, { resetAt: Date.now(), plan: null, owner: S.owner }); save(); render(); toast('اترفع التقدم');
+      if (typeof pushNow === 'function') pushNow(true);
+    });
   }).catch(() => toast('الملف ده مش مظبوط'));
 }
-function resetAll() {
-  if (!confirm('هيتمسح كل تقدمك ومش هيرجع. متأكد؟')) return;
-  S = DEFAULT(); save(); render();
+async function resetAll() {
+  const online = typeof SYNC !== 'undefined' && SYNC.user;
+  const ok = await dialog({
+    title: 'تبدأ من الأول؟', danger: true, ok: 'امسح كل تقدمي',
+    text: 'كل الكلمات والدروس والاختبارات هتتمسح من الجهاز ده ومن حسابك، ومش هترجع.' + (online ? ' اكتب كلمة السر بتاعة حسابك عشان نتأكد إنه إنت.' : ''),
+    fields: online ? [{ label: 'كلمة السر', type: 'password', ltr: true, ac: 'current-password' }] : [],
+    onOk: online ? ([p]) => verifyPassword(p) : null,
+  });
+  if (!ok) return;
+  // resetAt بيقول للمزامنة إن ده مسح مقصود، فالتقدم القديم اللي على السيرفر أو على أجهزة تانية ميرجعش
+  S = Object.assign(DEFAULT(), { resetAt: Date.now(), owner: S.owner, settings: S.settings });
+  save(); TAB = 'today'; render(); window.scrollTo(0, 0);
+  if (online) await pushNow(true);
+  toast('اتمسح التقدم، ابدأ من النهاردة');
 }
 
 // ===================== تشغيل =====================
 function boot() {
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', themeBtn);
   if (typeof initSync === 'function') initSync();
   $('#tabs').innerHTML = [['today', 'اليوم'], ['words', 'الكلمات'], ['grammar', 'الجرامر'], ['test', 'اختبارات'], ['me', 'تقدمي']]
     .map(([k, t]) => `<button data-tab="${k}" onclick="go('${k}')">${ICONS[k]}<span>${t}</span></button>`).join('');
@@ -781,7 +995,7 @@ function boot() {
 const ex = (en, ar) => `<div class="ex"><span class="en" dir="ltr">${en}</span><button class="say mini" data-say="${en.replace(/<[^>]+>/g, '').replace(/"/g, '&quot;')}" aria-label="اسمع">${SPEAKER}</button><span class="ar">${ar}</span></div>`;
 const tbl = (head, rows) => `<table class="g-table"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const note = t => `<div class="note">${t}</div>`;
-const wrong = (bad, good) => `<div class="fix"><span class="bad" dir="ltr">✗ ${bad}</span><span class="good" dir="ltr">✓ ${good}</span></div>`;
+const wrong = (bad, good) => `<div class="fix"><span class="bad">${UI.x}<s dir="ltr">${bad}</s></span><span class="good">${UI.check}<bdi dir="ltr">${good}</bdi></span></div>`;
 const L = t => `<span dir="ltr" class="en-i">${t}</span>`;
 
 const GRAMMAR = [
@@ -1215,26 +1429,34 @@ ${note('لما تشك، اسأل نفسك: هل الجملة فيها فعل؟ �
 const SUPABASE_URL = 'https://shmjgvdutgeypnhucjha.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_xbB6A_FeTbinUNnjDrwuFA_WZ7mtKWT';
 
-// ===================== الحفظ الأونلاين (Supabase) =====================
-// الموقع بيشتغل عادي من غير نت؛ لو مسجل دخول، التقدم بيتزامن مع السيرفر.
+// ===================== الحساب والحفظ الأونلاين (Supabase) =====================
+// لازم تدخل بحساب عشان تستخدم الموقع. التقدم بيتحفظ على الجهاز الأول وبيتزامن مع الحساب.
 const SB = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && window.supabase)
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
   : null;
-const SYNC = { user: null, status: 'off', last: null, timer: null, busy: false, msg: '' };
+const SYNC = { user: null, ready: false, status: 'off', last: null, timer: null, busy: false, msg: '' };
+// آخر حساب دخل على الجهاز ده: بيسمح بالمذاكرة من غير نت لو المكتبة متحملتش
+const OWNER_KEY = 'english-plan-owner';
+let AUTHMODE = 'in';
 
 function setSync(status, msg) {
   SYNC.status = status; SYNC.msg = msg || '';
   const el = $('#sync'); if (!el) return;
-  const map = { off: '', ok: '☁️ متزامن', saving: '☁️ بيحفظ...', err: '⚠️ مش متزامن', offline: '⚠️ مفيش نت' };
-  el.textContent = map[status] || ''; el.title = SYNC.msg;
+  const map = { off: '', ok: [UI.cloud, 'متزامن'], saving: [UI.cloud, 'بيحفظ'], err: [UI.cloudOff, 'مش متزامن'], offline: [UI.cloudOff, 'مفيش نت'] };
+  const m = map[status];
+  el.innerHTML = m ? `${m[0]}<span class="lbl">${m[1]}</span>` : ''; el.title = SYNC.msg || (m ? m[1] : '');
 }
 
 // دمج تقدمين (الجهاز + السيرفر) من غير ما حاجة تضيع
 function mergeState(a, b) {
   if (!a) return b; if (!b) return a;
+  const take = x => Object.assign(DEFAULT(), x, { plan: x.plan && x.plan.date === today() ? x.plan : null });
+  // مسح مقصود (ابدأ من الأول أو رفع نسخة) أحدث من آخر حفظ في الناحية التانية: هو اللي يمشي
+  if ((b.resetAt || 0) > (a.ts || 0)) return take(b);
+  if ((a.resetAt || 0) > (b.ts || 0)) return a;
   // جهاز جديد لسه مفيهوش تقدم: ناخد اللي على السيرفر زي ما هو
   const fresh = s => !Object.keys(s.words || {}).length && !Object.keys(s.grammar || {}).length && !(s.history || []).length;
-  if (fresh(a) && !fresh(b)) return Object.assign(DEFAULT(), b, { plan: b.plan && b.plan.date === today() ? b.plan : null });
+  if (fresh(a) && !fresh(b)) return take(b);
   if (fresh(b)) return a;
   const newer = (b.ts || 0) > (a.ts || 0) ? b : a;
   const out = Object.assign(DEFAULT(), newer);
@@ -1264,6 +1486,7 @@ function mergeState(a, b) {
     });
   } else out.plan = [pa, pb].filter(Boolean).sort((p, q) => q.date.localeCompare(p.date))[0] || null;
   out.settings = Object.assign(DEFAULT().settings, newer.settings);
+  out.resetAt = Math.max(a.resetAt || 0, b.resetAt || 0) || undefined;
   out.ts = Math.max(a.ts || 0, b.ts || 0);
   return out;
 }
@@ -1271,19 +1494,25 @@ function mergeState(a, b) {
 async function pullAndMerge() {
   if (!SB || !SYNC.user) return;
   if (!navigator.onLine) { setSync('offline'); return; }
+  // تقدم حساب تاني كان على الجهاز ده: ميتدمجش مع الحساب ده
+  if (S.owner && S.owner !== SYNC.user.id) S = DEFAULT();
+  S.owner = SYNC.user.id;
   const { data, error } = await SB.from('progress').select('data').eq('user_id', SYNC.user.id).maybeSingle();
   if (error) { setSync('err', error.message); return; }
   if (data && data.data) {
-    const merged = mergeState(S, data.data);
-    S = merged; STORE.setItem(KEY, JSON.stringify(S));
+    S = mergeState(S, data.data); S.owner = SYNC.user.id;
+    STORE.setItem(KEY, JSON.stringify(S));
     if (!R) render();
   }
   await pushNow();
 }
 
-async function pushNow() {
-  if (!SB || !SYNC.user || SYNC.busy) return;
+// force: يستنى لو فيه رفع شغال بدل ما يتخطى
+async function pushNow(force) {
+  if (!SB || !SYNC.user) return;
+  if (SYNC.busy) { if (!force) return; while (SYNC.busy) await new Promise(r => setTimeout(r, 100)); }
   if (!navigator.onLine) { setSync('offline'); return; }
+  clearTimeout(SYNC.timer);
   SYNC.busy = true; setSync('saving');
   const { error } = await SB.from('progress').upsert({ user_id: SYNC.user.id, data: S, updated_at: new Date().toISOString() });
   SYNC.busy = false;
@@ -1297,62 +1526,163 @@ function onSaved() {
   clearTimeout(SYNC.timer); SYNC.timer = setTimeout(pushNow, 2000);
 }
 
+// ---------- شاشة الدخول ----------
+const hasProfile = u => { const m = (u && u.user_metadata) || {}; return !!(m.first_name && m.last_name && m.phone); };
+const fld = (id, label, type, ac, ltr, ph = '', val = '') =>
+  `<label class="fld"><span>${label}</span><input id="${id}" type="${type}" autocomplete="${ac}" ${ltr ? 'dir="ltr"' : ''} ${ph ? `placeholder="${ph}"` : ''} value="${esc(val)}"></label>`;
+const nameFields = (m = {}) => `<div class="fld-row">${fld('sb-first', 'الاسم الأول', 'text', 'given-name', false, '', m.first_name)}${fld('sb-last', 'الاسم الأخير', 'text', 'family-name', false, '', m.last_name)}</div>
+  ${fld('sb-phone', 'رقم الموبايل', 'tel', 'tel', true, '01012345678', m.phone)}`;
+
+// بترجع نص فاضي لو الموقع مفتوح، أو الشاشة اللي لازم تظهر بداله
+function gateView() {
+  if (!SB) return STORE.getItem(OWNER_KEY) ? '' : `<div class="gate card"><h2>محتاج نت</h2>
+    <p class="small muted">أول مرة لازم تكون متصل بالنت عشان تدخل بحسابك. اتأكد من النت وجرب تاني.</p>
+    <button class="btn big" onclick="location.reload()">جرب تاني</button></div>`;
+  if (!SYNC.ready) return '<div class="gate"></div>';
+  if (!SYNC.user) return authView();
+  if (!hasProfile(SYNC.user)) return profileView();
+  return '';
+}
+function setAuthMode(m) {
+  const email = $('#sb-email')?.value || '';
+  AUTHMODE = m; render();
+  if (email) $('#sb-email').value = email;
+}
+function authView() {
+  const up = AUTHMODE === 'up';
+  return `<div class="gate card">
+    <h2>${up ? 'اعمل حسابك' : 'ادخل حسابك'}</h2>
+    <p class="small muted">خطة يومية تذاكر بيها أشهر 1000 كلمة إنجليزي والجرامر من الصفر. تقدمك بيتحفظ في حسابك وتكمّل من أي جهاز.</p>
+    <div class="seg"><button type="button" class="${up ? '' : 'on'}" onclick="setAuthMode('in')">دخول</button><button type="button" class="${up ? 'on' : ''}" onclick="setAuthMode('up')">حساب جديد</button></div>
+    <form onsubmit="event.preventDefault();authAction('${up ? 'up' : 'in'}')" novalidate>
+      ${up ? nameFields() : ''}
+      ${fld('sb-email', 'الإيميل', 'email', 'email', true)}
+      ${fld('sb-pass', 'كلمة السر', 'password', up ? 'new-password' : 'current-password', true, up ? '6 حروف على الأقل' : '')}
+      <div id="sb-msg" class="small msg" role="alert"></div>
+      <button class="btn big" type="submit" style="margin-top:16px">${up ? 'اعمل الحساب' : 'دخول'}</button>
+      ${up ? '' : `<button type="button" class="link" style="margin-top:16px" onclick="authAction('reset')">نسيت كلمة السر</button>`}
+    </form></div>`;
+}
+function profileView() {
+  return `<div class="gate card"><h2>كمّل بياناتك</h2>
+    <p class="small muted">محتاجين اسمك ورقم موبايلك عشان تكمّل. ده مرة واحدة بس.</p>
+    <form onsubmit="event.preventDefault();saveProfile()" novalidate>
+      ${nameFields(SYNC.user.user_metadata)}
+      <div id="sb-msg" class="small msg" role="alert"></div>
+      <button class="btn big" type="submit" style="margin-top:16px">احفظ وكمّل</button>
+      <button type="button" class="link" style="margin-top:16px" onclick="signOut(true)">خروج من الحساب</button>
+    </form></div>`;
+}
+function readProfile() {
+  const f = ($('#sb-first')?.value || '').trim(), l = ($('#sb-last')?.value || '').trim();
+  const ph = ($('#sb-phone')?.value || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s\-().]/g, '');
+  if (f.length < 2) return 'اكتب اسمك الأول';
+  if (l.length < 2) return 'اكتب اسمك الأخير';
+  if (!/^\+?\d{10,15}$/.test(ph)) return 'رقم الموبايل مش مظبوط، اكتبه كده: 01012345678';
+  return { first_name: f, last_name: l, phone: ph };
+}
+function msg(t, kind = 'err') { const o = $('#sb-msg'); if (o) { o.textContent = t; o.className = 'small msg ' + kind; } }
+function busy(on) { const b = $('.gate button[type=submit]'); if (b) b.disabled = on; }
+
 async function authAction(kind) {
   const email = ($('#sb-email')?.value || '').trim(), pass = $('#sb-pass')?.value || '';
-  const out = $('#sb-msg'); const say = t => { if (out) out.textContent = t; };
-  if (!email) { say('اكتب الإيميل.'); return; }
+  let prof = null;
+  if (kind === 'up') { prof = readProfile(); if (typeof prof === 'string') { msg(prof); return; } }
+  if (!/^\S+@\S+\.\S+$/.test(email)) { msg(kind === 'reset' ? 'اكتب الإيميل الأول وبعدين دوس «نسيت كلمة السر»' : 'اكتب الإيميل صح'); return; }
+  busy(true);
   try {
     if (kind === 'reset') {
       const { error } = await SB.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-      say(error ? 'حصلت مشكلة: ' + error.message : 'بعتنالك إيميل فيه لينك تغيّر بيه كلمة السر.'); return;
+      error ? msg('حصلت مشكلة: ' + error.message) : msg('بعتنالك إيميل فيه لينك تغيّر بيه كلمة السر.', 'ok');
+      return;
     }
-    if (pass.length < 6) { say('كلمة السر لازم 6 حروف على الأقل.'); return; }
+    if (pass.length < 6) { msg('كلمة السر لازم 6 حروف على الأقل'); return; }
     if (kind === 'up') {
-      const { data, error } = await SB.auth.signUp({ email, password: pass, options: { emailRedirectTo: location.origin + location.pathname } });
-      if (error) { say('حصلت مشكلة: ' + error.message); return; }
-      if (!data.session) say('اتعمل الحساب ✅ افتح الإيميل ودوس على لينك التأكيد، وبعدين ادخل من هنا.');
+      const { data, error } = await SB.auth.signUp({ email, password: pass, options: { data: prof, emailRedirectTo: location.origin + location.pathname } });
+      if (error) { msg(/registered|exists/i.test(error.message) ? 'الإيميل ده عليه حساب، ادخل منه' : 'حصلت مشكلة: ' + error.message); return; }
+      if (!data.session) msg('اتعمل الحساب. افتح الإيميل ودوس على لينك التأكيد، وبعدين ادخل من «دخول».', 'ok');
     } else {
       const { error } = await SB.auth.signInWithPassword({ email, password: pass });
-      if (error) say(/invalid/i.test(error.message) ? 'الإيميل أو كلمة السر غلط.' : /confirm/i.test(error.message) ? 'لسه مأكدتش الإيميل. افتح الإيميل ودوس على لينك التأكيد.' : 'حصلت مشكلة: ' + error.message);
+      if (error) msg(/invalid/i.test(error.message) ? 'الإيميل أو كلمة السر غلط' : /confirm/i.test(error.message) ? 'لسه مأكدتش الإيميل. افتح الإيميل ودوس على لينك التأكيد.' : 'حصلت مشكلة: ' + error.message);
     }
-  } catch (e) { say('مفيش اتصال بالنت.'); }
+  } catch (e) { msg('مفيش اتصال بالنت'); }
+  finally { busy(false); }
 }
 
-async function signOut() {
-  if (!confirm('هتخرج من الحساب. تقدمك هيفضل على الجهاز ده ومتسجل أونلاين. موافق؟')) return;
-  await SB.auth.signOut(); SYNC.user = null; setSync('off'); render();
+async function saveProfile() {
+  const prof = readProfile(); if (typeof prof === 'string') { msg(prof); return; }
+  busy(true);
+  try {
+    const { data, error } = await SB.auth.updateUser({ data: prof });
+    if (error) { msg('حصلت مشكلة: ' + error.message); return; }
+    SYNC.user = data.user; render();
+  } catch (e) { msg('مفيش اتصال بالنت'); }
+  finally { busy(false); }
+}
+
+// بتتأكد من كلمة السر بتاعة الحساب الحالي: true لو صح، أو رسالة الغلط
+async function verifyPassword(p) {
+  if (!p) return 'اكتب كلمة السر';
+  if (!navigator.onLine) return 'محتاج نت عشان نتأكد من كلمة السر';
+  const { error } = await SB.auth.signInWithPassword({ email: SYNC.user.email, password: p });
+  return error ? (/invalid/i.test(error.message) ? 'كلمة السر غلط' : 'حصلت مشكلة: ' + error.message) : true;
+}
+
+async function changePassword(recovery) {
+  const pw = (label, ac) => ({ label, type: 'password', ltr: true, ac });
+  const ok = await dialog({
+    title: recovery ? 'اختار كلمة سر جديدة' : 'تغيير كلمة السر',
+    text: recovery ? 'اكتب كلمة السر الجديدة لحسابك، 6 حروف على الأقل.' : '',
+    fields: [...(recovery ? [] : [pw('كلمة السر الحالية', 'current-password')]), pw('كلمة السر الجديدة', 'new-password'), pw('اكتبها تاني', 'new-password')],
+    ok: 'غيّر كلمة السر',
+    onOk: async vals => {
+      const [p, q] = vals.slice(-2);
+      if (p.length < 6) return 'كلمة السر الجديدة لازم 6 حروف على الأقل';
+      if (p !== q) return 'كلمتين السر مش زي بعض';
+      if (!recovery) { const v = await verifyPassword(vals[0]); if (v !== true) return v; }
+      const { error } = await SB.auth.updateUser({ password: p });
+      return error ? (/different/i.test(error.message) ? 'اختار كلمة سر غير القديمة' : 'مقدرناش نغيّرها: ' + error.message) : true;
+    },
+  });
+  if (ok) toast('كلمة السر اتغيرت');
+}
+
+async function signOut(skipAsk) {
+  if (!skipAsk && !(await dialog({ title: 'تخرج من الحساب؟', text: 'تقدمك محفوظ في حسابك، وهيرجعلك أول ما تدخل تاني من أي جهاز.', ok: 'خروج' }))) return;
+  if (SYNC.user && hasProfile(SYNC.user)) {
+    await pushNow(true);
+    if (SYNC.status !== 'ok') { toast('مقدرناش نحفظ آخر تقدم، اتأكد من النت وجرب تاني'); return; }
+  }
+  await SB.auth.signOut();
+  // الجهاز ممكن يدخل عليه حد تاني، فبنشيل التقدم من عليه (هو محفوظ في الحساب)
+  SYNC.user = null; STORE.setItem(OWNER_KEY, ''); S = DEFAULT(); STORE.setItem(KEY, JSON.stringify(S));
+  AUTHMODE = 'in'; TAB = 'today'; setSync('off'); render();
 }
 
 function syncCard() {
-  if (!SB) return `<div class="card"><h2>الحفظ الأونلاين</h2><p class="small muted">${typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL ? 'مش قادر يوصل للسيرفر دلوقتي (اتأكد من النت). الموقع شغال عادي والتقدم متسجل على الجهاز.' : 'لسه مش متفعّل.'}</p></div>`;
-  if (SYNC.user) return `<div class="card"><h2>الحفظ الأونلاين ☁️</h2>
-    <p class="small">داخل بـ <b dir="ltr">${esc(SYNC.user.email)}</b>. تقدمك بيتحفظ أونلاين لوحده، وتقدر تفتح الموقع من أي جهاز وتدخل بنفس الحساب.</p>
-    <p class="small muted">${SYNC.status === 'ok' && SYNC.last ? 'آخر حفظ: ' + SYNC.last.toLocaleTimeString('ar-EG') : SYNC.status === 'err' ? 'آخر محاولة حفظ فشلت، هنحاول تاني.' : SYNC.status === 'offline' ? 'مفيش نت دلوقتي، هنحفظ أول ما يرجع.' : ''}</p>
-    <div class="row"><button class="btn ghost" onclick="pullAndMerge().then(()=>toast('اتزامن ✅'))">زامن دلوقتي</button><button class="btn plain" onclick="signOut()">خروج</button></div></div>`;
-  return `<div class="card"><h2>الحفظ الأونلاين ☁️</h2>
-    <p class="small muted">ادخل بحساب عشان تقدمك يتحفظ أونلاين وتكمّل من الموبايل أو اللابتوب. التقدم اللي على الجهاز ده هيتدمج مع الحساب، مفيش حاجة هتضيع.</p>
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <input type="email" id="sb-email" placeholder="الإيميل" dir="ltr" autocomplete="email">
-      <input type="password" id="sb-pass" placeholder="كلمة السر (6 حروف على الأقل)" dir="ltr" autocomplete="current-password">
-      <div class="row"><button class="btn grow" onclick="authAction('in')">دخول</button><button class="btn ghost grow" onclick="authAction('up')">حساب جديد</button></div>
-      <button class="btn plain small" onclick="authAction('reset')">نسيت كلمة السر</button>
-      <div id="sb-msg" class="small"></div>
-    </div></div>`;
+  if (!SB || !SYNC.user) return `<div class="card"><h2>حسابك</h2><p class="small muted">مش قادر يوصل للسيرفر دلوقتي. تقدمك متسجل على الجهاز وهيتحفظ في حسابك أول ما النت يرجع.</p></div>`;
+  const m = SYNC.user.user_metadata || {};
+  return `<div class="card"><h2>حسابك</h2>
+    <div class="hist acct">
+      <div><span class="muted">الاسم</span><span>${esc(m.first_name)} ${esc(m.last_name)}</span></div>
+      <div><span class="muted">الموبايل</span><bdi dir="ltr">${esc(m.phone)}</bdi></div>
+      <div><span class="muted">الإيميل</span><bdi dir="ltr">${esc(SYNC.user.email)}</bdi></div>
+    </div>
+    <p class="small muted">${SYNC.status === 'ok' && SYNC.last ? 'تقدمك بيتحفظ في حسابك لوحده. آخر حفظ ' + SYNC.last.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }) : SYNC.status === 'err' ? 'آخر محاولة حفظ فشلت، هنحاول تاني' : SYNC.status === 'offline' ? 'مفيش نت دلوقتي، هنحفظ أول ما يرجع' : 'تقدمك بيتحفظ في حسابك لوحده'}</p>
+    <div class="row"><button class="btn ghost sm" onclick="pullAndMerge().then(()=>toast('اتزامن'))">زامن دلوقتي</button><button class="btn ghost sm" onclick="changePassword()">غيّر كلمة السر</button><button class="btn plain sm" onclick="signOut()">خروج</button></div></div>`;
 }
 
 function initSync() {
   if (!SB) return;
   SB.auth.onAuthStateChange((event, session) => {
     const was = SYNC.user && SYNC.user.id;
-    SYNC.user = session ? session.user : null;
-    if (event === 'PASSWORD_RECOVERY') {
-      setTimeout(async () => {
-        const p = prompt('اكتب كلمة السر الجديدة (6 حروف على الأقل):');
-        if (p && p.length >= 6) { const { error } = await SB.auth.updateUser({ password: p }); toast(error ? 'مقدرناش نغيّرها: ' + error.message : 'كلمة السر اتغيرت ✅'); }
-      }, 300);
-    }
-    if (SYNC.user && SYNC.user.id !== was) setTimeout(() => { pullAndMerge(); if (!R) render(); }, 0);
+    SYNC.user = session ? session.user : null; SYNC.ready = true;
+    if (SYNC.user) STORE.setItem(OWNER_KEY, SYNC.user.id);
+    if (event === 'PASSWORD_RECOVERY') setTimeout(() => changePassword(true), 300);
+    if (SYNC.user && SYNC.user.id !== was) setTimeout(() => pullAndMerge(), 0);
     if (!SYNC.user) setSync('off');
+    // متعملش render وسط جولة مذاكرة؛ الشاشة هتتحدث لما تخلص
+    if (!R && (event === 'INITIAL_SESSION' || event === 'USER_UPDATED' || (SYNC.user && SYNC.user.id) !== was)) setTimeout(render, 0);
   });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pullAndMerge(); else if (SYNC.user) pushNow(); });
   window.addEventListener('online', () => pullAndMerge());
