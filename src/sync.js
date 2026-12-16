@@ -207,6 +207,9 @@ async function contactTaken(email, phone) {
   if (error || !data) return '';
   return data.email_taken && email ? TAKEN.email : data.phone_taken ? TAKEN.phone : '';
 }
+// Supabase بيحدد عدد إيميلات التأكيد في الساعة
+const MAIL_LIMIT = 'اتبعت إيميلات كتير في الساعة دي. استنى شوية وجرب تاني، أو كلّم المدير.';
+const mailLimit = e => e && (e.code === 'over_email_send_rate_limit' || /email rate limit/i.test(e.message || ''));
 const dbDup = e => e && /database error|already used|duplicate|23505/i.test(e.message || '');
 function msg(t, kind = 'err') { const o = $('#sb-msg'); if (o) { o.textContent = t; o.className = 'small msg ' + kind; } }
 function busy(on) { const b = $('.gate button[type=submit]'); if (b) b.disabled = on; }
@@ -239,14 +242,14 @@ async function authAction(kind) {
   try {
     if (kind === 'reset') {
       const { error } = await SB.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-      error ? msg('حصلت مشكلة: ' + error.message) : msg('بعتنالك إيميل فيه لينك تغيّر بيه كلمة السر.', 'ok');
+      error ? msg(mailLimit(error) ? MAIL_LIMIT : 'حصلت مشكلة: ' + error.message) : msg('بعتنالك إيميل فيه لينك تغيّر بيه كلمة السر.', 'ok');
       return;
     }
     if (kind === 'up') {
       const pp = passProblem(pass); if (pp) { msg(pp); return; }
       const taken = await contactTaken(email, prof.phone); if (taken) { msg(taken); return; }
       const { data, error } = await SB.auth.signUp({ email, password: pass, options: { data: prof, emailRedirectTo: location.origin + location.pathname } });
-      if (error) { msg(/registered|exists/i.test(error.message) ? TAKEN.email : dbDup(error) ? TAKEN.both : 'حصلت مشكلة: ' + error.message); return; }
+      if (error) { msg(/registered|exists/i.test(error.message) ? TAKEN.email : dbDup(error) ? TAKEN.both : mailLimit(error) ? MAIL_LIMIT : 'حصلت مشكلة: ' + error.message); return; }
       // Supabase بيرجّع نجاح وهمي لو الإيميل متسجل قبل كده؛ بنعرفه من إن الحساب ملوش identities
       if (data.user && Array.isArray(data.user.identities) && !data.user.identities.length) { msg(TAKEN.email); return; }
       if (!data.session) msg('اتعمل الحساب. افتح الإيميل ودوس على لينك التأكيد، وبعدين ادخل من «دخول».', 'ok');
