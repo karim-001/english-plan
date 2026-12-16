@@ -120,6 +120,20 @@ async function setMember(id, status) {
   }));
   if (!ok) return;
   const prev = r.status; r.status = status; render();
-  toast(status === 'disabled' ? 'الحساب اتعطل' : status === 'rejected' ? 'اترفض' : prev === 'disabled' ? 'الحساب اتفعّل' : 'اتقبل');
+  const done = status === 'disabled' ? 'الحساب اتعطل' : status === 'rejected' ? 'اترفض' : prev === 'disabled' ? 'الحساب اتفعّل' : 'اتقبل';
   loadAdmin(true);
+  // إيميل للعضو لما يتقبل من الطلبات أو يترفض
+  if (prev === 'pending' && (status === 'approved' || status === 'rejected')) toast(done + '. ' + await notifyMember(id));
+  else toast(done);
+}
+
+// بيطلب من Edge Function «notify-member» تبعت الإيميل؛ بيرجّع جملة توصف اللي حصل
+async function notifyMember(id) {
+  try {
+    const { error } = await SB.functions.invoke('notify-member', { body: { user_id: id } });
+    if (!error) return 'وبعتناله إيميل';
+    // FunctionsFetchError: الـ function مش متركّبة على Supabase أو مفيش نت
+    if (error.name === 'FunctionsFetchError') return 'بس الإيميل موصلش، اتأكد إن خدمة الإيميل متركّبة على Supabase';
+    return 'بس الإيميل موصلش';
+  } catch (e) { return 'بس الإيميل موصلش'; }
 }
