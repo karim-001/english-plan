@@ -60,7 +60,8 @@
 :root{color-scheme:light}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:"Readex Pro","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.7;letter-spacing:0;padding-bottom:calc(88px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 b,strong{font-weight:500}
@@ -218,7 +219,8 @@ input:focus,select:focus{outline:2px solid var(--acc);outline-offset:0}
 .mist .witem{grid-template-columns:1fr auto}
 
 /* خريطة الـ1000 كلمة */
-.wmap{display:grid;grid-template-columns:repeat(25,1fr);gap:2px;direction:rtl;margin:16px 0 12px}
+/* سفاري على الآيفون: الخريطة 1000 مربع، فبنقفلها في طبقة لوحدها ومنمنعش أي عمود يكبر عن مكانه */
+.wmap{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;direction:rtl;margin:16px 0 12px;contain:layout paint;isolation:isolate;transform:translateZ(0)}
 .wmap i{aspect-ratio:1;border-radius:2px;background:var(--m0)}
 .wmap i.l1{background:var(--m1)} .wmap i.l2{background:var(--m2)} .wmap i.l3{background:var(--m3)}
 .wmap i.sec{margin-top:4px}
