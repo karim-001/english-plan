@@ -42,7 +42,7 @@ function viewAdmin() {
       <div class="who"><b>${esc(fullName(r))}</b>
         <span class="small muted"><bdi dir="ltr">${esc(r.phone || '')}</bdi> · <bdi dir="ltr">${esc(r.email)}</bdi></span>
         <span class="small muted">طلب ${fmtDate(r.signed_up)}</span></div>
-      <div class="row acts"><button class="btn sm" onclick="setMember('${r.user_id}','approved')">اقبل</button><button class="btn plain sm" onclick="setMember('${r.user_id}','rejected')">ارفض</button></div>
+      <div class="row acts"><button class="btn sm" onclick="setMember('${r.user_id}','approved')">اقبل</button><button class="btn plain sm" onclick="setMember('${r.user_id}','rejected')">ارفض</button>${delBtn(r)}</div>
     </div>`).join('')}</div>` : '<p class="small muted" style="margin:0">مفيش طلبات جديدة</p>'}
   </div>
   <div class="stats" style="grid-template-columns:repeat(3,1fr)">
@@ -75,8 +75,31 @@ function memberRow(r) {
         <span><b>${r.active_days ?? 0}</b> يوم</span><span><b>${r.accuracy ?? '—'}${r.accuracy != null ? '%' : ''}</b> صح</span></span>
       <span class="small muted">آخر مذاكرة ${ago(r.last_save)} · اتسجل ${fmtDate(r.signed_up)}</span>` : ''}
     </div>
-    ${action ? `<div class="row acts">${action}</div>` : ''}
+    ${action ? `<div class="row acts">${action}${delBtn(r)}</div>` : ''}
   </div>`;
+}
+
+// زرار الحذف: مش بيظهر للمدير ولا لحسابك إنت
+const delBtn = r => r.is_admin || (SYNC.user && r.user_id === SYNC.user.id) ? ''
+  : `<button class="btn danger sm" onclick="deleteMember('${r.user_id}')">حذف</button>`;
+
+async function deleteMember(id) {
+  const r = ADMIN.rows.find(x => x.user_id === id); if (!r) return;
+  const name = esc(fullName(r));
+  const ok = await dialog({
+    title: `تحذف حساب ${name} نهائياً؟`, danger: true, ok: 'احذف نهائياً',
+    text: `الحساب <bdi dir="ltr">${esc(r.email)}</bdi> وكل تقدمه هيتمسحوا ومش هيرجعوا. لو عايز توقفه بس، استخدم «تعطيل». اكتب كلمة السر بتاعتك عشان تأكد.`,
+    fields: [{ label: 'كلمة السر بتاعتك', type: 'password', ac: 'current-password' }],
+    onOk: async ([p]) => {
+      const v = await verifyPassword(p); if (v !== true) return v;
+      const { error } = await SB.rpc('admin_delete_user', { target: id });
+      return error ? (/schema cache|does not exist/i.test(error.message) ? 'شغّل ملف members.sql الجديد في Supabase الأول' : 'مقدرناش نحذفه: ' + error.message) : true;
+    },
+  });
+  if (!ok) return;
+  ADMIN.rows = ADMIN.rows.filter(x => x.user_id !== id); render();
+  toast('الحساب اتحذف');
+  loadAdmin(true);
 }
 
 async function setMember(id, status) {

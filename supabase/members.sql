@@ -147,3 +147,110 @@ begin
 end $$;
 revoke all on function public.set_member_status(uuid, text) from public, anon;
 grant execute on function public.set_member_status(uuid, text) to authenticated;
+
+-- ===== رقم موبايل واحد وإيميل واحد لكل حساب =====
+-- الرقم بيتوحّد قبل المقارنة: +201012345678 و 00201012345678 و 01012345678 نفس الرقم
+create or replace function private.norm_phone(p text) returns text
+language sql immutable set search_path = '' as $$
+  select case
+    when d = '' then null
+    when d like '0020%' then '0' || substr(d, 5)
+    when d like '20%' and length(d) = 12 then '0' || substr(d, 3)
+    else d end
+  from (select regexp_replace(coalesce(p, ''), '[^0-9]', '', 'g') as d) s;
+$$;
+-- الإيميل بيتوحّد: حروف صغيرة، ومن غير +أي_حاجة، وفي Gmail من غير نقط
+-- (karim.m+1@gmail.com و karimm@gmail.com بيروحوا لنفس الصندوق)
+create or replace function private.norm_email(e text) returns text
+language sql immutable set search_path = '' as $$
+  select case when dom = '' or loc = '' then null else
+    (case when dom in ('gmail.com', 'googlemail.com') then replace(loc, '.', '') else loc end)
+    || '@' || (case when dom = 'googlemail.com' then 'gmail.com' else dom end) end
+  from (select split_part(split_part(lower(trim(coalesce(e, ''))), '@', 1), '+', 1) as loc,
+               split_part(lower(trim(coalesce(e, ''))), '@', 2) as dom) s;
+$$;
+
+alter table public.members add column if not exists phone text;
+alter table public.members add column if not exists email_norm text;
+
+-- الحسابات القديمة: لو فيه رقم أو إيميل متكرر، الحساب الأقدم بس هو اللي ياخده
+update public.members m set phone = x.ph from (
+  select id, ph, row_number() over (partition by ph order by created_at) as rn
+  from (select id, private.norm_phone(raw_user_meta_data->>'phone') as ph, created_at from auth.users) s
+  where ph is not null
+) x
+where x.id = m.user_id and x.rn = 1 and m.phone is null
+  and not exists (select 1 from public.members o where o.phone = x.ph);
+
+update public.members m set email_norm = x.em from (
+  select id, em, row_number() over (partition by em order by created_at) as rn
+  from (select id, private.norm_email(email) as em, created_at from auth.users) s
+  where em is not null
+) x
+where x.id = m.user_id and x.rn = 1 and m.email_norm is null
+  and not exists (select 1 from public.members o where o.email_norm = x.em);
+
+create unique index if not exists members_phone_key on public.members (phone) where phone is not null;
+create unique index if not exists members_email_norm_key on public.members (email_norm) where email_norm is not null;
+
+-- قبل ما الحساب يتعمل أو يتعدّل: لو الرقم أو الإيميل مع حساب تاني، العملية بتترفض
+create or replace function public.check_member_contact() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare ph text := private.norm_phone(new.raw_user_meta_data->>'phone');
+        em text := private.norm_email(new.email);
+begin
+  if ph is not null and exists (select 1 from public.members where phone = ph and user_id <> new.id) then
+    raise exception 'phone already used' using errcode = '23505';
+  end if;
+  if em is not null and exists (select 1 from public.members where email_norm = em and user_id <> new.id) then
+    raise exception 'email already used' using errcode = '23505';
+  end if;
+  return new;
+end $$;
+drop trigger if exists check_member_contact on auth.users;
+create trigger check_member_contact before insert or update of raw_user_meta_data, email on auth.users
+  for each row execute function public.check_member_contact();
+
+-- بعد ما الحساب يتعمل أو يتعدّل: نحفظ الرقم والإيميل الموحّدين (الفهرس الـ unique بيمنع أي سباق)
+create or replace function public.sync_member_contact() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  update public.members
+     set phone = private.norm_phone(new.raw_user_meta_data->>'phone'), email_norm = private.norm_email(new.email)
+   where user_id = new.id;
+  return new;
+end $$;
+drop trigger if exists zz_sync_member_contact on auth.users;
+create trigger zz_sync_member_contact after insert or update of raw_user_meta_data, email on auth.users
+  for each row execute function public.sync_member_contact();
+revoke all on function public.check_member_contact() from public, anon, authenticated;
+revoke all on function public.sync_member_contact() from public, anon, authenticated;
+
+-- الموقع بيسأل قبل التسجيل عشان يقول رسالة واضحة (المنع الحقيقي في الـ triggers اللي فوق)
+create or replace function public.signup_check(p_email text, p_phone text) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object(
+    'email_taken',
+      exists (select 1 from public.members where email_norm = private.norm_email(p_email) and user_id is distinct from auth.uid())
+      or exists (select 1 from auth.users where lower(email) = lower(trim(p_email)) and id is distinct from auth.uid()),
+    'phone_taken',
+      exists (select 1 from public.members where phone = private.norm_phone(p_phone) and user_id is distinct from auth.uid())
+  );
+$$;
+revoke all on function public.signup_check(text, text) from public;
+grant execute on function public.signup_check(text, text) to anon, authenticated;
+
+-- ===== حذف حساب نهائياً (للمدير بس) =====
+-- بيمسح الحساب وتقدمه وحالته؛ مينفعش يمسح نفسه أو مدير تاني
+create or replace function public.admin_delete_user(target uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.is_admin() then raise exception 'not allowed' using errcode = '42501'; end if;
+  if target = auth.uid() then raise exception 'cannot delete yourself'; end if;
+  if exists (select 1 from auth.users u join public.admins a on lower(a.email) = lower(u.email) where u.id = target) then
+    raise exception 'cannot delete an admin';
+  end if;
+  delete from auth.users where id = target;
+end $$;
+revoke all on function public.admin_delete_user(uuid) from public, anon;
+grant execute on function public.admin_delete_user(uuid) to authenticated;

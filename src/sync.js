@@ -193,8 +193,21 @@ function readProfile() {
   if (l.length < 2) return 'اكتب اسمك الأخير';
   if (f.length > 50 || l.length > 50 || /[<>]/.test(f + l)) return 'الاسم فيه حروف مش مسموحة أو طويل أوي';
   if (!/^\+?\d{10,15}$/.test(ph)) return 'رقم الموبايل مش مظبوط، اكتبه كده: 01012345678';
-  return { first_name: f, last_name: l, phone: ph };
+  return { first_name: f, last_name: l, phone: normPhone(ph) };
 }
+// نفس توحيد الرقم اللي على السيرفر: +20 و 0020 بيبقوا 0
+function normPhone(p) {
+  const d = p.replace(/\D/g, '');
+  return d.startsWith('0020') ? '0' + d.slice(4) : (d.startsWith('20') && d.length === 12) ? '0' + d.slice(2) : d;
+}
+const TAKEN = { email: 'الإيميل ده عليه حساب. ادخل منه، أو استخدم «نسيت كلمة السر».', phone: 'رقم الموبايل ده متسجل بيه حساب تاني', both: 'الإيميل أو رقم الموبايل ده متسجل بيه حساب تاني' };
+// بنسأل السيرفر قبل التسجيل عشان نقول رسالة واضحة؛ المنع نفسه على السيرفر
+async function contactTaken(email, phone) {
+  const { data, error } = await SB.rpc('signup_check', { p_email: email || '', p_phone: phone || '' });
+  if (error || !data) return '';
+  return data.email_taken && email ? TAKEN.email : data.phone_taken ? TAKEN.phone : '';
+}
+const dbDup = e => e && /database error|already used|duplicate|23505/i.test(e.message || '');
 function msg(t, kind = 'err') { const o = $('#sb-msg'); if (o) { o.textContent = t; o.className = 'small msg ' + kind; } }
 function busy(on) { const b = $('.gate button[type=submit]'); if (b) b.disabled = on; }
 
@@ -231,8 +244,11 @@ async function authAction(kind) {
     }
     if (kind === 'up') {
       const pp = passProblem(pass); if (pp) { msg(pp); return; }
+      const taken = await contactTaken(email, prof.phone); if (taken) { msg(taken); return; }
       const { data, error } = await SB.auth.signUp({ email, password: pass, options: { data: prof, emailRedirectTo: location.origin + location.pathname } });
-      if (error) { msg(/registered|exists/i.test(error.message) ? 'الإيميل ده عليه حساب، ادخل منه' : 'حصلت مشكلة: ' + error.message); return; }
+      if (error) { msg(/registered|exists/i.test(error.message) ? TAKEN.email : dbDup(error) ? TAKEN.both : 'حصلت مشكلة: ' + error.message); return; }
+      // Supabase بيرجّع نجاح وهمي لو الإيميل متسجل قبل كده؛ بنعرفه من إن الحساب ملوش identities
+      if (data.user && Array.isArray(data.user.identities) && !data.user.identities.length) { msg(TAKEN.email); return; }
       if (!data.session) msg('اتعمل الحساب. افتح الإيميل ودوس على لينك التأكيد، وبعدين ادخل من «دخول».', 'ok');
     } else {
       if (!pass) { msg('اكتب كلمة السر'); return; }
@@ -249,8 +265,9 @@ async function saveProfile() {
   const prof = readProfile(); if (typeof prof === 'string') { msg(prof); return; }
   busy(true);
   try {
+    const taken = await contactTaken('', prof.phone); if (taken) { msg(taken); return; }
     const { data, error } = await SB.auth.updateUser({ data: prof });
-    if (error) { msg('حصلت مشكلة: ' + error.message); return; }
+    if (error) { msg(dbDup(error) ? TAKEN.phone : 'حصلت مشكلة: ' + error.message); return; }
     SYNC.user = data.user; await checkMember(); render(); pullAndMerge();
   } catch (e) { msg('مفيش اتصال بالنت'); }
   finally { busy(false); }
