@@ -22,9 +22,36 @@ alter table public.members drop constraint if exists members_status_check;
 alter table public.members add constraint members_status_check
   check (status in ('pending', 'approved', 'rejected', 'disabled'));
 
+-- دوال مساعدة في schema خاصة مش متاحة من الموقع:
+-- بتقرا أرقام التقدم من غير ما تقع لو حد خزّن بيانات بايظة في حسابه
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+create or replace function private.jnum(j jsonb) returns numeric
+language sql immutable set search_path = '' as $$
+  select case when jsonb_typeof(j) = 'number' then (j::text)::numeric end;
+$$;
+create or replace function private.jkeys(j jsonb) returns int
+language sql immutable set search_path = '' as $$
+  select case when jsonb_typeof(j) = 'object' then (select count(*)::int from jsonb_object_keys(j)) else 0 end;
+$$;
+create or replace function private.jlen(j jsonb) returns int
+language sql immutable set search_path = '' as $$
+  select case when jsonb_typeof(j) = 'array' then jsonb_array_length(j) else 0 end;
+$$;
+create or replace function private.jmastered(j jsonb) returns int
+language sql immutable set search_path = '' as $$
+  select case when jsonb_typeof(j) = 'object'
+    then (select count(*)::int from jsonb_each(j) w where private.jnum(w.value->'b') >= 5) else 0 end;
+$$;
+create or replace function private.jaccuracy(t jsonb) returns int
+language sql immutable set search_path = '' as $$
+  select case when private.jnum(t->'answers') > 0
+    then least(100, greatest(0, round(100 * coalesce(private.jnum(t->'correct'), 0) / private.jnum(t->'answers'))))::int end;
+$$;
+
 -- المدير = إيميله في جدول admins ومتأكَّد
 create or replace function public.is_admin() returns boolean
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = '' as $$
   select exists (
     select 1 from public.admins a join auth.users u on lower(u.email) = lower(a.email)
     where u.id = auth.uid() and u.email_confirmed_at is not null
@@ -32,7 +59,7 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 create or replace function public.is_approved() returns boolean
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = '' as $$
   select public.is_admin()
       or exists (select 1 from public.members where user_id = auth.uid() and status = 'approved');
 $$;
@@ -46,7 +73,7 @@ create policy "read own status" on public.members
 
 -- أي حساب جديد بيدخل "مستني الموافقة"، إلا المدير
 create or replace function public.handle_new_user() returns trigger
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = '' as $$
 declare adm boolean := exists (select 1 from public.admins where lower(email) = lower(new.email));
 begin
   insert into public.members (user_id, status, decided_at)
@@ -57,6 +84,11 @@ end $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
+revoke all on function public.handle_new_user() from public, anon, authenticated;
+revoke all on function public.is_admin() from public, anon;
+revoke all on function public.is_approved() from public, anon;
+grant execute on function public.is_admin() to authenticated;
+grant execute on function public.is_approved() to authenticated;
 
 -- الحسابات اللي كانت موجودة قبل الملف ده بتتقبل على طول عشان محدش يتقفل عليه
 insert into public.members (user_id, status, decided_at)
@@ -85,20 +117,15 @@ returns table (
   signed_up timestamptz, last_sign_in timestamptz, last_save timestamptz,
   words int, mastered int, grammar int, active_days int, tests int, accuracy int
 )
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = '' as $$
   select
     u.id, u.email::text,
     u.raw_user_meta_data->>'first_name', u.raw_user_meta_data->>'last_name', u.raw_user_meta_data->>'phone',
     coalesce(m.status, 'pending'),
     exists (select 1 from public.admins a where lower(a.email) = lower(u.email)),
     u.created_at, u.last_sign_in_at, p.updated_at,
-    (select count(*) from jsonb_object_keys(coalesce(p.data->'words', '{}')))::int,
-    (select count(*) from jsonb_each(coalesce(p.data->'words', '{}')) w where (w.value->>'b')::int >= 5)::int,
-    (select count(*) from jsonb_object_keys(coalesce(p.data->'grammar', '{}')))::int,
-    jsonb_array_length(coalesce(p.data->'active', '[]'))::int,
-    jsonb_array_length(coalesce(p.data->'history', '[]'))::int,
-    case when (p.data->'totals'->>'answers')::int > 0
-         then round(100.0 * (p.data->'totals'->>'correct')::int / (p.data->'totals'->>'answers')::int)::int end
+    private.jkeys(p.data->'words'), private.jmastered(p.data->'words'), private.jkeys(p.data->'grammar'),
+    private.jlen(p.data->'active'), private.jlen(p.data->'history'), private.jaccuracy(p.data->'totals')
   from auth.users u
   left join public.members m on m.user_id = u.id
   left join public.progress p on p.user_id = u.id
@@ -110,7 +137,7 @@ grant execute on function public.admin_users() to authenticated;
 
 -- قبول أو رفض أو تعطيل أو تفعيل عضو (للمدير بس، ومينفعش يغيّر حالته هو)
 create or replace function public.set_member_status(target uuid, new_status text) returns void
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = '' as $$
 begin
   if not public.is_admin() then raise exception 'not allowed' using errcode = '42501'; end if;
   if new_status not in ('approved', 'rejected', 'pending', 'disabled') then raise exception 'bad status'; end if;

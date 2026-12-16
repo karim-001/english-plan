@@ -23,7 +23,7 @@ const UI = {
   eyeOff: ic('<path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c4.97 0 8.66 3.12 9.94 6.65a1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.17-4.17"/><path d="M17.48 17.5A10.75 10.75 0 0 1 2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/>'),
 };
 // خانة كلمة سر فيها زرار يظهرها ويخفيها
-const pwInput = attrs => `<span class="pw"><input type="password" dir="ltr" ${attrs}><button type="button" class="eye" onclick="togglePw(this)" aria-label="إظهار كلمة السر" title="إظهار كلمة السر">${UI.eye}</button></span>`;
+const pwInput = attrs => `<span class="pw"><input type="password" dir="ltr" maxlength="72" ${attrs}><button type="button" class="eye" onclick="togglePw(this)" aria-label="إظهار كلمة السر" title="إظهار كلمة السر">${UI.eye}</button></span>`;
 function togglePw(b) {
   const i = b.previousElementSibling, show = i.type === 'password';
   i.type = show ? 'text' : 'password';
@@ -109,9 +109,40 @@ const DEFAULT = () => ({
 });
 // لو المتصفح مانع التخزين، الموقع يشتغل عادي بس التقدم مش هيتحفظ
 const STORE = (() => { try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); return localStorage; } catch (e) { const m = {}; return { getItem: k => m[k] ?? null, setItem: (k, v) => { m[k] = v; }, memory: true }; } })();
+// بيرجّع نسخة نضيفة من التقدم: أي حاجة مش في مكانها أو نوعها غلط بتتشال.
+// بيحمي من ملف نسخة احتياطية متلعّب فيه أو بيانات بايظة من السيرفر.
+const isDate = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x);
+const clampInt = (x, lo, hi, def = 0) => (typeof x === 'number' && Number.isFinite(x)) ? Math.min(hi, Math.max(lo, Math.round(x))) : def;
+const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
+function cleanState(d) {
+  const o = DEFAULT(); if (!isObj(d)) return o;
+  if (isDate(d.start)) o.start = d.start;
+  if (isObj(d.words)) for (const id of Object.keys(d.words)) {
+    const w = d.words[id]; if (!ALL.has(id) || !isObj(w)) continue;
+    o.words[id] = { b: clampInt(w.b, 0, INTERVALS.length - 1, 1), d: isDate(w.d) ? w.d : today(), c: clampInt(w.c, 0, 1e6), x: clampInt(w.x, 0, 1e6), t: isDate(w.t) ? w.t : today() };
+    if (isDate(w.last)) o.words[id].last = w.last;
+  }
+  if (isObj(d.grammar)) for (const k of Object.keys(d.grammar)) if (/^g\d{1,3}$/.test(k) && isDate(d.grammar[k])) o.grammar[k] = d.grammar[k];
+  if (Array.isArray(d.active)) o.active = [...new Set(d.active.filter(isDate))].sort().slice(-4000);
+  if (Array.isArray(d.history)) o.history = d.history.filter(isObj).slice(0, 60).map(h => ({
+    date: isDate(h.date) ? h.date : today(), title: String(h.title ?? '').slice(0, 80), score: clampInt(h.score, 0, 1e4), total: clampInt(h.total, 0, 1e4) }));
+  const s = isObj(d.settings) ? d.settings : {}, pickOf = (v, list, def) => list.includes(v) ? v : def;
+  o.settings = { commonPerDay: pickOf(s.commonPerDay, [5, 10, 15, 20], 10), workPerDay: pickOf(s.workPerDay, [0, 3, 5, 8], 5), rate: pickOf(s.rate, [0.7, 0.85, 1], 0.85), gramEvery: pickOf(s.gramEvery, [1, 2, 3], 2) };
+  if (isObj(d.totals)) { o.totals.answers = clampInt(d.totals.answers, 0, 1e9); o.totals.correct = Math.min(o.totals.answers, clampInt(d.totals.correct, 0, 1e9)); }
+  const p = d.plan;
+  if (isObj(p) && isDate(p.date)) o.plan = {
+    date: p.date, newIds: Array.isArray(p.newIds) ? p.newIds.filter(id => ALL.has(id)).slice(0, 60) : [],
+    learnDone: !!p.learnDone, reviewDone: !!p.reviewDone, gramDone: !!p.gramDone, quizDone: !!p.quizDone, reduced: !!p.reduced,
+    gram: p.gram === 'practice' || (typeof p.gram === 'string' && /^g\d{1,3}$/.test(p.gram)) ? p.gram : null,
+    reviewStart: clampInt(p.reviewStart, 0, 1e5),
+  };
+  if (typeof d.ts === 'number' && Number.isFinite(d.ts)) o.ts = d.ts;
+  if (typeof d.resetAt === 'number' && Number.isFinite(d.resetAt)) o.resetAt = d.resetAt;
+  if (typeof d.owner === 'string' && /^[0-9a-f-]{36}$/i.test(d.owner)) o.owner = d.owner;
+  return o;
+}
 let S;
-try { S = Object.assign(DEFAULT(), JSON.parse(STORE.getItem(KEY) || 'null') || {}); } catch (e) { S = DEFAULT(); }
-S.settings = Object.assign(DEFAULT().settings, S.settings);
+try { S = cleanState(JSON.parse(STORE.getItem(KEY) || 'null')); } catch (e) { S = DEFAULT(); }
 const save = () => { S.ts = Date.now(); STORE.setItem(KEY, JSON.stringify(S)); if (typeof onSaved === 'function') onSaved(); };
 const markActive = () => { const t = today(); if (!S.active.includes(t)) S.active.push(t); };
 
@@ -610,7 +641,7 @@ function viewTest() {
     <div class="chips">${[10, 20, 30, 50].map(n => `<button class="chip ${TEST.n === n ? 'on' : ''}" onclick="TEST.n=${n};render()">${n}</button>`).join('')}</div>
     <button class="btn big" onclick="runTest()" ${(TEST.src === 'grammar' ? gcount : pool.length) ? '' : 'disabled'}>ابدأ الاختبار</button>
   </div>
-  <div class="card"><h2>آخر النتايج</h2><div class="hist">${S.history.length ? S.history.slice(0, 15).map(h => `<div><span>${esc(h.title)} <span class="muted small">${h.date}</span></span><b>${h.score}/${h.total}</b></div>`).join('') : '<p class="muted">لسه معملتش اختبارات.</p>'}</div></div>`;
+  <div class="card"><h2>آخر النتايج</h2><div class="hist">${S.history.length ? S.history.slice(0, 15).map(h => `<div><span>${esc(h.title)} <span class="muted small">${esc(h.date)}</span></span><b>${esc(h.score)}/${esc(h.total)}</b></div>`).join('') : '<p class="muted">لسه معملتش اختبارات.</p>'}</div></div>`;
 }
 function toggleType(k, on) { TEST.types = on ? [...new Set([...TEST.types, k])] : TEST.types.filter(x => x !== k); }
 function runTest() {
@@ -677,8 +708,10 @@ function exportData() {
 }
 function importData(f) {
   if (!f) return;
+  if (f.size > 2e6) { toast('الملف ده كبير أوي، مش نسخة من الموقع'); return; }
   f.text().then(t => {
-    const d = JSON.parse(t); if (!d.words || !d.settings) throw 0;
+    const raw = JSON.parse(t); if (!isObj(raw) || !isObj(raw.words) || !isObj(raw.settings)) throw 0;
+    const d = cleanState(raw);
     return dialog({ title: 'ترفع النسخة دي؟', text: 'التقدم اللي في الملف هيحل مكان تقدمك الحالي، على الجهاز ده وفي حسابك.', ok: 'ارفعها' }).then(ok => {
       if (!ok) return;
       // resetAt بيخلّي المزامنة تعتمد الملف ومتدمجهوش مع القديم اللي على السيرفر

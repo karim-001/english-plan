@@ -100,7 +100,7 @@ async function pullAndMerge() {
   const { data, error } = await SB.from('progress').select('data').eq('user_id', SYNC.user.id).maybeSingle();
   if (error) { setSync('err', error.message); return; }
   if (data && data.data) {
-    S = mergeState(S, data.data); S.owner = SYNC.user.id;
+    S = mergeState(S, cleanState(data.data)); S.owner = SYNC.user.id;
     STORE.setItem(KEY, JSON.stringify(S));
     if (!R) render();
   }
@@ -130,7 +130,7 @@ function onSaved() {
 const hasProfile = u => { const m = (u && u.user_metadata) || {}; return !!(m.first_name && m.last_name && m.phone); };
 const fld = (id, label, type, ac, ltr, ph = '', val = '') => `<label class="fld"><span>${label}</span>${type === 'password'
   ? pwInput(`id="${id}" autocomplete="${ac}" ${ph ? `placeholder="${ph}"` : ''}`)
-  : `<input id="${id}" type="${type}" autocomplete="${ac}" ${ltr ? 'dir="ltr"' : ''} ${ph ? `placeholder="${ph}"` : ''} value="${esc(val)}">`}</label>`;
+  : `<input id="${id}" type="${type}" autocomplete="${ac}" maxlength="${{ email: 254, tel: 20 }[type] || 50}" ${ltr ? 'dir="ltr"' : ''} ${ph ? `placeholder="${ph}"` : ''} value="${esc(val)}">`}</label>`;
 const nameFields = (m = {}) => `<div class="fld-row">${fld('sb-first', 'الاسم الأول', 'text', 'given-name', false, '', m.first_name)}${fld('sb-last', 'الاسم الأخير', 'text', 'family-name', false, '', m.last_name)}</div>
   ${fld('sb-phone', 'رقم الموبايل', 'tel', 'tel', true, '01012345678', m.phone)}`;
 
@@ -170,7 +170,7 @@ function authView() {
     <form onsubmit="event.preventDefault();authAction('${up ? 'up' : 'in'}')" novalidate>
       ${up ? nameFields() : ''}
       ${fld('sb-email', 'الإيميل', 'email', 'email', true)}
-      ${fld('sb-pass', 'كلمة السر', 'password', up ? 'new-password' : 'current-password', true, up ? '6 حروف على الأقل' : '')}
+      ${fld('sb-pass', 'كلمة السر', 'password', up ? 'new-password' : 'current-password', true, up ? '8 حروف على الأقل، فيها حروف وأرقام' : '')}
       <div id="sb-msg" class="small msg" role="alert"></div>
       <button class="btn big" type="submit" style="margin-top:16px">${up ? 'اعمل الحساب' : 'دخول'}</button>
       ${up ? '' : `<button type="button" class="link" style="margin-top:16px" onclick="authAction('reset')">نسيت كلمة السر</button>`}
@@ -191,14 +191,34 @@ function readProfile() {
   const ph = ($('#sb-phone')?.value || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s\-().]/g, '');
   if (f.length < 2) return 'اكتب اسمك الأول';
   if (l.length < 2) return 'اكتب اسمك الأخير';
+  if (f.length > 50 || l.length > 50 || /[<>]/.test(f + l)) return 'الاسم فيه حروف مش مسموحة أو طويل أوي';
   if (!/^\+?\d{10,15}$/.test(ph)) return 'رقم الموبايل مش مظبوط، اكتبه كده: 01012345678';
   return { first_name: f, last_name: l, phone: ph };
 }
 function msg(t, kind = 'err') { const o = $('#sb-msg'); if (o) { o.textContent = t; o.className = 'small msg ' + kind; } }
 function busy(on) { const b = $('.gate button[type=submit]'); if (b) b.disabled = on; }
 
+// كلمة السر الجديدة: 8 حروف على الأقل وفيها حروف وأرقام
+function passProblem(p) {
+  if (p.length < 8) return 'كلمة السر لازم 8 حروف على الأقل';
+  if (p.length > 72) return 'كلمة السر طويلة أوي';
+  if (!/[A-Za-z\u0600-\u06FF]/.test(p) || !/[0-9٠-٩]/.test(p)) return 'كلمة السر لازم يكون فيها حروف وأرقام';
+  return '';
+}
+// بعد 5 محاولات دخول غلط ورا بعض، الجهاز يستنى دقيقة (السيرفر كمان عنده حد خاص بيه)
+const LOCK_KEY = 'english-plan-login-lock';
+function lockLeft() {
+  const [n, until] = (STORE.getItem(LOCK_KEY) || '0:0').split(':').map(Number);
+  return Math.max(0, Math.ceil(((until || 0) - Date.now()) / 1000));
+}
+function loginFailed() {
+  let [n] = (STORE.getItem(LOCK_KEY) || '0:0').split(':').map(Number); n = (n || 0) + 1;
+  STORE.setItem(LOCK_KEY, `${n >= 5 ? 0 : n}:${n >= 5 ? Date.now() + 60000 : 0}`);
+}
+
 async function authAction(kind) {
   const email = ($('#sb-email')?.value || '').trim(), pass = $('#sb-pass')?.value || '';
+  if (kind === 'in' && lockLeft()) { msg(`محاولات غلط كتير، استنى ${lockLeft()} ثانية وجرب تاني`); return; }
   let prof = null;
   if (kind === 'up') { prof = readProfile(); if (typeof prof === 'string') { msg(prof); return; } }
   if (!/^\S+@\S+\.\S+$/.test(email)) { msg(kind === 'reset' ? 'اكتب الإيميل الأول وبعدين دوس «نسيت كلمة السر»' : 'اكتب الإيميل صح'); return; }
@@ -209,14 +229,17 @@ async function authAction(kind) {
       error ? msg('حصلت مشكلة: ' + error.message) : msg('بعتنالك إيميل فيه لينك تغيّر بيه كلمة السر.', 'ok');
       return;
     }
-    if (pass.length < 6) { msg('كلمة السر لازم 6 حروف على الأقل'); return; }
     if (kind === 'up') {
+      const pp = passProblem(pass); if (pp) { msg(pp); return; }
       const { data, error } = await SB.auth.signUp({ email, password: pass, options: { data: prof, emailRedirectTo: location.origin + location.pathname } });
       if (error) { msg(/registered|exists/i.test(error.message) ? 'الإيميل ده عليه حساب، ادخل منه' : 'حصلت مشكلة: ' + error.message); return; }
       if (!data.session) msg('اتعمل الحساب. افتح الإيميل ودوس على لينك التأكيد، وبعدين ادخل من «دخول».', 'ok');
     } else {
+      if (!pass) { msg('اكتب كلمة السر'); return; }
       const { error } = await SB.auth.signInWithPassword({ email, password: pass });
-      if (error) msg(/invalid/i.test(error.message) ? 'الإيميل أو كلمة السر غلط' : /confirm/i.test(error.message) ? 'لسه مأكدتش الإيميل. افتح الإيميل ودوس على لينك التأكيد.' : 'حصلت مشكلة: ' + error.message);
+      if (error && /invalid/i.test(error.message)) loginFailed();
+      if (!error) STORE.setItem(LOCK_KEY, '0:0');
+      if (error) msg(/rate|too many/i.test(error.message) ? 'محاولات كتير، استنى شوية وجرب تاني' : /invalid/i.test(error.message) ? 'الإيميل أو كلمة السر غلط' : /confirm/i.test(error.message) ? 'لسه مأكدتش الإيميل. افتح الإيميل ودوس على لينك التأكيد.' : 'حصلت مشكلة: ' + error.message);
     }
   } catch (e) { msg('مفيش اتصال بالنت'); }
   finally { busy(false); }
@@ -245,12 +268,12 @@ async function changePassword(recovery) {
   const pw = (label, ac) => ({ label, type: 'password', ltr: true, ac });
   const ok = await dialog({
     title: recovery ? 'اختار كلمة سر جديدة' : 'تغيير كلمة السر',
-    text: recovery ? 'اكتب كلمة السر الجديدة لحسابك، 6 حروف على الأقل.' : '',
+    text: '8 حروف على الأقل، وفيها حروف وأرقام.',
     fields: [...(recovery ? [] : [pw('كلمة السر الحالية', 'current-password')]), pw('كلمة السر الجديدة', 'new-password'), pw('اكتبها تاني', 'new-password')],
     ok: 'غيّر كلمة السر',
     onOk: async vals => {
       const [p, q] = vals.slice(-2);
-      if (p.length < 6) return 'كلمة السر الجديدة لازم 6 حروف على الأقل';
+      const pp = passProblem(p); if (pp) return pp;
       if (p !== q) return 'كلمتين السر مش زي بعض';
       if (!recovery) { const v = await verifyPassword(vals[0]); if (v !== true) return v; }
       const { error } = await SB.auth.updateUser({ password: p });
@@ -260,13 +283,15 @@ async function changePassword(recovery) {
   if (ok) toast('كلمة السر اتغيرت');
 }
 
-async function signOut(skipAsk) {
-  if (!skipAsk && !(await dialog({ title: 'تخرج من الحساب؟', text: 'تقدمك محفوظ في حسابك، وهيرجعلك أول ما تدخل تاني من أي جهاز.', ok: 'خروج' }))) return;
+async function signOut(skipAsk, everywhere) {
+  if (!skipAsk && !(await dialog(everywhere
+    ? { title: 'تخرج من كل الأجهزة؟', text: 'هتخرج من الحساب على الموبايل والكمبيوتر وأي جهاز تاني داخل منه. استخدمها لو جهاز ضاع منك أو حد عرف كلمة السر، وبعدها غيّرها.', ok: 'اخرج من الكل', danger: true }
+    : { title: 'تخرج من الحساب؟', text: 'تقدمك محفوظ في حسابك، وهيرجعلك أول ما تدخل تاني من أي جهاز.', ok: 'خروج' }))) return;
   if (SYNC.user && hasProfile(SYNC.user) && approved()) {
     await pushNow(true);
     if (SYNC.status !== 'ok') { toast('مقدرناش نحفظ آخر تقدم، اتأكد من النت وجرب تاني'); return; }
   }
-  await SB.auth.signOut();
+  await SB.auth.signOut(everywhere ? { scope: 'global' } : undefined);
   // الجهاز ممكن يدخل عليه حد تاني، فبنشيل التقدم من عليه (هو محفوظ في الحساب)
   SYNC.user = null; SYNC.member = null; SYNC.admin = false; SYNC.checked = false;
   STORE.setItem(OWNER_KEY, ''); STORE.setItem(MEMBER_KEY, ''); S = DEFAULT(); STORE.setItem(KEY, JSON.stringify(S));
@@ -283,7 +308,8 @@ function syncCard() {
       <div><span class="muted">الإيميل</span><bdi dir="ltr">${esc(SYNC.user.email)}</bdi></div>
     </div>
     <p class="small muted">${SYNC.status === 'ok' && SYNC.last ? 'تقدمك بيتحفظ في حسابك لوحده. آخر حفظ ' + SYNC.last.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }) : SYNC.status === 'err' ? 'آخر محاولة حفظ فشلت، هنحاول تاني' : SYNC.status === 'offline' ? 'مفيش نت دلوقتي، هنحفظ أول ما يرجع' : 'تقدمك بيتحفظ في حسابك لوحده'}</p>
-    <div class="row"><button class="btn ghost sm" onclick="pullAndMerge().then(()=>toast('اتزامن'))">زامن دلوقتي</button><button class="btn ghost sm" onclick="changePassword()">غيّر كلمة السر</button><button class="btn plain sm" onclick="signOut()">خروج</button></div></div>`;
+    <div class="row"><button class="btn ghost sm" onclick="pullAndMerge().then(()=>toast('اتزامن'))">زامن دلوقتي</button><button class="btn ghost sm" onclick="changePassword()">غيّر كلمة السر</button><button class="btn plain sm" onclick="signOut()">خروج</button></div>
+    <button class="link" style="margin-top:12px" onclick="signOut(false, true)">اخرج من كل الأجهزة</button></div>`;
 }
 
 function initSync() {

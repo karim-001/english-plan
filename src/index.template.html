@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- الحماية: الصفحة متكلمش غير السيرفر بتاعنا، ومتحملش سكريبت غير من مكانين معروفين -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://shmjgvdutgeypnhucjha.supabase.co wss://shmjgvdutgeypnhucjha.supabase.co; img-src 'self' data: blob:; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
 <title>خطة الإنجليزي</title>
@@ -16,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.location.href}catch(e){}}</script>
 <script>try{var t=localStorage.getItem('english-plan-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>/*CSS*/</style>
 </head>
@@ -26,7 +30,7 @@
 </header>
 <main class="wrap" id="view"></main>
 <nav class="tabs" id="tabs"></nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha256-zWssIBVNVpoGsY8+c0k9sOLVmyrkTdgxegRqhhPKUkY=" crossorigin="anonymous"></script>
 <script>/*JS*/</script>
 </body>
 </html>
