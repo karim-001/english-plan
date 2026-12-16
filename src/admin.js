@@ -33,7 +33,8 @@ function viewAdmin() {
   const week = addDays(today(), -6);
   const activeWeek = rows.filter(r => r.status === 'approved' && r.last_save && new Date(r.last_save).toISOString().slice(0, 10) >= week).length;
   const shown = members.filter(r => ADMIN.filter === 'all' || r.status === ADMIN.filter);
-  const counts = { all: members.length, approved: members.filter(r => r.status === 'approved').length, rejected: members.filter(r => r.status === 'rejected').length };
+  const counts = { all: members.length };
+  for (const k of ['approved', 'disabled', 'rejected']) counts[k] = members.filter(r => r.status === k).length;
   return `
   <div class="card">
     <div class="row between"><h2>طلبات الانضمام</h2><span class="small muted num-t">${pending.length ? pending.length + ' مستني' : ''}</span></div>
@@ -45,13 +46,13 @@ function viewAdmin() {
     </div>`).join('')}</div>` : '<p class="small muted" style="margin:0">مفيش طلبات جديدة</p>'}
   </div>
   <div class="stats" style="grid-template-columns:repeat(3,1fr)">
-    <div class="stat"><b>${counts.approved}</b><span>عضو مقبول</span></div>
+    <div class="stat"><b>${counts.approved}</b><span>حساب مفعّل</span></div>
     <div class="stat"><b>${activeWeek}</b><span>ذاكروا الأسبوع ده</span></div>
     <div class="stat"><b>${pending.length}</b><span>مستنيين</span></div>
   </div>
   <div class="card">
     <div class="row between"><h2>الأعضاء</h2><button class="link" onclick="loadAdmin(true)">تحديث</button></div>
-    <div class="chips">${[['all', 'الكل'], ['approved', 'مقبولين'], ['rejected', 'مرفوضين']].map(([k, t]) =>
+    <div class="chips">${[['all', 'الكل'], ['approved', 'مفعّلين'], ['disabled', 'متعطلين'], ['rejected', 'مرفوضين']].map(([k, t]) =>
       `<button class="chip ${ADMIN.filter === k ? 'on' : ''}" onclick="ADMIN.filter='${k}';render()">${t} ${counts[k]}</button>`).join('')}</div>
     ${shown.length ? `<div class="wlist">${shown.map(memberRow).join('')}</div>` : '<p class="small muted">مفيش أعضاء هنا</p>'}
   </div>`;
@@ -59,14 +60,17 @@ function viewAdmin() {
 
 function memberRow(r) {
   const me = SYNC.user && r.user_id === SYNC.user.id;
-  const tag = r.is_admin ? '<span class="tag">المدير</span>' : r.status === 'rejected' ? '<span class="tag bad">مرفوض</span>' : '';
-  const action = me || r.is_admin ? '' : r.status === 'approved'
-    ? `<button class="btn plain sm" onclick="setMember('${r.user_id}','rejected')">إيقاف</button>`
+  const tag = r.is_admin ? '<span class="tag">المدير</span>'
+    : r.status === 'disabled' ? '<span class="tag off">متعطل</span>'
+    : r.status === 'rejected' ? '<span class="tag bad">مرفوض</span>' : '';
+  const action = me || r.is_admin ? ''
+    : r.status === 'approved' ? `<button class="btn plain sm" onclick="setMember('${r.user_id}','disabled')">تعطيل</button>`
+    : r.status === 'disabled' ? `<button class="btn ghost sm" onclick="setMember('${r.user_id}','approved')">تفعيل</button>`
     : `<button class="btn ghost sm" onclick="setMember('${r.user_id}','approved')">اقبل</button>`;
   return `<div class="member">
     <div class="who"><span class="row" style="gap:8px"><b>${esc(fullName(r))}</b>${tag}</span>
       <span class="small muted"><bdi dir="ltr">${esc(r.phone || '')}</bdi>${r.phone ? ' · ' : ''}<bdi dir="ltr">${esc(r.email)}</bdi></span>
-      ${r.status === 'approved' ? `<span class="nums small num-t">
+      ${r.status === 'approved' || r.status === 'disabled' ? `<span class="nums small num-t">
         <span><b>${r.words ?? 0}</b> كلمة</span><span><b>${r.mastered ?? 0}</b> محفوظة</span><span><b>${r.grammar ?? 0}</b> درس</span>
         <span><b>${r.active_days ?? 0}</b> يوم</span><span><b>${r.accuracy ?? '—'}${r.accuracy != null ? '%' : ''}</b> صح</span></span>
       <span class="small muted">آخر مذاكرة ${ago(r.last_save)} · اتسجل ${fmtDate(r.signed_up)}</span>` : ''}
@@ -78,11 +82,13 @@ function memberRow(r) {
 async function setMember(id, status) {
   const r = ADMIN.rows.find(x => x.user_id === id); if (!r) return;
   const name = esc(fullName(r));
-  const q = status === 'approved'
+  const q = status === 'approved' && r.status === 'disabled'
+    ? { title: `تفعّل حساب ${name}؟`, text: 'هيقدر يدخل ويكمّل مذاكرة من مكان ما وقف.', ok: 'تفعيل' }
+    : status === 'approved'
     ? { title: `تقبل ${name}؟`, text: 'هيقدر يدخل ويذاكر على الموقع على طول.', ok: 'اقبل' }
-    : r.status === 'pending'
-      ? { title: `ترفض ${name}؟`, text: 'مش هيقدر يستخدم الموقع. تقدر تقبله بعدين من قايمة المرفوضين.', ok: 'ارفض', danger: true }
-      : { title: `توقف ${name}؟`, text: 'مش هيقدر يدخل الموقع لحد ما تقبله تاني. تقدمه هيفضل محفوظ.', ok: 'إيقاف', danger: true };
+    : status === 'disabled'
+    ? { title: `تعطّل حساب ${name}؟`, text: 'مش هيقدر يدخل الموقع لحد ما تفعّله تاني. تقدمه هيفضل محفوظ.', ok: 'تعطيل', danger: true }
+    : { title: `ترفض ${name}؟`, text: 'مش هيقدر يستخدم الموقع. تقدر تقبله بعدين من قايمة المرفوضين.', ok: 'ارفض', danger: true };
   const ok = await dialog(Object.assign(q, {
     onOk: async () => {
       const { error } = await SB.rpc('set_member_status', { target: id, new_status: status });
@@ -91,6 +97,6 @@ async function setMember(id, status) {
   }));
   if (!ok) return;
   const prev = r.status; r.status = status; render();
-  toast(status === 'approved' ? 'اتقبل' : prev === 'pending' ? 'اترفض' : 'اتوقف');
+  toast(status === 'disabled' ? 'الحساب اتعطل' : status === 'rejected' ? 'اترفض' : prev === 'disabled' ? 'الحساب اتفعّل' : 'اتقبل');
   loadAdmin(true);
 }

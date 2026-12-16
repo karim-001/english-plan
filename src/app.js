@@ -19,7 +19,18 @@ const UI = {
   arrow: ic('<path d="M19 12H5M12 19l-7-7 7-7"/>'),
   sun: ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'),
   moon: ic('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
+  eye: ic('<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>'),
+  eyeOff: ic('<path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c4.97 0 8.66 3.12 9.94 6.65a1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.17-4.17"/><path d="M17.48 17.5A10.75 10.75 0 0 1 2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/>'),
 };
+// خانة كلمة سر فيها زرار يظهرها ويخفيها
+const pwInput = attrs => `<span class="pw"><input type="password" dir="ltr" ${attrs}><button type="button" class="eye" onclick="togglePw(this)" aria-label="إظهار كلمة السر" title="إظهار كلمة السر">${UI.eye}</button></span>`;
+function togglePw(b) {
+  const i = b.previousElementSibling, show = i.type === 'password';
+  i.type = show ? 'text' : 'password';
+  const t = show ? 'إخفاء كلمة السر' : 'إظهار كلمة السر';
+  b.innerHTML = show ? UI.eyeOff : UI.eye; b.title = t; b.setAttribute('aria-label', t);
+  i.focus();
+}
 // ---- نافذة حوار (بدل confirm و prompt بتوع المتصفح) ----
 // onOk بترجع رسالة غلط (نص) عشان النافذة تفضل مفتوحة، أو أي حاجة تانية عشان تتقفل
 function dialog({ title, text = '', fields = [], ok = 'تمام', cancel = 'إلغاء', danger = false, onOk }) {
@@ -27,7 +38,7 @@ function dialog({ title, text = '', fields = [], ok = 'تمام', cancel = 'إل
     const el = document.createElement('div'); el.className = 'modal';
     el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
       <h2 id="dlg-t">${title}</h2>${text ? `<p class="small muted">${text}</p>` : ''}
-      ${fields.map((f, i) => `<label class="fld"><span>${f.label}</span><input id="dlg-f${i}" type="${f.type || 'text'}" ${f.ltr ? 'dir="ltr"' : ''} autocomplete="${f.ac || 'off'}"></label>`).join('')}
+      ${fields.map((f, i) => `<label class="fld"><span>${f.label}</span>${f.type === 'password' ? pwInput(`id="dlg-f${i}" autocomplete="${f.ac || 'off'}"`) : `<input id="dlg-f${i}" type="${f.type || 'text'}" ${f.ltr ? 'dir="ltr"' : ''} autocomplete="${f.ac || 'off'}">`}</label>`).join('')}
       <div class="small msg err" id="dlg-err" role="alert"></div>
       <div class="row acts">${cancel ? `<button class="btn plain" data-x>${cancel}</button>` : ''}<button class="btn ${danger ? 'bad' : ''}" data-ok>${ok}</button></div></div>`;
     document.body.appendChild(el);

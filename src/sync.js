@@ -128,8 +128,9 @@ function onSaved() {
 
 // ---------- شاشة الدخول ----------
 const hasProfile = u => { const m = (u && u.user_metadata) || {}; return !!(m.first_name && m.last_name && m.phone); };
-const fld = (id, label, type, ac, ltr, ph = '', val = '') =>
-  `<label class="fld"><span>${label}</span><input id="${id}" type="${type}" autocomplete="${ac}" ${ltr ? 'dir="ltr"' : ''} ${ph ? `placeholder="${ph}"` : ''} value="${esc(val)}"></label>`;
+const fld = (id, label, type, ac, ltr, ph = '', val = '') => `<label class="fld"><span>${label}</span>${type === 'password'
+  ? pwInput(`id="${id}" autocomplete="${ac}" ${ph ? `placeholder="${ph}"` : ''}`)
+  : `<input id="${id}" type="${type}" autocomplete="${ac}" ${ltr ? 'dir="ltr"' : ''} ${ph ? `placeholder="${ph}"` : ''} value="${esc(val)}">`}</label>`;
 const nameFields = (m = {}) => `<div class="fld-row">${fld('sb-first', 'الاسم الأول', 'text', 'given-name', false, '', m.first_name)}${fld('sb-last', 'الاسم الأخير', 'text', 'family-name', false, '', m.last_name)}</div>
   ${fld('sb-phone', 'رقم الموبايل', 'tel', 'tel', true, '01012345678', m.phone)}`;
 
@@ -144,6 +145,7 @@ function gateView() {
   if (!SYNC.checked) return '<div class="gate"></div>';
   if (SYNC.member === 'pending') return waitView('حسابك مستني الموافقة',
     `اتعمل حسابك يا ${esc(SYNC.user.user_metadata.first_name)}. المدير لازم يوافق عليه الأول، وأول ما يوافق تقدر تبدأ تذاكر من هنا.`, true);
+  if (SYNC.member === 'disabled') return waitView('حسابك متعطل', 'المدير عطّل الحساب ده. تقدمك محفوظ، وأول ما يتفعّل تاني هترجع تكمّل من مكانك.', true);
   if (SYNC.member === 'rejected') return waitView('حسابك متقبلش', 'المدير موافقش على الحساب ده. لو شايف إن فيه غلط، كلّم المدير.', false);
   if (SYNC.member === 'unknown') return waitView('محتاج نت', 'محتاجين نتأكد من حسابك أول مرة. اتأكد من النت وجرب تاني.', true);
   return '';

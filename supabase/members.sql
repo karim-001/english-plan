@@ -12,11 +12,15 @@ insert into public.admins (email) values ('karim.mohamedx01@gmail.com') on confl
 -- ===== حالة كل عضو =====
 create table if not exists public.members (
   user_id    uuid primary key references auth.users (id) on delete cascade,
-  status     text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
+  status     text not null default 'pending',
   created_at timestamptz not null default now(),
   decided_at timestamptz
 );
 alter table public.members enable row level security;
+-- الحالات: مستني / مقبول / مرفوض / متعطل (اتقبل قبل كده والمدير عطّله)
+alter table public.members drop constraint if exists members_status_check;
+alter table public.members add constraint members_status_check
+  check (status in ('pending', 'approved', 'rejected', 'disabled'));
 
 -- المدير = إيميله في جدول admins ومتأكَّد
 create or replace function public.is_admin() returns boolean
@@ -104,12 +108,12 @@ $$;
 revoke all on function public.admin_users() from public, anon;
 grant execute on function public.admin_users() to authenticated;
 
--- قبول أو رفض عضو (للمدير بس، ومينفعش يغيّر حالته هو)
+-- قبول أو رفض أو تعطيل أو تفعيل عضو (للمدير بس، ومينفعش يغيّر حالته هو)
 create or replace function public.set_member_status(target uuid, new_status text) returns void
 language plpgsql security definer set search_path = public as $$
 begin
   if not public.is_admin() then raise exception 'not allowed' using errcode = '42501'; end if;
-  if new_status not in ('approved', 'rejected', 'pending') then raise exception 'bad status'; end if;
+  if new_status not in ('approved', 'rejected', 'pending', 'disabled') then raise exception 'bad status'; end if;
   if target = auth.uid() then raise exception 'cannot change own status'; end if;
   insert into public.members (user_id, status, decided_at) values (target, new_status, now())
   on conflict (user_id) do update set status = excluded.status, decided_at = now();

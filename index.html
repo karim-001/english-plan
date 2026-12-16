@@ -303,7 +303,15 @@ nav.tabs button{position:relative}
 .member .nums b{color:var(--ink)}
 .tag{font-size:12px;padding:0 8px;border-radius:4px;background:var(--acc-soft);color:var(--acc);line-height:20px}
 .tag.bad{background:var(--bad-soft);color:var(--bad)}
+.tag.off{background:var(--raised);color:var(--ink2)}
 @media (max-width:480px){.member{flex-wrap:wrap}.member .acts{width:100%}.member .acts .btn{flex:1}}
+
+/* إظهار وإخفاء كلمة السر */
+.pw{position:relative;display:block}
+.pw input{padding-left:48px}
+.pw .eye{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:6px;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0;transition:color .15s var(--ease)}
+.pw .eye .ic{width:18px;height:18px}
+@media (hover:hover){.pw .eye:hover{color:var(--ink)}}
 </style>
 </head>
 <body>
@@ -336,7 +344,18 @@ const UI = {
   arrow: ic('<path d="M19 12H5M12 19l-7-7 7-7"/>'),
   sun: ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'),
   moon: ic('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
+  eye: ic('<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>'),
+  eyeOff: ic('<path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c4.97 0 8.66 3.12 9.94 6.65a1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.17-4.17"/><path d="M17.48 17.5A10.75 10.75 0 0 1 2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/>'),
 };
+// خانة كلمة سر فيها زرار يظهرها ويخفيها
+const pwInput = attrs => `<span class="pw"><input type="password" dir="ltr" ${attrs}><button type="button" class="eye" onclick="togglePw(this)" aria-label="إظهار كلمة السر" title="إظهار كلمة السر">${UI.eye}</button></span>`;
+function togglePw(b) {
+  const i = b.previousElementSibling, show = i.type === 'password';
+  i.type = show ? 'text' : 'password';
+  const t = show ? 'إخفاء كلمة السر' : 'إظهار كلمة السر';
+  b.innerHTML = show ? UI.eyeOff : UI.eye; b.title = t; b.setAttribute('aria-label', t);
+  i.focus();
+}
 // ---- نافذة حوار (بدل confirm و prompt بتوع المتصفح) ----
 // onOk بترجع رسالة غلط (نص) عشان النافذة تفضل مفتوحة، أو أي حاجة تانية عشان تتقفل
 function dialog({ title, text = '', fields = [], ok = 'تمام', cancel = 'إلغاء', danger = false, onOk }) {
@@ -344,7 +363,7 @@ function dialog({ title, text = '', fields = [], ok = 'تمام', cancel = 'إل
     const el = document.createElement('div'); el.className = 'modal';
     el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
       <h2 id="dlg-t">${title}</h2>${text ? `<p class="small muted">${text}</p>` : ''}
-      ${fields.map((f, i) => `<label class="fld"><span>${f.label}</span><input id="dlg-f${i}" type="${f.type || 'text'}" ${f.ltr ? 'dir="ltr"' : ''} autocomplete="${f.ac || 'off'}"></label>`).join('')}
+      ${fields.map((f, i) => `<label class="fld"><span>${f.label}</span>${f.type === 'password' ? pwInput(`id="dlg-f${i}" autocomplete="${f.ac || 'off'}"`) : `<input id="dlg-f${i}" type="${f.type || 'text'}" ${f.ltr ? 'dir="ltr"' : ''} autocomplete="${f.ac || 'off'}">`}</label>`).join('')}
       <div class="small msg err" id="dlg-err" role="alert"></div>
       <div class="row acts">${cancel ? `<button class="btn plain" data-x>${cancel}</button>` : ''}<button class="btn ${danger ? 'bad' : ''}" data-ok>${ok}</button></div></div>`;
     document.body.appendChild(el);
@@ -1585,8 +1604,9 @@ function onSaved() {
 
 // ---------- شاشة الدخول ----------
 const hasProfile = u => { const m = (u && u.user_metadata) || {}; return !!(m.first_name && m.last_name && m.phone); };
-const fld = (id, label, type, ac, ltr, ph = '', val = '') =>
-  `<label class="fld"><span>${label}</span><input id="${id}" type="${type}" autocomplete="${ac}" ${ltr ? 'dir="ltr"' : ''} ${ph ? `placeholder="${ph}"` : ''} value="${esc(val)}"></label>`;
+const fld = (id, label, type, ac, ltr, ph = '', val = '') => `<label class="fld"><span>${label}</span>${type === 'password'
+  ? pwInput(`id="${id}" autocomplete="${ac}" ${ph ? `placeholder="${ph}"` : ''}`)
+  : `<input id="${id}" type="${type}" autocomplete="${ac}" ${ltr ? 'dir="ltr"' : ''} ${ph ? `placeholder="${ph}"` : ''} value="${esc(val)}">`}</label>`;
 const nameFields = (m = {}) => `<div class="fld-row">${fld('sb-first', 'الاسم الأول', 'text', 'given-name', false, '', m.first_name)}${fld('sb-last', 'الاسم الأخير', 'text', 'family-name', false, '', m.last_name)}</div>
   ${fld('sb-phone', 'رقم الموبايل', 'tel', 'tel', true, '01012345678', m.phone)}`;
 
@@ -1601,6 +1621,7 @@ function gateView() {
   if (!SYNC.checked) return '<div class="gate"></div>';
   if (SYNC.member === 'pending') return waitView('حسابك مستني الموافقة',
     `اتعمل حسابك يا ${esc(SYNC.user.user_metadata.first_name)}. المدير لازم يوافق عليه الأول، وأول ما يوافق تقدر تبدأ تذاكر من هنا.`, true);
+  if (SYNC.member === 'disabled') return waitView('حسابك متعطل', 'المدير عطّل الحساب ده. تقدمك محفوظ، وأول ما يتفعّل تاني هترجع تكمّل من مكانك.', true);
   if (SYNC.member === 'rejected') return waitView('حسابك متقبلش', 'المدير موافقش على الحساب ده. لو شايف إن فيه غلط، كلّم المدير.', false);
   if (SYNC.member === 'unknown') return waitView('محتاج نت', 'محتاجين نتأكد من حسابك أول مرة. اتأكد من النت وجرب تاني.', true);
   return '';
@@ -1800,7 +1821,8 @@ function viewAdmin() {
   const week = addDays(today(), -6);
   const activeWeek = rows.filter(r => r.status === 'approved' && r.last_save && new Date(r.last_save).toISOString().slice(0, 10) >= week).length;
   const shown = members.filter(r => ADMIN.filter === 'all' || r.status === ADMIN.filter);
-  const counts = { all: members.length, approved: members.filter(r => r.status === 'approved').length, rejected: members.filter(r => r.status === 'rejected').length };
+  const counts = { all: members.length };
+  for (const k of ['approved', 'disabled', 'rejected']) counts[k] = members.filter(r => r.status === k).length;
   return `
   <div class="card">
     <div class="row between"><h2>طلبات الانضمام</h2><span class="small muted num-t">${pending.length ? pending.length + ' مستني' : ''}</span></div>
@@ -1812,13 +1834,13 @@ function viewAdmin() {
     </div>`).join('')}</div>` : '<p class="small muted" style="margin:0">مفيش طلبات جديدة</p>'}
   </div>
   <div class="stats" style="grid-template-columns:repeat(3,1fr)">
-    <div class="stat"><b>${counts.approved}</b><span>عضو مقبول</span></div>
+    <div class="stat"><b>${counts.approved}</b><span>حساب مفعّل</span></div>
     <div class="stat"><b>${activeWeek}</b><span>ذاكروا الأسبوع ده</span></div>
     <div class="stat"><b>${pending.length}</b><span>مستنيين</span></div>
   </div>
   <div class="card">
     <div class="row between"><h2>الأعضاء</h2><button class="link" onclick="loadAdmin(true)">تحديث</button></div>
-    <div class="chips">${[['all', 'الكل'], ['approved', 'مقبولين'], ['rejected', 'مرفوضين']].map(([k, t]) =>
+    <div class="chips">${[['all', 'الكل'], ['approved', 'مفعّلين'], ['disabled', 'متعطلين'], ['rejected', 'مرفوضين']].map(([k, t]) =>
       `<button class="chip ${ADMIN.filter === k ? 'on' : ''}" onclick="ADMIN.filter='${k}';render()">${t} ${counts[k]}</button>`).join('')}</div>
     ${shown.length ? `<div class="wlist">${shown.map(memberRow).join('')}</div>` : '<p class="small muted">مفيش أعضاء هنا</p>'}
   </div>`;
@@ -1826,14 +1848,17 @@ function viewAdmin() {
 
 function memberRow(r) {
   const me = SYNC.user && r.user_id === SYNC.user.id;
-  const tag = r.is_admin ? '<span class="tag">المدير</span>' : r.status === 'rejected' ? '<span class="tag bad">مرفوض</span>' : '';
-  const action = me || r.is_admin ? '' : r.status === 'approved'
-    ? `<button class="btn plain sm" onclick="setMember('${r.user_id}','rejected')">إيقاف</button>`
+  const tag = r.is_admin ? '<span class="tag">المدير</span>'
+    : r.status === 'disabled' ? '<span class="tag off">متعطل</span>'
+    : r.status === 'rejected' ? '<span class="tag bad">مرفوض</span>' : '';
+  const action = me || r.is_admin ? ''
+    : r.status === 'approved' ? `<button class="btn plain sm" onclick="setMember('${r.user_id}','disabled')">تعطيل</button>`
+    : r.status === 'disabled' ? `<button class="btn ghost sm" onclick="setMember('${r.user_id}','approved')">تفعيل</button>`
     : `<button class="btn ghost sm" onclick="setMember('${r.user_id}','approved')">اقبل</button>`;
   return `<div class="member">
     <div class="who"><span class="row" style="gap:8px"><b>${esc(fullName(r))}</b>${tag}</span>
       <span class="small muted"><bdi dir="ltr">${esc(r.phone || '')}</bdi>${r.phone ? ' · ' : ''}<bdi dir="ltr">${esc(r.email)}</bdi></span>
-      ${r.status === 'approved' ? `<span class="nums small num-t">
+      ${r.status === 'approved' || r.status === 'disabled' ? `<span class="nums small num-t">
         <span><b>${r.words ?? 0}</b> كلمة</span><span><b>${r.mastered ?? 0}</b> محفوظة</span><span><b>${r.grammar ?? 0}</b> درس</span>
         <span><b>${r.active_days ?? 0}</b> يوم</span><span><b>${r.accuracy ?? '—'}${r.accuracy != null ? '%' : ''}</b> صح</span></span>
       <span class="small muted">آخر مذاكرة ${ago(r.last_save)} · اتسجل ${fmtDate(r.signed_up)}</span>` : ''}
@@ -1845,11 +1870,13 @@ function memberRow(r) {
 async function setMember(id, status) {
   const r = ADMIN.rows.find(x => x.user_id === id); if (!r) return;
   const name = esc(fullName(r));
-  const q = status === 'approved'
+  const q = status === 'approved' && r.status === 'disabled'
+    ? { title: `تفعّل حساب ${name}؟`, text: 'هيقدر يدخل ويكمّل مذاكرة من مكان ما وقف.', ok: 'تفعيل' }
+    : status === 'approved'
     ? { title: `تقبل ${name}؟`, text: 'هيقدر يدخل ويذاكر على الموقع على طول.', ok: 'اقبل' }
-    : r.status === 'pending'
-      ? { title: `ترفض ${name}؟`, text: 'مش هيقدر يستخدم الموقع. تقدر تقبله بعدين من قايمة المرفوضين.', ok: 'ارفض', danger: true }
-      : { title: `توقف ${name}؟`, text: 'مش هيقدر يدخل الموقع لحد ما تقبله تاني. تقدمه هيفضل محفوظ.', ok: 'إيقاف', danger: true };
+    : status === 'disabled'
+    ? { title: `تعطّل حساب ${name}؟`, text: 'مش هيقدر يدخل الموقع لحد ما تفعّله تاني. تقدمه هيفضل محفوظ.', ok: 'تعطيل', danger: true }
+    : { title: `ترفض ${name}؟`, text: 'مش هيقدر يستخدم الموقع. تقدر تقبله بعدين من قايمة المرفوضين.', ok: 'ارفض', danger: true };
   const ok = await dialog(Object.assign(q, {
     onOk: async () => {
       const { error } = await SB.rpc('set_member_status', { target: id, new_status: status });
@@ -1858,7 +1885,7 @@ async function setMember(id, status) {
   }));
   if (!ok) return;
   const prev = r.status; r.status = status; render();
-  toast(status === 'approved' ? 'اتقبل' : prev === 'pending' ? 'اترفض' : 'اتوقف');
+  toast(status === 'disabled' ? 'الحساب اتعطل' : status === 'rejected' ? 'اترفض' : prev === 'disabled' ? 'الحساب اتفعّل' : 'اتقبل');
   loadAdmin(true);
 }
 
