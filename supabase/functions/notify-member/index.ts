@@ -8,6 +8,10 @@
 //   SITE_URL            لينك الموقع، مثلاً https://karim-001.github.io/english-plan/
 // أو بدل Gmail: RESEND_API_KEY و MAIL_FROM (لو عندك دومين متأكَّد في Resend)
 // SUPABASE_URL و SUPABASE_SERVICE_ROLE_KEY بيتحطوا لوحدهم في Supabase.
+//
+// مهم: اقفل «Verify JWT with legacy secret» في إعدادات الـ function.
+// المشروع بيستخدم مفاتيح JWT الجديدة، والبوابة بترفض توكن المستخدم لو الإعداد ده شغال.
+// الكود هنا بيتأكد من المستخدم بنفسه (auth.getUser) ومن إنه المدير، فمحدش يقدر يستخدمها من غير تسجيل دخول.
 
 import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 import nodemailer from "npm:nodemailer@6.9.16";
@@ -104,13 +108,16 @@ Deno.serve(async (req) => {
 
     // 1) اللي بيطلب لازم يكون المدير: إيميله في جدول admins ومتأكَّد
     const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
-    const { data: caller } = await admin.auth.getUser(token);
+    const { data: caller, error: authErr } = await admin.auth.getUser(token);
     const me = caller?.user;
-    if (!me?.email || !me.email_confirmed_at) return json(req, 401, { error: "not signed in" });
+    if (!me?.email || !me.email_confirmed_at) {
+      console.warn("notify-member: not signed in", authErr?.message ?? "no confirmed email");
+      return json(req, 401, { error: "not signed in" });
+    }
     // مقارنة مظبوطة بالحرف (مش ilike، عشان _ و % ميتحسبوش رموز)
     const { data: admins } = await admin.from("admins").select("email");
     const isAdmin = (admins ?? []).some((a) => String(a.email).toLowerCase() === me.email!.toLowerCase());
-    if (!isAdmin) return json(req, 403, { error: "not allowed" });
+    if (!isAdmin) { console.warn("notify-member: not admin"); return json(req, 403, { error: "not allowed" }); }
 
     // 2) العضو وحالته من قاعدة البيانات
     const body = await req.json().catch(() => ({}));
